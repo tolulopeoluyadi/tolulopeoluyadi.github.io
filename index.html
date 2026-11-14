@@ -94,7 +94,7 @@ kbd { font: 600 11px var(--body); padding: 2px 7px; border-radius: 6px; border: 
 .theme-btn .sun { display: none; } [data-theme="night"] .theme-btn .sun { display: block; } [data-theme="night"] .theme-btn .moon { display: none; }
 
 /* ─── House screen ─── */
-.house-screen { --hw: clamp(290px, calc((100vh - var(--hud-h) - 48px) * .692), 520px); min-height: 100vh; background-color: var(--bg); background-image: linear-gradient(90deg, var(--check) 50%, transparent 50%), linear-gradient(var(--check) 50%, transparent 50%); background-size: 38px 38px; }
+.house-screen { --hw: clamp(290px, calc((100vh - var(--hud-h) - 70px) * .692), 520px); min-height: 100vh; background-color: var(--bg); background-image: linear-gradient(90deg, var(--check) 50%, transparent 50%), linear-gradient(var(--check) 50%, transparent 50%); background-size: 38px 38px; }
 .view-house { max-width: 1360px; margin: 0 auto; min-height: 100vh; padding: calc(var(--hud-h) + 26px) 44px 30px; display: grid; grid-template-columns: minmax(330px, 440px) minmax(0, 1fr); gap: 36px; align-items: center; }
 .kicker-script { display: inline-block; font-family: var(--script); font-size: clamp(24px, 4.4vh, 32px); color: var(--pink); transform: rotate(-3deg); margin-bottom: 6px; }
 .intro-name { font-family: var(--display); font-style: italic; font-weight: 900; font-size: clamp(46px, min(6vw, 9.6vh), 88px); line-height: .95; letter-spacing: -1px; }
@@ -440,6 +440,89 @@ kbd { font: 600 11px var(--body); padding: 2px 7px; border-radius: 6px; border: 
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
 
+/* ─── Doll-box styling ─── */
+:root { --bar: #DB1C85; --bar-shadow: #8E0B55; --word-shadow: #3A1022; }
+[data-theme="night"] { --bar: #57103F; --bar-shadow: #2A0620; --word-shadow: #8E0B55; }
+html { scrollbar-color: var(--pink) var(--blush); }
+.btn-pink { position: relative; }
+.btn-pink::before { content: ''; position: absolute; left: 12px; right: 12px; top: 3px; height: 36%; border-radius: 999px; background: linear-gradient(rgba(255,255,255,.45), rgba(255,255,255,.06)); pointer-events: none; }
+
+.hud { background: var(--bar); border-bottom: 0; }
+.hud::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 13px; pointer-events: none; background: radial-gradient(circle at 50% 0, var(--bar) 9.4px, var(--line) 10px, var(--line) 11.9px, transparent 12.4px) 50% 0 / 24px 13px repeat-x; }
+.hud :focus-visible { outline-color: #fff; }
+.hud-name { font-family: var(--script); font-weight: 400; font-size: 32px; line-height: 1; color: #fff; text-shadow: 2px 2px 0 var(--bar-shadow); padding: 5px 6px 0 0; }
+.hud-name em { font-style: normal; color: inherit; }
+.hud-crumb { color: #fff; }
+.hud-back { color: #fff; font-weight: 700; }
+.hud-where { color: #fff; font-size: 23px; text-shadow: 1.5px 1.5px 0 var(--bar-shadow); padding: 3px 4px 0 0; }
+.hud-btn { background: #fff; border-color: var(--line); color: #3A1022; }
+.hud-btn:hover { border-color: var(--line); color: #B0106A; }
+.hud-btn kbd { color: #7A4A5C; border-color: #EBB7CD; }
+.hud .btn-pink { background: var(--gold-bright); color: #3A1022; }
+[data-theme="night"] .ribbon span { background: var(--pink); color: #2A0620; }
+[data-theme="night"] .hud-btn { background: var(--card); color: var(--ink); border-color: var(--pink); }
+[data-theme="night"] .hud-btn:hover { color: var(--pink-deep); }
+[data-theme="night"] .hud-btn kbd { color: var(--muted); border-color: var(--line-soft); }
+.room-toc { top: calc(var(--hud-h) + 20px); }
+.room-section { scroll-margin-top: calc(var(--hud-h) + 98px); }
+
+.intro { position: relative; }
+.ribbon { display: inline-block; filter: drop-shadow(3px 3px 0 var(--line)); transform: rotate(-3deg); transform-origin: 0 100%; }
+.ribbon span { display: block; padding: 6px 30px 7px 16px; background: var(--bar); color: #fff; font: 600 15px/1.25 var(--body); clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%); }
+.lockup { position: relative; width: fit-content; max-width: 100%; margin-top: clamp(0px, .8vh, 8px); font-size: clamp(40px, min(5vw, 7.8vh), 70px); }
+.intro-name { font-size: 1em; line-height: .92; }
+.intro-name .first { width: max-content; font: 400 2em/1.1 var(--script); letter-spacing: 0; color: var(--pink); text-shadow: 0.043em 0.000em 0 #fff, 0.040em 0.016em 0 #fff, 0.030em 0.030em 0 #fff, 0.016em 0.040em 0 #fff, 0.000em 0.043em 0 #fff, -0.016em 0.040em 0 #fff, -0.030em 0.030em 0 #fff, -0.040em 0.016em 0 #fff, -0.043em 0.000em 0 #fff, -0.040em -0.016em 0 #fff, -0.030em -0.030em 0 #fff, -0.016em -0.040em 0 #fff, -0.000em -0.043em 0 #fff, 0.016em -0.040em 0 #fff, 0.030em -0.030em 0 #fff, 0.040em -0.016em 0 #fff, 0.021em 0.000em 0 #fff, 0.015em 0.015em 0 #fff, 0.000em 0.021em 0 #fff, -0.015em 0.015em 0 #fff, -0.021em 0.000em 0 #fff, -0.015em -0.015em 0 #fff, -0.000em -0.021em 0 #fff, 0.015em -0.015em 0 #fff, 0.093em 0.056em 0 var(--word-shadow), 0.090em 0.072em 0 var(--word-shadow), 0.080em 0.086em 0 var(--word-shadow), 0.066em 0.096em 0 var(--word-shadow), 0.050em 0.099em 0 var(--word-shadow), 0.034em 0.096em 0 var(--word-shadow), 0.020em 0.086em 0 var(--word-shadow), 0.010em 0.072em 0 var(--word-shadow), 0.007em 0.056em 0 var(--word-shadow), 0.010em 0.040em 0 var(--word-shadow), 0.020em 0.026em 0 var(--word-shadow), 0.034em 0.016em 0 var(--word-shadow), 0.050em 0.013em 0 var(--word-shadow), 0.066em 0.016em 0 var(--word-shadow), 0.080em 0.026em 0 var(--word-shadow), 0.090em 0.040em 0 var(--word-shadow), 0.072em 0.056em 0 var(--word-shadow), 0.065em 0.071em 0 var(--word-shadow), 0.050em 0.077em 0 var(--word-shadow), 0.035em 0.071em 0 var(--word-shadow), 0.029em 0.056em 0 var(--word-shadow), 0.035em 0.041em 0 var(--word-shadow), 0.050em 0.035em 0 var(--word-shadow), 0.065em 0.041em 0 var(--word-shadow), 0.05em 0.056em 0 var(--word-shadow); transform: rotate(-5deg); transform-origin: 0 100%; padding: .05em .12em 0 .06em; margin: 0 0 -.17em -.03em; }
+.intro-name .last { display: block; font-size: .8em; padding-left: 1.12em; }
+.hero-burst { position: absolute; right: calc(-34px - (70px - 1em) * 1.47); bottom: calc(-20px + (70px - 1em) * .1); width: calc(84px + (1em - 40px) * .4); height: calc(84px + (1em - 40px) * .4); transform: rotate(10deg); }
+.hero-burst svg { display: block; width: 100%; height: 100%; }
+.hero-burst span { position: absolute; inset: 0; display: grid; place-items: center; padding: 17%; text-align: center; font: 800 calc(11px + (1em - 40px) * .05)/1.1 var(--body); color: #3A1022; }
+.doll-stand.hop svg { animation: hop .34s ease; }
+@keyframes hop { 40% { transform: translateY(-8px) rotate(-1.5deg); } }
+
+.view-house { min-height: calc(100vh - 22px); }
+.collection { position: relative; padding: 50px 44px 30px; color: #fff; background-color: var(--bar); background-image: linear-gradient(90deg, rgba(255,255,255,.07) 50%, transparent 50%), linear-gradient(rgba(255,255,255,.07) 50%, transparent 50%); background-size: 38px 38px; }
+.collection::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 13px; background: radial-gradient(circle at 50% 100%, var(--bar) 9.4px, var(--line) 10px, var(--line) 11.9px, transparent 12.4px) 50% 0 / 24px 13px repeat-x; }
+.collection :focus-visible { outline-color: #fff; }
+.collection-in { max-width: 1272px; margin: 0 auto; }
+.collection-head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 28px; }
+.collection-title { position: relative; font-family: var(--script); font-weight: 400; font-size: clamp(42px, 5vw, 60px); line-height: 1; text-shadow: 3px 3px 0 var(--bar-shadow); transform: rotate(-2deg); transform-origin: 0 100%; }
+.collection-title svg { position: absolute; right: -30px; top: -2px; width: 26px; height: 26px; fill: #fff; }
+.collection-sub { font-size: 16px; line-height: 1.5; padding-bottom: 6px; }
+.shelf { list-style: none; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 14px; margin-top: 26px; }
+.career { display: flex; flex-direction: column; height: 100%; padding: 8px 9px 12px; text-decoration: none; color: var(--ink); background: var(--card); border: 2.5px solid var(--line); border-radius: 20px 20px 10px 10px; box-shadow: 5px 5px 0 var(--bar-shadow); transition: transform .15s ease, box-shadow .15s ease; }
+.career:hover, .career:focus-visible { transform: translate(-2px, -5px); box-shadow: 7px 10px 0 var(--bar-shadow); }
+.career-name { display: grid; place-items: center; height: 50px; padding: 0 0 2px; text-align: center; font-family: var(--script); font-size: 22px; line-height: 1; color: var(--pink); }
+.career-window { position: relative; display: block; aspect-ratio: 5 / 7; overflow: hidden; border: 2px solid var(--line); border-radius: 999px 999px 8px 8px; background-color: #FFF4F9; background-image: linear-gradient(90deg, rgba(255,95,168,.14) 50%, transparent 50%), linear-gradient(rgba(255,95,168,.14) 50%, transparent 50%); background-size: 16px 16px; }
+.career-window svg { position: absolute; left: 50%; bottom: 0; height: 96%; width: auto; transform: translateX(-50%); }
+.career-window::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, rgba(255,255,255,.5) 0%, transparent 10%, transparent 72%, rgba(255,255,255,.35) 78%, transparent 85%); }
+.career-proj { display: block; margin-top: 9px; text-align: center; font-weight: 700; font-size: 13.5px; line-height: 1.2; }
+.career-proof { display: block; margin-top: 3px; text-align: center; font-size: 12px; line-height: 1.3; color: var(--muted); }
+.shelf-board { height: 14px; margin: 0 -12px; background: #fff; border: 2.5px solid var(--line); border-radius: 8px; box-shadow: 4px 4px 0 var(--bar-shadow); }
+.site-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; margin-top: 30px; font-size: 14px; }
+.foot-name { margin-right: auto; font-family: var(--script); font-size: 24px; line-height: 1.2; text-shadow: 1.5px 1.5px 0 var(--bar-shadow); }
+.site-foot a, .site-foot button { padding: 0; border: 0; background: none; color: #fff; font: 600 14px var(--body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+[data-theme="night"] .career { border-color: var(--pink); }
+[data-theme="night"] .career-window { filter: brightness(.9); }
+[data-theme="night"] .shelf-board { background: var(--card); border-color: var(--pink); }
+
+.room-stage { position: relative; padding-left: 12%; }
+.room-doll { position: absolute; z-index: 2; left: 0; bottom: -5%; height: 108%; width: auto; filter: drop-shadow(5px 5px 0 rgba(58,16,34,.14)); }
+
+.dressup { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 34px; align-items: center; margin-top: 10px; }
+.mirror { position: relative; height: 300px; margin: 10px 20px 14px 10px; overflow: hidden; border: 3px solid var(--line); border-radius: 100px 100px 12px 12px; background-color: #FFF4F9; background-image: linear-gradient(90deg, rgba(255,95,168,.14) 50%, transparent 50%), linear-gradient(rgba(255,95,168,.14) 50%, transparent 50%); background-size: 20px 20px; box-shadow: 0 0 0 7px var(--gold-bright), 0 0 0 9.5px var(--line), 12px 12px 0 8px var(--hard); }
+.mirror svg { position: absolute; left: 50%; bottom: 0; height: 94%; width: auto; transform: translateX(-50%); }
+.mirror::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, rgba(255,255,255,.55) 0%, transparent 10%, transparent 70%, rgba(255,255,255,.4) 77%, transparent 85%); }
+.suit-rail { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 18px 8px; }
+.suit-btn { position: relative; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 10px 2px 8px; border: 0; border-radius: 0 0 14px 14px; background: none; color: var(--ink); font: 600 12.5px/1.2 var(--body); cursor: pointer; transition: background .2s; }
+.suit-btn::before { content: ''; position: absolute; left: -4px; right: -4px; top: 0; height: 4px; background: var(--gold-bright); }
+.suit-btn svg { display: block; width: 100%; max-width: 58px; height: auto; transform-origin: 50% 8%; transition: transform .2s ease; }
+.suit-btn:hover svg { transform: rotate(-6deg); }
+.suit-btn[aria-pressed="true"] { background: var(--blush); box-shadow: inset 0 -3px 0 var(--pink); }
+.wearing { margin-top: 16px; font-size: 15px; color: var(--muted); }
+.wearing strong { color: var(--strong); }
+.no-js-hide { display: none; }
+.js .no-js-hide { display: block; }
+
 /* ─── Responsive ─── */
 @container (max-width: 430px) { .plate { font-size: 12px; padding: 1px 8px 2px; } .loft-room .plate { font-size: 11px; } }
 @media (max-height: 780px) and (min-width: 1181px) { .view-house { align-items: start; } }
@@ -483,6 +566,23 @@ kbd { font: 600 11px var(--body); padding: 2px 7px; border-radius: 6px; border: 
   .box-burst { right: -8px; }
 }
 @media (hover: none) { kbd, .guide-item.keys { display: none; } .guide { grid-template-columns: 1fr; } }
+@media (max-height: 880px) and (min-width: 1181px) { .view-house { grid-template-columns: minmax(330px, clamp(440px, calc(100vw - var(--hw) * 1.4 - 170px), 540px)) minmax(0, 1fr); } }
+@media (max-width: 1180px) {
+  .shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 20px; }
+  .shelf-board { display: none; }
+}
+@media (max-width: 860px) {
+  .room-stage { order: -1; width: 100%; max-width: 440px; }
+  .dressup { grid-template-columns: 1fr; gap: 14px; }
+  .mirror { width: 190px; height: 270px; margin-left: auto; margin-right: auto; }
+  .suit-rail { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .hud-name { font-size: 26px; padding-top: 4px; }
+  .collection { padding: 34px 18px 26px; }
+  .shelf { display: flex; gap: 12px; margin: 22px -18px 0; padding: 4px 18px 16px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 18px; }
+  .shelf li { flex: 0 0 148px; scroll-snap-align: start; }
+}
 </style>
 </head>
 <body>
@@ -504,25 +604,25 @@ kbd { font: 600 11px var(--body); padding: 2px 7px; border-radius: 6px; border: 
         <ellipse cx="91" cy="111" rx="6" ry="3.5" fill="#FF6FA8" opacity=".38" stroke="none"/>
         <ellipse cx="129" cy="111" rx="6" ry="3.5" fill="#FF6FA8" opacity=".38" stroke="none"/>
         <path d="M101 118q9 7 18 0q-9 2.5-18 0z" fill="#C2185B" stroke="#8E1046" stroke-width="1.4"/>
-        <path d="M70 244h80l8 148h-38l-10-112-10 112H62z" fill="#E0218A"/>
-        <path d="M88 262l-7 126M132 262l7 126" stroke="#B0106A" stroke-width="1.5"/>
-        <path d="M64 392h34l3 9H61zM122 392h34l4 9h-41z" fill="#B0106A"/>
-        <path d="M74 166c2-12 16-18 36-18s34 6 36 18l6 80H68z" fill="#E0218A"/>
+        <path d="M70 244h80l8 148h-38l-10-112-10 112H62z" style="fill:var(--suit,#E0218A);transition:fill .28s,stroke .28s"/>
+        <path d="M88 262l-7 126M132 262l7 126" stroke-width="1.5" style="stroke:var(--suit-d,#B0106A);transition:fill .28s,stroke .28s"/>
+        <path d="M64 392h34l3 9H61zM122 392h34l4 9h-41z" style="fill:var(--suit-d,#B0106A);transition:fill .28s,stroke .28s"/>
+        <path d="M74 166c2-12 16-18 36-18s34 6 36 18l6 80H68z" style="fill:var(--suit,#E0218A);transition:fill .28s,stroke .28s"/>
         <path d="M99 150l11 36 11-36z" fill="#FFF6EC"/>
-        <path d="M99 150l11 36-9 20-15-44zM121 150l-11 36 9 20 15-44z" fill="#B0106A"/>
+        <path d="M99 150l11 36-9 20-15-44zM121 150l-11 36 9 20 15-44z" style="fill:var(--suit-d,#B0106A);transition:fill .28s,stroke .28s"/>
         <g fill="#FFFFFF" stroke="#3A1022" stroke-width="1"><circle cx="101.5" cy="153" r="2.1"/><circle cx="104" cy="158" r="2.1"/><circle cx="107" cy="161.5" r="2.1"/><circle cx="110" cy="163" r="2.1"/><circle cx="113" cy="161.5" r="2.1"/><circle cx="116" cy="158" r="2.1"/><circle cx="118.5" cy="153" r="2.1"/></g>
-        <path d="M128 188l12-2" stroke="#B0106A" stroke-width="1.6"/>
+        <path d="M128 188l12-2" stroke-width="1.6" style="stroke:var(--suit-d,#B0106A);transition:fill .28s,stroke .28s"/>
         <path d="M130 186l3-6 4 5z" fill="#FFF6EC" stroke-width="1.2"/>
-        <rect x="70" y="240" width="80" height="8" fill="#B0106A"/>
+        <rect x="70" y="240" width="80" height="8" style="fill:var(--suit-d,#B0106A);transition:fill .28s,stroke .28s"/>
         <rect x="104" y="238.5" width="12" height="11" rx="2" fill="#E8B23A"/>
         <circle cx="110" cy="216" r="2.6" fill="#E8B23A"/><circle cx="110" cy="229" r="2.6" fill="#E8B23A"/>
         <path d="M80 166l-22 44 22 28" stroke="#3A1022" stroke-width="24"/>
-        <path d="M80 166l-22 44 22 28" stroke="#E0218A" stroke-width="19"/>
+        <path d="M80 166l-22 44 22 28" stroke-width="19" style="stroke:var(--suit,#E0218A);transition:fill .28s,stroke .28s"/>
         <circle cx="82" cy="238" r="8" style="fill:var(--skin,#8B5A3C)"/>
         <rect x="138" y="204" width="50" height="33" rx="4" fill="#FFF6EC"/>
         <path d="M163 228c-5-3.6-6.6-6.8-3.9-8.3 1.6-.9 3.2.1 3.9 1.2.7-1.1 2.3-2.1 3.9-1.2 2.7 1.5 1.1 4.7-3.9 8.3z" fill="#E0218A" stroke="none"/>
         <path d="M140 166l22 40-12 18" stroke="#3A1022" stroke-width="24"/>
-        <path d="M140 166l22 40-12 18" stroke="#E0218A" stroke-width="19"/>
+        <path d="M140 166l22 40-12 18" stroke-width="19" style="stroke:var(--suit,#E0218A);transition:fill .28s,stroke .28s"/>
         <circle cx="150" cy="226" r="8" style="fill:var(--skin,#8B5A3C)"/>
         <path d="M110 52C88 52 76 64 75 86c-1 18 0 36-2 54-1 16-4 30-7 42l15 3c3-15 3-33 3-49 0-20-2-38 0-50 2-12 12-22 26-24z" style="fill:var(--hair,#1F0F0A)"/>
         <path d="M110 52c22 0 34 12 35 34 1 18 0 36 2 54 1 16 4 30 7 42l-15 3c-3-15-3-33-3-49 0-20 2-38 0-50-2-12-12-22-26-24z" style="fill:var(--hair,#1F0F0A)"/>
@@ -825,6 +925,18 @@ kbd { font: 600 11px var(--body); padding: 2px 7px; border-radius: 6px; border: 
       </g>
     </symbol>
 
+    <symbol id="ic-blazer" viewBox="0 0 56 62">
+      <g fill="none" stroke="#3A1022" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M28 13V9.6a3 3 0 1 0-3-3" stroke="#A87508" stroke-width="2.4"/>
+        <path d="M19 13h18l11 6 4 25-7 2-2-15v27H13V31l-2 15-7-2 4-25z" style="fill:var(--c,#E0218A)"/>
+        <path d="M19 13l9 21 9-21z" fill="#FFF6EC"/>
+        <path d="M19 13l9 21-5 7-8-24zM37 13l-9 21 5 7 8-24z" style="fill:var(--d,#B0106A)"/>
+        <circle cx="28" cy="45" r="1.9" fill="#E8B23A" stroke-width="1.2"/><circle cx="28" cy="52" r="1.9" fill="#E8B23A" stroke-width="1.2"/>
+      </g>
+    </symbol>
+    <symbol id="ic-sparkle" viewBox="0 0 24 24">
+      <path d="M12 1.6c.9 5.8 4.1 9.2 10.4 10.4C16.1 13.2 12.9 16.6 12 22.4 11.1 16.6 7.9 13.2 1.6 12 7.9 10.8 11.1 7.4 12 1.6z" stroke="#3A1022" stroke-width="1.6" stroke-linejoin="round"/>
+    </symbol>
     <symbol id="ic-house" viewBox="0 0 24 24">
       <path d="M2.5 11L12 3.2l9.5 7.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M5.5 10v10.5h13V10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
@@ -854,8 +966,11 @@ kbd { font: 600 11px var(--body); padding: 2px 7px; border-radius: 6px; border: 
 <main id="house" class="house-screen" aria-label="The Dream House">
   <div class="view-house">
     <section class="intro">
-      <span class="kicker-script">Welcome to my dream house</span>
-      <h1 class="intro-name"><span class="first">Tolulope</span>Oluyadi</h1>
+      <span class="ribbon"><span>Welcome to my dream house</span></span>
+      <div class="lockup">
+        <h1 class="intro-name"><span class="first">Tolulope</span> <span class="last">Oluyadi</span></h1>
+        <div class="hero-burst" aria-hidden="true"><svg viewBox="0 0 100 100"><polygon points="50.0,2.0 57.6,11.7 68.4,5.7 71.7,17.6 83.9,16.1 82.4,28.3 94.3,31.6 88.3,42.4 98.0,50.0 88.3,57.6 94.3,68.4 82.4,71.7 83.9,83.9 71.7,82.4 68.4,94.3 57.6,88.3 50.0,98.0 42.4,88.3 31.6,94.3 28.3,82.4 16.1,83.9 17.6,71.7 5.7,68.4 11.7,57.6 2.0,50.0 11.7,42.4 5.7,31.6 17.6,28.3 16.1,16.1 28.3,17.6 31.6,5.7 42.4,11.7" fill="#E8B23A" stroke="#3A1022" stroke-width="2.5" stroke-linejoin="round"/></svg><span>11 rooms to explore!</span></div>
+      </div>
       <p class="intro-tag">People, Process &amp; Data</p>
       <p class="intro-desc">I build trustworthy systems by translating between people, process, and data, turning messy, cross-functional problems into structured, auditable solutions that scale. My work spans enterprise Source-to-Pay delivery, generative AI routing, legal case management, program evaluation, and international field research.</p>
       <div class="intro-actions">
@@ -873,7 +988,7 @@ kbd { font: 600 11px var(--body); padding: 2px 7px; border-radius: 6px; border: 
 
     <section class="scene" aria-label="Rooms of the house">
       <div class="doll-col" aria-hidden="true">
-        <div class="bubble" id="bubble"><span class="bubble-name">Hi, I&rsquo;m Tolulope!</span><span class="bubble-text">Every room in my house shows a different side of how I work. Pick one to step inside.</span></div>
+        <div class="bubble" id="bubble"><span class="bubble-name">Hi, I&rsquo;m Tolulope!</span><span class="bubble-text">Every room shows a different side of how I work. Point at one and I&rsquo;ll change into the right suit.</span></div>
         <div class="doll-stand"><svg viewBox="0 0 220 420"><use href="#doll"/></svg></div>
       </div>
       <nav class="house" id="houseMap" aria-label="Rooms">
@@ -903,6 +1018,32 @@ kbd { font: 600 11px var(--body); padding: 2px 7px; border-radius: 6px; border: 
       </nav>
     </section>
   </div>
+  <section class="collection" id="collection" aria-labelledby="collectionTitle">
+    <div class="collection-in">
+      <div class="collection-head">
+        <h2 class="collection-title" id="collectionTitle">The Career Collection<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sparkle"/></svg></h2>
+        <p class="collection-sub">Each one is a role I&rsquo;ve played. Pick a doll to see the work behind her suit.</p>
+      </div>
+      <ul class="shelf">
+        <li><a class="career" href="#command-center" data-enter aria-label="Delivery Lead Tolulope: ProcureHub, in Command Center"><span class="career-name">Delivery Lead</span><span class="career-window" style="--suit:#2F4CD1;--suit-d:#1B2F94"><svg viewBox="0 0 220 420" aria-hidden="true"><use href="#doll"/></svg></span><span class="career-proj">ProcureHub</span><span class="career-proof">8 categories taken to UAT</span></a></li>
+        <li><a class="career" href="#ai-lab" data-enter aria-label="AI Builder Tolulope: Gen-AI Intake Routing, in AI Lab"><span class="career-name">AI Builder</span><span class="career-window" style="--suit:#9A5CE6;--suit-d:#6C36B8"><svg viewBox="0 0 220 420" aria-hidden="true"><use href="#doll"/></svg></span><span class="career-proj">Gen-AI Intake Routing</span><span class="career-proof">40 to 50% less triage time</span></a></li>
+        <li><a class="career" href="#library" data-enter aria-label="Process Designer Tolulope: Case IQ, in The Library"><span class="career-name">Process Designer</span><span class="career-window" style="--suit:#F5B21B;--suit-d:#B97C00"><svg viewBox="0 0 220 420" aria-hidden="true"><use href="#doll"/></svg></span><span class="career-proj">Case IQ</span><span class="career-proof">3 service areas at once</span></a></li>
+        <li><a class="career" href="#observatory" data-enter aria-label="Evaluator Tolulope: Janney Grants, in Observatory"><span class="career-name">Evaluator</span><span class="career-window" style="--suit:#EDE7FF;--suit-d:#A99BE0"><svg viewBox="0 0 220 420" aria-hidden="true"><use href="#doll"/></svg></span><span class="career-proj">Janney Grants</span><span class="career-proof">40 years of grants to measure</span></a></li>
+        <li><a class="career" href="#passport-suite" data-enter aria-label="Researcher Tolulope: Voyager Research, in Passport Suite"><span class="career-name">Researcher</span><span class="career-window" style="--suit:#FF6B4A;--suit-d:#C9412A"><svg viewBox="0 0 220 420" aria-hidden="true"><use href="#doll"/></svg></span><span class="career-proj">Voyager Research</span><span class="career-proof">Fieldwork in Japan and Nigeria</span></a></li>
+        <li><a class="career" href="#studio" data-enter aria-label="Grad Student Tolulope: Master&rsquo;s at USC, in The Studio"><span class="career-name">Grad Student</span><span class="career-window" style="--suit:#B01E36;--suit-d:#74101F"><svg viewBox="0 0 220 420" aria-hidden="true"><use href="#doll"/></svg></span><span class="career-proj">Master&rsquo;s at USC</span><span class="career-proof">New for Fall 2026</span></a></li>
+        <li><a class="career" href="#poolside-bar" data-enter aria-label="Business Builder Tolulope: Sipfinity, in Poolside Bar"><span class="career-name">Business Builder</span><span class="career-window" style="--suit:#14B8B0;--suit-d:#0B7F79"><svg viewBox="0 0 220 420" aria-hidden="true"><use href="#doll"/></svg></span><span class="career-proj">Sipfinity</span><span class="career-proof">About 7 events a month</span></a></li>
+        <li><a class="career" href="#garden-room" data-enter aria-label="Community Leader Tolulope: Teaching &amp; Policy, in Garden Room"><span class="career-name">Community Leader</span><span class="career-window" style="--suit:#2FA866;--suit-d:#1D7446"><svg viewBox="0 0 220 420" aria-hidden="true"><use href="#doll"/></svg></span><span class="career-proj">Teaching &amp; Policy</span><span class="career-proof">From student to instructor</span></a></li>
+      </ul>
+      <div class="shelf-board" aria-hidden="true"></div>
+      <footer class="site-foot">
+        <span class="foot-name">Tolulope Oluyadi</span>
+        <button type="button" data-contact>Contact me</button>
+        <a href="https://www.linkedin.com/in/tolulope-oluyadi" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/tolulopeoluyadi" target="_blank" rel="noopener">GitHub</a>
+        <a href="#all">Every room on one page</a>
+      </footer>
+    </div>
+  </section>
 </main>
 
 <!-- ═══ 00 LIVING ROOM ═══ -->
@@ -1043,7 +1184,7 @@ kbd { font: 600 11px var(--body); padding: 2px 7px; border-radius: 6px; border: 
       <p class="room-lede">Assistant lead on APL&rsquo;s ServiceNow Source-to-Pay implementation, consolidating fragmented purchasing procedures and legacy systems into a single platform for the entire lab.</p>
       <div class="room-tags"><span class="room-tag">ServiceNow</span><span class="room-tag">Source-to-Pay</span><span class="room-tag">QA / UAT</span><span class="room-tag">Federal Acquisition</span><span class="room-tag">Roadmapping</span></div>
     </div>
-    <div class="room-frame wp-dots"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#sc-command"/></svg></div>
+    <div class="room-stage" style="--suit:#2F4CD1;--suit-d:#1B2F94"><div class="room-frame wp-dots"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#sc-command"/></svg></div><svg class="room-doll" viewBox="0 0 220 420" aria-hidden="true"><use href="#doll"/></svg></div>
   </header>
   <div class="tags">
     <div class="tag"><div class="tag-num"><span data-count="8">8</span></div><div class="tag-label">purchasing categories tested and taken to UAT on schedule</div></div>
@@ -1171,7 +1312,7 @@ kbd { font: 600 11px var(--body); padding: 2px 7px; border-radius: 6px; border: 
       <p class="room-lede">Built and shipped a generative-AI routing system on ServiceNow that classifies incoming requests, routes them to the right team, and sends uncertain cases to a person. Cut triage time by 40 to 50%.</p>
       <div class="room-tags"><span class="room-tag">ServiceNow</span><span class="room-tag">Custom LLM</span><span class="room-tag">Prompt Engineering</span><span class="room-tag">A/B Testing</span><span class="room-tag">Human-in-the-Loop</span></div>
     </div>
-    <div class="room-frame wp-lilac"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#sc-lab"/></svg></div>
+    <div class="room-stage" style="--suit:#9A5CE6;--suit-d:#6C36B8"><div class="room-frame wp-lilac"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#sc-lab"/></svg></div><svg class="room-doll" viewBox="0 0 220 420" aria-hidden="true"><use href="#doll"/></svg></div>
   </header>
   <div class="tags">
     <div class="tag"><div class="tag-num"><span data-count="40">40</span>&ndash;50%</div><div class="tag-label">reduction in triage time</div></div>
@@ -1309,7 +1450,7 @@ kbd { font: 600 11px var(--body); padding: 2px 7px; border-radius: 6px; border: 
       <p class="room-lede">Served as primary liaison between APL Legal and IT to replace a manual, email-driven intake process with a structured, defensible case management platform across three sensitive service areas.</p>
       <div class="room-tags"><span class="room-tag">Workflow Design</span><span class="room-tag">Change Mgmt</span><span class="room-tag">Stakeholder Alignment</span><span class="room-tag">Vendor Management</span></div>
     </div>
-    <div class="room-frame wp-damask"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#sc-library"/></svg></div>
+    <div class="room-stage" style="--suit:#F5B21B;--suit-d:#B97C00"><div class="room-frame wp-damask"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#sc-library"/></svg></div><svg class="room-doll" viewBox="0 0 220 420" aria-hidden="true"><use href="#doll"/></svg></div>
   </header>
   <div class="tags">
     <div class="tag"><div class="tag-num"><span data-count="3">3</span></div><div class="tag-label">sensitive service areas deployed at once</div></div>
@@ -1445,7 +1586,7 @@ kbd { font: 600 11px var(--body); padding: 2px 7px; border-radius: 6px; border: 
       <p class="room-lede">Built the data foundation and instruments for a mixed-methods evaluation of 40 years of staff-driven innovation investments at JHU APL.</p>
       <div class="room-tags"><span class="room-tag">Mixed Methods</span><span class="room-tag">Bibliometrics</span><span class="room-tag">Logic Model</span><span class="room-tag">Surveys &amp; Interviews</span></div>
     </div>
-    <div class="room-frame wp-blush"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#sc-observatory"/></svg></div>
+    <div class="room-stage" style="--suit:#EDE7FF;--suit-d:#A99BE0"><div class="room-frame wp-blush"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#sc-observatory"/></svg></div><svg class="room-doll" viewBox="0 0 220 420" aria-hidden="true"><use href="#doll"/></svg></div>
   </header>
   <div class="tags">
     <div class="tag"><div class="tag-num"><span data-count="40">40</span> yrs</div><div class="tag-label">of staff-driven innovation investments to evaluate</div></div>
@@ -1562,7 +1703,7 @@ kbd { font: 600 11px var(--body); padding: 2px 7px; border-radius: 6px; border: 
       <p class="room-lede">Obama-Chesky Voyager Scholar research across Japan and Nigeria on healthcare technology adoption, trust, and access equity.</p>
       <div class="room-tags"><span class="room-tag">Health Tech</span><span class="room-tag">Japan &amp; Nigeria</span><span class="room-tag">Trust Design</span><span class="room-tag">Field Research</span></div>
     </div>
-    <div class="room-frame wp-peach"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#sc-passport"/></svg></div>
+    <div class="room-stage" style="--suit:#FF6B4A;--suit-d:#C9412A"><div class="room-frame wp-peach"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#sc-passport"/></svg></div><svg class="room-doll" viewBox="0 0 220 420" aria-hidden="true"><use href="#doll"/></svg></div>
   </header>
   <div class="tags">
     <div class="tag"><div class="tag-num"><span data-count="2">2</span></div><div class="tag-label">countries studied: Japan and Nigeria</div></div>
@@ -1686,7 +1827,7 @@ kbd { font: 600 11px var(--body); padding: 2px 7px; border-radius: 6px; border: 
       <p class="room-lede">I&rsquo;m earning my master&rsquo;s online at USC&rsquo;s Iovine and Young Academy, in a program built where design, business, and technology meet. This room holds what I&rsquo;m making there, plus a few projects from before.</p>
       <div class="room-tags"><span class="room-tag">Product Management</span><span class="room-tag">Design Thinking</span><span class="room-tag">Creative Problem Solving</span><span class="room-tag">User Research</span></div>
     </div>
-    <div class="room-frame wp-mint"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#sc-studio"/></svg></div>
+    <div class="room-stage" style="--suit:#B01E36;--suit-d:#74101F"><div class="room-frame wp-mint"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#sc-studio"/></svg></div><svg class="room-doll" viewBox="0 0 220 420" aria-hidden="true"><use href="#doll"/></svg></div>
   </header>
   <div class="tags">
     <div class="tag"><div class="tag-num">Fall 2026</div><div class="tag-label">when I started my master&rsquo;s at USC</div></div>
@@ -1791,7 +1932,7 @@ kbd { font: 600 11px var(--body); padding: 2px 7px; border-radius: 6px; border: 
       <p class="room-lede">My sister is the talent behind Sipfinity, a Maryland mixology company that bartends private events. Since 2024 I have built the business side, so she can focus on the drinks.</p>
       <div class="room-tags"><span class="room-tag">Business Model</span><span class="room-tag">Pricing</span><span class="room-tag">Operations</span><span class="room-tag">Small Business</span></div>
     </div>
-    <div class="room-frame wp-sky"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#sc-bar"/></svg></div>
+    <div class="room-stage" style="--suit:#14B8B0;--suit-d:#0B7F79"><div class="room-frame wp-sky"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#sc-bar"/></svg></div><svg class="room-doll" viewBox="0 0 220 420" aria-hidden="true"><use href="#doll"/></svg></div>
   </header>
   <div class="tags">
     <div class="tag"><div class="tag-num">~<span data-count="7">7</span></div><div class="tag-label">events booked a month</div></div>
@@ -1819,7 +1960,7 @@ kbd { font: 600 11px var(--body); padding: 2px 7px; border-radius: 6px; border: 
       <p class="room-lede">Teaching girls to code, leading community service, and contributing to cybersecurity policy work. Making technology easier to understand for the people it affects is the same translation work that runs through every other room in this house.</p>
       <div class="room-tags"><span class="room-tag">Mentorship</span><span class="room-tag">Teaching</span><span class="room-tag">Cyber Policy</span><span class="room-tag">Community Service</span></div>
     </div>
-    <div class="room-frame wp-sky"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#sc-garden"/></svg></div>
+    <div class="room-stage" style="--suit:#2FA866;--suit-d:#1D7446"><div class="room-frame wp-sky"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#sc-garden"/></svg></div><svg class="room-doll" viewBox="0 0 220 420" aria-hidden="true"><use href="#doll"/></svg></div>
   </header>
   <div class="tags">
     <div class="tag"><div class="tag-num">Student &rarr; Instructor</div><div class="tag-label">my path at Black Girls Code</div></div>
@@ -1848,6 +1989,29 @@ kbd { font: 600 11px var(--body); padding: 2px 7px; border-radius: 6px; border: 
     </div>
     <div class="room-frame wp-gingham"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#sc-closet"/></svg></div>
   </header>
+  <section class="room-section no-js-hide" id="closet--suits">
+    <div class="section-label">The Suit Rack</div>
+    <div class="section-title">Pick My Suit</div>
+    <p class="section-subtitle">Every room in the house has its own suit color. Take one off the rack and I&rsquo;ll wear it around the house.</p>
+    <div class="dressup">
+      <div class="mirror" aria-hidden="true"><svg viewBox="0 0 220 420"><use href="#doll"/></svg></div>
+      <div>
+        <div class="suit-rail" role="group" aria-label="Suit colors">
+          <button type="button" class="suit-btn" data-suit="pink" aria-pressed="true" title="Signature Pink" style="--c:#E0218A;--d:#B0106A"><svg viewBox="0 0 56 62" aria-hidden="true"><use href="#ic-blazer"/></svg><span>Signature Pink</span></button>
+          <button type="button" class="suit-btn" data-suit="sapphire" aria-pressed="false" title="Sapphire, worn by Delivery Lead Tolulope" style="--c:#2F4CD1;--d:#1B2F94"><svg viewBox="0 0 56 62" aria-hidden="true"><use href="#ic-blazer"/></svg><span>Sapphire</span></button>
+          <button type="button" class="suit-btn" data-suit="lilac" aria-pressed="false" title="Lilac, worn by AI Builder Tolulope" style="--c:#9A5CE6;--d:#6C36B8"><svg viewBox="0 0 56 62" aria-hidden="true"><use href="#ic-blazer"/></svg><span>Lilac</span></button>
+          <button type="button" class="suit-btn" data-suit="marigold" aria-pressed="false" title="Marigold, worn by Process Designer Tolulope" style="--c:#F5B21B;--d:#B97C00"><svg viewBox="0 0 56 62" aria-hidden="true"><use href="#ic-blazer"/></svg><span>Marigold</span></button>
+          <button type="button" class="suit-btn" data-suit="moonlight" aria-pressed="false" title="Moonlight, worn by Evaluator Tolulope" style="--c:#EDE7FF;--d:#A99BE0"><svg viewBox="0 0 56 62" aria-hidden="true"><use href="#ic-blazer"/></svg><span>Moonlight</span></button>
+          <button type="button" class="suit-btn" data-suit="coral" aria-pressed="false" title="Coral, worn by Researcher Tolulope" style="--c:#FF6B4A;--d:#C9412A"><svg viewBox="0 0 56 62" aria-hidden="true"><use href="#ic-blazer"/></svg><span>Coral</span></button>
+          <button type="button" class="suit-btn" data-suit="cardinal" aria-pressed="false" title="Cardinal, worn by Grad Student Tolulope" style="--c:#B01E36;--d:#74101F"><svg viewBox="0 0 56 62" aria-hidden="true"><use href="#ic-blazer"/></svg><span>Cardinal</span></button>
+          <button type="button" class="suit-btn" data-suit="aqua" aria-pressed="false" title="Aqua, worn by Business Builder Tolulope" style="--c:#14B8B0;--d:#0B7F79"><svg viewBox="0 0 56 62" aria-hidden="true"><use href="#ic-blazer"/></svg><span>Aqua</span></button>
+          <button type="button" class="suit-btn" data-suit="emerald" aria-pressed="false" title="Emerald, worn by Community Leader Tolulope" style="--c:#2FA866;--d:#1D7446"><svg viewBox="0 0 56 62" aria-hidden="true"><use href="#ic-blazer"/></svg><span>Emerald</span></button>
+          <button type="button" class="suit-btn" data-suit="onyx" aria-pressed="false" title="Onyx" style="--c:#2B1F2B;--d:#120B14"><svg viewBox="0 0 56 62" aria-hidden="true"><use href="#ic-blazer"/></svg><span>Onyx</span></button>
+        </div>
+        <p class="wearing" aria-live="polite">Now wearing: <strong id="suitName">Signature Pink</strong></p>
+      </div>
+    </div>
+  </section>
   <section class="room-section" id="closet--racks">
     <div class="section-label">The Racks</div>
     <div class="section-title">Everything on the Hangers</div>
@@ -1870,7 +2034,7 @@ kbd { font: 600 11px var(--body); padding: 2px 7px; border-radius: 6px; border: 
       <p class="room-lede">Every project in this portfolio started with a messy problem that couldn&rsquo;t be solved by technology alone; it required translating between people, designing processes that hold up under pressure, and building measurement into the system from day one.</p>
       
     </div>
-    <div class="room-frame wp-sky"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#sc-door"/></svg></div>
+    <div class="room-stage"><div class="room-frame wp-sky"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#sc-door"/></svg></div><svg class="room-doll" viewBox="0 0 220 420" aria-hidden="true"><use href="#doll"/></svg></div>
   </header>
   <section class="room-section" id="front-door--contact">
     <div class="contact-panel">
@@ -1995,10 +2159,12 @@ kbd { font: 600 11px var(--body); padding: 2px 7px; border-radius: 6px; border: 
     { id: 'studio', name: 'The Studio', portal: 'Studio', floor: 'Attic', wp: 'wp-mint', persona: 'Grad Student Tolulope', project: 'Master’s at USC · class projects', say: 'My master&rsquo;s at USC, plus class projects like the Take Phone.', icon: 'sc-studio', keys: 'masters master’s master\'s degree grad graduate school usc iovine young academy msidbt integrated design business technology product management prd take phone design thinking creative problem solving wellness travel habit projects outfit generator whats what\'s next financial literacy fashion studio courses' },
     { id: 'poolside-bar', name: 'Poolside Bar', portal: 'Poolside Bar', floor: 'Yard', wp: 'wp-sky', persona: 'Business Builder Tolulope', project: 'Sipfinity · Mixology Events', say: 'Sipfinity! I built the business side of my sister&rsquo;s mixology company.', icon: 'sc-bar', keys: 'sipfinity mixology bartending events small business entrepreneur side project pricing business model invoices booking sister' },
     { id: 'garden-room', name: 'Garden Room', portal: 'Garden Room', floor: 'Yard', wp: 'wp-sky', persona: 'Community Leader Tolulope', project: 'Community, teaching & policy', say: 'Where I give back: Black Girls Code, NSBE, and cyber policy work.', icon: 'sc-garden', keys: 'community black girls code bgc nsbe torch cyber policy cpli fellow fellowship mentorship mentoring teaching volunteering leadership' },
-    { id: 'closet', name: 'Walk-in Closet', portal: 'Walk-in Closet', floor: 'F1', wp: 'wp-gingham', persona: 'What I Wear to Work', project: 'Tools, methods & training', say: 'Everything I wear to work: my methods, tools, and training.', icon: 'sc-closet', keys: 'skills tools toolkit methods training certifications agile scrum iiba business analysis confluence azure devops sql r bigquery excel visio qualtrics mixpanel github aws react' },
+    { id: 'closet', name: 'Walk-in Closet', portal: 'Walk-in Closet', floor: 'F1', wp: 'wp-gingham', persona: 'What I Wear to Work', project: 'Tools, methods & training', say: 'Everything I wear to work: my methods, tools, and training.', icon: 'sc-closet', keys: 'dress up suit suits outfit colors change clothes skills tools toolkit methods training certifications agile scrum iiba business analysis confluence azure devops sql r bigquery excel visio qualtrics mixpanel github aws react' },
     { id: 'front-door', name: 'Front Door', portal: 'Front Door', floor: 'Yard', wp: 'wp-sky', persona: 'Let’s Connect', project: 'Contact', say: 'Want to work together? Ring the bell and send me a message.', icon: 'sc-door', keys: 'contact email linkedin github hire reach out connect thank you' },
   ];
   const byId = new Map(ROOMS.map((r, i) => [r.id, { ...r, index: i }]));
+  const SUITS = {"pink": ["Signature Pink", "#E0218A", "#B0106A"], "sapphire": ["Sapphire", "#2F4CD1", "#1B2F94"], "lilac": ["Lilac", "#9A5CE6", "#6C36B8"], "marigold": ["Marigold", "#F5B21B", "#B97C00"], "moonlight": ["Moonlight", "#EDE7FF", "#A99BE0"], "coral": ["Coral", "#FF6B4A", "#C9412A"], "cardinal": ["Cardinal", "#B01E36", "#74101F"], "aqua": ["Aqua", "#14B8B0", "#0B7F79"], "emerald": ["Emerald", "#2FA866", "#1D7446"], "onyx": ["Onyx", "#2B1F2B", "#120B14"]};
+  const ROOM_SUIT = {"command-center": "sapphire", "ai-lab": "lilac", "library": "marigold", "observatory": "moonlight", "passport-suite": "coral", "studio": "cardinal", "poolside-bar": "aqua", "garden-room": "emerald"};
   const FLOOR_NAME = { F1: 'Floor 1', F2: 'Floor 2', F3: 'Floor 3', Attic: 'Attic', Yard: 'The Yard' };
   const FLOOR_POS = { F3: 0, Attic: 0, F2: 1, F1: 2, Yard: 2 };
   const FLOOR_LABEL = { F3: '3', F2: '2', F1: '1', Attic: 'A', Yard: 'G' };
@@ -2075,13 +2241,52 @@ kbd { font: 600 11px var(--body); padding: 2px 7px; border-radius: 6px; border: 
     void bubble.offsetWidth;
     bubble.classList.add('swap');
   }
+  const dollStand = $('.doll-stand');
+  const bubbleHome = { name: $('.bubble-name', bubble).textContent, text: $('.bubble-text', bubble).innerHTML };
+  let worn = null;
+  function wear(el, key) {
+    const s = key && SUITS[key];
+    if (s) { el.style.setProperty('--suit', s[1]); el.style.setProperty('--suit-d', s[2]); }
+    else { el.style.removeProperty('--suit'); el.style.removeProperty('--suit-d'); }
+  }
+  function dressFor(id) {
+    const key = (id && ROOM_SUIT[id]) || null;
+    if (key === worn) return;
+    worn = key;
+    wear(dollStand, key);
+    if (reduceMotion) return;
+    dollStand.classList.remove('hop');
+    void dollStand.offsetWidth;
+    dollStand.classList.add('hop');
+  }
+  function resetDoll() {
+    dressFor(null);
+    $('.bubble-name', bubble).textContent = bubbleHome.name;
+    $('.bubble-text', bubble).innerHTML = bubbleHome.text;
+  }
   $$('.room-tile').forEach(tile => {
     const id = tile.dataset.room;
     const r = byId.get(id);
-    const on = () => { showPreview(id); moveCar(r.floor); };
+    const on = () => { showPreview(id); moveCar(r.floor); dressFor(id); };
     tile.addEventListener('mouseenter', on);
     tile.addEventListener('focus', on);
   });
+  houseMap.addEventListener('mouseleave', resetDoll);
+  houseMap.addEventListener('focusout', e => { if (!houseMap.contains(e.relatedTarget)) resetDoll(); });
+
+  /* ── Dress-up: pick a suit in the closet ── */
+  const suitBtns = $$('[data-suit]');
+  function setSuit(key, chosen) {
+    if (!SUITS[key]) key = 'pink';
+    if (key === 'pink') { root.style.removeProperty('--suit'); root.style.removeProperty('--suit-d'); }
+    else { root.style.setProperty('--suit', SUITS[key][1]); root.style.setProperty('--suit-d', SUITS[key][2]); }
+    suitBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.suit === key)));
+    const label = $('#suitName');
+    if (label) label.textContent = SUITS[key][0];
+    if (chosen) store.set('dreamhouse-suit', key);
+  }
+  setSuit(store.get('dreamhouse-suit') || 'pink', false);
+  suitBtns.forEach(b => b.addEventListener('click', () => setSuit(b.dataset.suit, true)));
 
   /* ── Generated room chrome: in-room nav + next/prev ── */
   const thumb = r => `<span class="next-thumb ${r.wp}"><svg viewBox="0 0 160 100" aria-hidden="true"><use href="#${r.icon}"/></svg></span>`;
@@ -2280,6 +2485,7 @@ kbd { font: 600 11px var(--body); padding: 2px 7px; border-radius: 6px; border: 
   const ACTIONS = [
     { id: 'act-home', name: 'Back to the house', sub: 'See every room at once', glyph: '⌂', keys: 'home house map outside overview', run: goHome },
     { id: 'act-all', name: 'See every room on one page', sub: 'Best for skimming or printing', glyph: '☰', keys: 'all scroll print one page classic list', run: () => go('all') },
+    { id: 'act-dolls', name: 'See the Career Collection', sub: 'Eight dolls, one for each role', glyph: '♥', keys: 'career collection dolls doll boxes roles personas shelf', run: () => { if (parseRoute().view !== 'house') goHome(); setTimeout(() => $('#collection').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }), 80); } },
     { id: 'act-theme', name: 'Lights up or down', sub: 'Switch between day and evening', glyph: '☾', keys: 'dark night light day theme lights mode', run: () => themeBtn.click() },
     { id: 'act-contact', name: 'Send Tolulope a message', sub: 'Open the contact form', glyph: '✿', keys: 'contact message form hire reach out email get in touch', run: () => openContact() },
     { id: 'act-email', name: 'Email Tolulope', sub: 'oluyadit@gmail.com', glyph: '✉', keys: 'email contact mail message', run: () => { location.href = 'mailto:oluyadit@gmail.com'; } },
