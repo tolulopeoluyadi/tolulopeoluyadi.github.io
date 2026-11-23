@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tolulope Oluyadi | Dream House Portfolio</title>
-<meta name="description" content="Tolulope Oluyadi: project manager and business analyst. Step inside her dream house, where every room is a work sample: Source-to-Pay delivery, generative AI routing, legal case management, program evaluation, field research, graduate projects, and more.">
+<meta name="description" content="Tolulope Oluyadi: project manager and business analyst. Step inside her dream house, where every room is a work sample: Source-to-Pay delivery, generative AI routing, legal case management, program evaluation, field research, and a semester project at USC: the Take Phone.">
 <meta name="theme-color" content="#E0218A">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 11L12 3l10 8' stroke='%233A1022' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='5' y='10' width='14' height='11' rx='2' fill='%23E0218A' stroke='%233A1022' stroke-width='1.6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -583,6 +583,205 @@ html { scrollbar-color: var(--pink) var(--blush); }
   .shelf { display: flex; gap: 12px; margin: 22px -18px 0; padding: 4px 18px 16px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 18px; }
   .shelf li { flex: 0 0 148px; scroll-snap-align: start; }
 }
+/* ─── Semester project: the Take Phone (The Studio) ─── */
+.sr-anchor { display: block; height: 0; scroll-margin-top: calc(var(--hud-h) + 110px); }
+.role-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 22px; align-items: start; }
+.role-card { padding: 24px 28px 26px; background: var(--card); border: 2.5px solid var(--line); border-radius: 20px; box-shadow: 6px 6px 0 var(--hard); }
+.role-list { list-style: none; display: grid; gap: 12px; }
+.role-list li { display: flex; gap: 12px; font-size: 15.5px; line-height: 1.6; color: var(--muted); }
+.role-list svg { flex: 0 0 14px; width: 14px; height: 14px; margin-top: .4em; fill: var(--pink); }
+.role-list strong { color: var(--strong); }
+.role-split { padding: 24px 24px 20px; background: var(--card); border: 2px solid var(--line-soft); border-radius: 20px; }
+.split-list { list-style: none; counter-reset: split; display: grid; gap: 7px; }
+.split-list li { counter-increment: split; display: flex; align-items: center; gap: 10px; padding: 8px 12px; border: 2px solid transparent; border-radius: 12px; font-size: 14.5px; font-weight: 500; line-height: 1.35; background: var(--blush); }
+.split-list li::before { content: counter(split); flex: 0 0 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; font-size: 12.5px; font-weight: 700; color: var(--ink); background: var(--card); border: 1.5px solid var(--line-soft); }
+.split-list li.is-me { background: var(--pink); color: #fff; font-weight: 700; border-color: var(--line); }
+.split-list li.is-me::before { border-color: var(--line); }
+.split-list .badge { margin-left: auto; background: var(--gold-bright); color: #3A1022; }
+.split-note { margin-top: 12px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+.problem-row { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.problem-row .pain-grid { margin-top: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.stat-card { padding: 22px 22px 20px; color: #fff; background: var(--pink); border: 2.5px solid var(--line); border-radius: 20px; box-shadow: 6px 6px 0 var(--hard); }
+.stat-num { font-family: var(--display); font-weight: 900; font-size: 64px; line-height: 1; }
+.stat-label { margin-top: 10px; font-size: 14px; line-height: 1.5; }
+.heard-label { margin-top: 44px; }
+.insight { max-width: 860px; margin: 2px 0 22px; font-family: var(--display); font-style: italic; font-weight: 800; font-size: clamp(26px, 3vw, 36px); line-height: 1.2; }
+.quote-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.quote-card { margin: 0; padding: 20px 22px 18px; background: var(--card); border: 2px solid var(--line); border-radius: 20px 20px 20px 6px; box-shadow: 4px 4px 0 var(--hard); }
+.quote-card blockquote { font-size: 16px; font-weight: 500; line-height: 1.55; }
+.quote-card figcaption { margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--pink-deep); }
+.heard-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 28px; margin-top: 24px; max-width: 980px; }
+.heard-list li { padding-left: 14px; border-left: 3px solid var(--pink-soft); font-size: 15px; line-height: 1.6; color: var(--muted); }
+.heard-list strong { color: var(--strong); }
+.tp-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 26px; align-items: start; }
+.tp-figure { margin: 0; padding: 26px 22px 18px; border: 2.5px solid var(--line); border-radius: 24px; box-shadow: 8px 8px 0 var(--hard); background-color: #FFF4F9; background-image: linear-gradient(90deg, rgba(255,95,168,.12) 50%, transparent 50%), linear-gradient(rgba(255,95,168,.12) 50%, transparent 50%); background-size: 22px 22px; }
+.tp-shots { display: flex; justify-content: center; align-items: flex-end; gap: 7%; }
+.tp-shot { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.tp-shot:first-child { width: 44%; } .tp-shot:last-child { width: 35%; }
+.tp-shot svg { display: block; width: 100%; height: auto; filter: drop-shadow(5px 6px 0 rgba(58,16,34,.14)); }
+.tp-shot span { font-size: 13px; font-weight: 600; line-height: 1.35; color: #3A1022; }
+.tp-figure figcaption { margin-top: 18px; padding-top: 12px; border-top: 1.5px dashed rgba(58,16,34,.25); font-size: 13.5px; line-height: 1.55; color: #7A4A5C; }
+.tp-lists { display: grid; gap: 18px; }
+.keep-card { padding: 22px 24px; background: var(--card); border: 2.5px solid var(--line); border-radius: 20px; box-shadow: 5px 5px 0 var(--hard); }
+.keep-list { list-style: none; display: grid; gap: 10px; }
+.keep-list li { display: flex; gap: 10px; font-size: 15px; line-height: 1.5; }
+.keep-list li::before { content: ''; flex: 0 0 20px; height: 20px; border-radius: 50%; background: var(--pink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 13px no-repeat; }
+.leave-card { padding: 20px 24px; background: var(--card); border: 2px dashed var(--line-soft); border-radius: 20px; }
+.leave-card p { font-size: 15px; line-height: 1.6; color: var(--muted); }
+.vp-statement { max-width: 920px; margin: 30px 0 0; padding: 20px 26px 22px; border-left: 5px solid var(--pink); border-radius: 0 18px 18px 0; background: var(--blush); font-size: 17px; line-height: 1.65; }
+.vp-label { display: block; margin-bottom: 4px; font-family: var(--script); font-size: 23px; color: var(--pink); }
+.day-label { margin-top: 40px; }
+.day-strip { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: hidden; border: 2.5px solid var(--line); border-radius: 20px; background: var(--card); box-shadow: 5px 5px 0 var(--hard); }
+.day-strip li { display: grid; align-content: start; gap: 6px; padding: 18px 20px 20px; }
+.day-strip li + li { border-left: 2px dashed var(--line-soft); }
+.day-when { font-family: var(--script); font-size: 25px; line-height: 1; color: var(--pink); }
+.day-what { font-size: 14.5px; line-height: 1.55; color: var(--muted); }
+.swot { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.swot-cell { padding: 20px 22px; background: var(--card); border: 2px solid var(--line-soft); border-radius: 18px; }
+.swot-cell.s, .swot-cell.o { border-color: var(--pink-soft); }
+.swot-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-family: var(--display); font-weight: 800; font-size: 20px; }
+.swot-letter { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; font-style: italic; font-weight: 900; color: #fff; background: var(--pink); border: 2px solid var(--line); }
+.swot-cell.w .swot-letter, .swot-cell.t .swot-letter { color: #3A1022; background: var(--gold-bright); }
+.swot-cell ul, .prio ul { list-style: none; display: grid; gap: 7px; }
+.swot-cell li, .prio li { position: relative; padding-left: 15px; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+.swot-cell li::before, .prio li::before { content: ''; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 50%; background: var(--pink-soft); }
+.cmp-box { margin-top: 26px; overflow: hidden; border: 2.5px solid var(--line); border-radius: 18px; background: var(--card); box-shadow: 6px 6px 0 var(--hard); }
+.cmp-head { padding: 14px 18px 2px; font-family: var(--script); font-size: 25px; color: var(--pink); }
+.cmp-wrap { overflow-x: auto; }
+.vh-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cmp-table { width: 100%; min-width: 760px; border-collapse: collapse; }
+.cmp-table th, .cmp-table td { padding: 11px 14px; text-align: left; font-size: 14px; line-height: 1.4; border-bottom: 1.5px dashed var(--line-soft); }
+.cmp-table thead th { vertical-align: bottom; font-size: 13.5px; font-weight: 700; border-bottom: 2.5px solid var(--line); }
+.cmp-table thead th span { font-weight: 500; }
+.cmp-table tbody th { width: 21%; font-weight: 600; }
+.cmp-table td { color: var(--muted); }
+.cmp-table tr:last-child th, .cmp-table tr:last-child td { border-bottom: 0; }
+.cmp-table .is-take { color: var(--ink); font-weight: 600; background: var(--blush); }
+.cmp-table thead .is-take { color: #fff; background: var(--pink); }
+.yes, .no { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); }
+.yes::before, .no::before { content: ''; flex: 0 0 20px; height: 20px; border-radius: 50%; }
+.yes::before { background: var(--pink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 13px no-repeat; }
+.no::before { background: var(--blush) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.5 7.5l9 9M16.5 7.5l-9 9' fill='none' stroke='%237A4A5C' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center / 12px no-repeat; border: 1.5px solid var(--line-soft); }
+.nv { font-style: italic; color: var(--muted); }
+.cmp-note { max-width: 900px; margin-top: 14px; font-size: 14.5px; line-height: 1.65; color: var(--muted); }
+.cmp-note strong { color: var(--strong); }
+.pm { margin: 30px 0 24px; padding: 18px 20px 14px; background: var(--card); border: 2.5px solid var(--line); border-radius: 20px; box-shadow: 6px 6px 0 var(--hard); }
+.pm-head { margin: 0 0 2px 4px; font-family: var(--script); font-size: 25px; color: var(--pink); }
+.pm-wrap { overflow-x: auto; }
+.pm svg { display: block; width: 100%; height: auto; }
+.pm .pm-narrow { display: none; }
+.cmp-hint { display: none; }
+.pm-frame { fill: none; stroke: var(--line-soft); stroke-width: 2; }
+.pm-mid { stroke: var(--line-soft); stroke-width: 1.5; stroke-dasharray: 5 5; }
+.pm-ocean { fill: var(--check); }
+.pm-ocean-label { fill: var(--pink-deep); font: italic 700 15px var(--display); }
+.pm-axis { fill: var(--muted); font: 600 13px var(--body); }
+.pm-arrow { fill: none; stroke: var(--line-soft); stroke-width: 2; }
+.pm-arrow-head { fill: none; stroke: var(--line-soft); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pm-dot { fill: var(--muted); stroke: var(--card); stroke-width: 3; transition: fill .2s; }
+.pm-take { fill: var(--pink); stroke: var(--line); stroke-width: 2.5; }
+.pm-halo { fill: none; stroke: var(--pink-soft); stroke-width: 2.5; }
+.pm-name { fill: var(--ink); font: 700 14.5px var(--body); }
+.pm-price { fill: var(--muted); font: 500 13px var(--body); }
+.pm .pt:hover .pm-dot { fill: var(--pink-deep); }
+.pm figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 8px 4px 0; font-size: 13px; color: var(--muted); }
+.pm-key { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; color: var(--ink); }
+.pm-key i { width: 13px; height: 13px; border-radius: 50%; }
+.k-take { background: var(--pink); border: 2px solid var(--line); }
+.k-comp { background: var(--muted); }
+.ocean { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); margin-top: 22px; overflow: hidden; border: 2.5px solid var(--line); border-radius: 18px; }
+.ocean-col { padding: 18px 22px 20px; background: var(--card); }
+.ocean-col.is-take { color: #fff; background: var(--pink); }
+.ocean-head { margin-bottom: 6px; font-family: var(--script); font-size: 24px; line-height: 1.1; color: var(--pink); }
+.ocean-col.is-take .ocean-head { color: #fff; }
+.ocean-col p { font-size: 15px; line-height: 1.55; }
+.ocean-col:not(.is-take) p { color: var(--muted); }
+.mkt-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr); gap: 22px; align-items: start; }
+.mkt { padding: 18px 20px 20px; border: 2.5px solid var(--line); border-radius: 22px; }
+.mkt.tam { background: var(--blush); box-shadow: 6px 6px 0 var(--hard); }
+.mkt.sam { margin-top: 14px; background: var(--card); }
+.mkt.som { margin-top: 14px; color: #fff; background: var(--pink); }
+.mkt-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+.mkt-name { font-family: var(--script); font-size: 27px; line-height: 1; color: var(--pink); }
+.mkt-val { font-family: var(--display); font-weight: 900; font-size: 34px; line-height: 1.05; }
+.mkt-sub { font-size: 14px; font-weight: 600; color: var(--muted); }
+.mkt p { max-width: 640px; margin-top: 6px; font-size: 14.5px; line-height: 1.55; color: var(--muted); }
+.mkt.som .mkt-name, .mkt.som .mkt-sub, .mkt.som p { color: #fff; }
+.mkt-bench { margin-top: 0; }
+.aud-steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 4px 0 24px; }
+.aud-steps li { position: relative; display: grid; align-content: start; gap: 5px; padding: 18px 20px; background: var(--card); border: 2px solid var(--line-soft); border-radius: 18px; }
+.aud-steps li:first-child { border: 2.5px solid var(--line); box-shadow: 5px 5px 0 var(--hard); }
+.aud-steps li + li::before { content: ''; position: absolute; left: -15px; top: 50%; width: 9px; height: 9px; border-top: 2.5px solid var(--pink); border-right: 2.5px solid var(--pink); transform: translateY(-50%) rotate(45deg); }
+.aud-when { font-family: var(--script); font-size: 23px; line-height: 1; color: var(--pink); }
+.aud-who { font-size: 16px; font-weight: 700; line-height: 1.35; }
+.aud-why { font-size: 14px; line-height: 1.5; color: var(--muted); }
+.gtm-measure { max-width: 880px; margin-top: 22px; font-size: 15px; line-height: 1.65; color: var(--muted); }
+.gtm-measure strong { color: var(--strong); }
+.prio-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.prio { padding: 20px 22px; background: var(--card); border: 2px solid var(--line-soft); border-radius: 18px; }
+.prio.p0 { border: 2.5px solid var(--line); box-shadow: 5px 5px 0 var(--hard); }
+.prio.p0 ul { grid-template-columns: 1fr 1fr; gap: 7px 18px; }
+.prio-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 15.5px; font-weight: 700; }
+.prio-tag { padding: 3px 10px; border-radius: 8px; font-size: 13px; font-weight: 800; color: #fff; background: var(--pink); border: 2px solid var(--line); }
+.prio.p1 .prio-tag { color: #3A1022; background: var(--gold-bright); }
+.prio.p2 .prio-tag { color: var(--ink); background: var(--blush); }
+.phase-label { margin-top: 36px; }
+.phases { list-style: none; counter-reset: phase; display: flex; align-items: stretch; }
+.phase { counter-increment: phase; flex: 1 1 0; display: grid; align-content: start; gap: 4px; padding: 16px 18px 18px; background: var(--card); border: 2.5px solid var(--line); border-radius: 16px; box-shadow: 4px 4px 0 var(--hard); }
+.phase-name { font-family: var(--display); font-weight: 800; font-size: 19px; }
+.phase-name::before { content: counter(phase) '. '; color: var(--pink); }
+.phase-what { font-size: 14px; line-height: 1.5; color: var(--muted); }
+.gate { position: relative; flex: 0 0 124px; display: grid; justify-items: center; align-content: start; gap: 3px; padding: 22px 6px 0; text-align: center; }
+.gate::before { content: ''; position: absolute; left: 0; right: 0; top: 33px; border-top: 2.5px dashed var(--pink-soft); }
+.gate-dia { position: relative; width: 22px; height: 22px; margin-bottom: 6px; transform: rotate(45deg); background: var(--gold-bright); border: 2.5px solid var(--line); }
+.gate-name { font-size: 13.5px; font-weight: 700; }
+.gate-what { font-size: 12.5px; line-height: 1.35; color: var(--muted); }
+[data-theme="night"] .split-list li.is-me, [data-theme="night"] .stat-card, [data-theme="night"] .swot-cell.s .swot-letter, [data-theme="night"] .swot-cell.o .swot-letter,
+[data-theme="night"] .cmp-table thead .is-take, [data-theme="night"] .ocean-col.is-take, [data-theme="night"] .ocean-col.is-take .ocean-head,
+[data-theme="night"] .mkt.som, [data-theme="night"] .mkt.som .mkt-name, [data-theme="night"] .mkt.som .mkt-sub, [data-theme="night"] .mkt.som p, [data-theme="night"] .prio.p0 .prio-tag { color: #2A0620; }
+[data-theme="night"] .tp-figure { filter: brightness(.92); }
+.proj-mine { font-family: var(--script); font-size: 21px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--pink); margin: 4px 0 4px; }
+@media (max-height: 800px) and (min-width: 1181px) {
+  .facts { gap: 4px; margin-top: 12px; }
+  .intro-desc { line-height: 1.55; }
+  .visits { margin-top: 10px; }
+}
+@media (min-width: 861px) and (max-width: 1120px) {
+  .problem-row { grid-template-columns: 1fr; }
+  .quote-grid { grid-template-columns: 1fr 1fr; }
+  .day-strip { grid-template-columns: 1fr 1fr; }
+  .day-strip li:nth-child(3) { border-left: 0; }
+  .day-strip li:nth-child(n+3) { border-top: 2px dashed var(--line-soft); }
+  .prio-grid { grid-template-columns: 1fr 1fr; }
+  .prio.p0 { grid-column: 1 / -1; }
+}
+@media (max-width: 860px) {
+  .role-grid, .problem-row, .tp-grid, .mkt-grid, .ocean, .swot { grid-template-columns: 1fr; }
+  .problem-row .pain-grid, .quote-grid, .heard-list, .day-strip, .aud-steps, .prio-grid, .prio.p0 ul { grid-template-columns: 1fr; }
+  .day-strip li + li { border-left: 0; border-top: 2px dashed var(--line-soft); }
+  .aud-steps li + li::before { left: 50%; top: -12px; transform: translateX(-50%) rotate(135deg); }
+  .phases { flex-direction: column; }
+  .gate { flex-basis: auto; grid-template-columns: auto auto auto; align-items: center; justify-content: center; gap: 10px; padding: 14px 0; }
+  .gate::before { left: 50%; right: auto; top: 0; bottom: 0; border-top: 0; border-left: 2.5px dashed var(--pink-soft); }
+  .gate-dia { margin: 0; }
+  .gate-name, .gate-what { position: relative; padding: 0 6px; background: var(--bg); }
+  .stat-num { font-size: 54px; }
+  .tp-figure { padding: 22px 16px 16px; }
+}
+@media (max-width: 640px) {
+  .pm { padding: 16px 12px 12px; }
+  .pm .pm-wide { display: none; }
+  .pm .pm-narrow { display: block; }
+  .cmp-hint { display: block; margin-top: 22px; font-size: 13.5px; color: var(--muted); }
+  .cmp-hint + .cmp-box { margin-top: 8px; }
+  .cmp-table th, .cmp-table td { padding: 10px; }
+  .cmp-table .is-take { width: 98px; min-width: 98px; }
+  .pm-narrow .pm-name { font-size: 16px; }
+  .pm-narrow .pm-price { font-size: 13.5px; }
+  .cmp-table tbody th, .cmp-table thead th:first-child { position: sticky; left: 0; z-index: 2; background: var(--card); box-shadow: 6px 0 8px -6px rgba(58,16,34,.28); }
+  .cmp-table .is-take { position: sticky; right: 0; z-index: 2; box-shadow: -6px 0 8px -6px rgba(58,16,34,.28); }
+  .cmp-table tbody th, .cmp-table thead th:first-child { width: 92px; min-width: 92px; }
+}
 </style>
 </head>
 <body>
@@ -937,6 +1136,95 @@ html { scrollbar-color: var(--pink) var(--blush); }
     <symbol id="ic-sparkle" viewBox="0 0 24 24">
       <path d="M12 1.6c.9 5.8 4.1 9.2 10.4 10.4C16.1 13.2 12.9 16.6 12 22.4 11.1 16.6 7.9 13.2 1.6 12 7.9 10.8 11.1 7.4 12 1.6z" stroke="#3A1022" stroke-width="1.6" stroke-linejoin="round"/>
     </symbol>
+    <symbol id="take-open" viewBox="0 0 150 262">
+      <g stroke="#3A1022" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="25" y="6" width="100" height="116" rx="15" fill="#FF9FCB" stroke-width="2.6"/>
+        <path d="M33 18c0-5 3-8 8-8h26" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.4"/>
+        <rect x="62" y="12" width="26" height="4" rx="2" fill="#3A1022" stroke="none"/>
+        <circle cx="97" cy="14" r="2.2" fill="#3A1022" stroke="none"/>
+        <rect x="33" y="22" width="84" height="92" rx="8" fill="#FFF4F9" stroke-width="2"/>
+        <text x="40" y="35.5" font-family="Yellowtail, cursive" font-size="11.5" fill="#E0218A" stroke="none">take</text>
+        <rect x="101" y="28.5" width="10" height="5" rx="1.5" fill="none" stroke-width="1.1"/>
+        <rect x="102.4" y="29.9" width="6" height="2.2" rx=".6" fill="#3A1022" stroke="none"/>
+        <g stroke-width="1.3">
+          <rect x="41" y="40" width="20" height="20" rx="5.5" fill="#9EDFD6"/>
+          <rect x="65" y="40" width="20" height="20" rx="5.5" fill="#C9B6F7"/>
+          <rect x="89" y="40" width="20" height="20" rx="5.5" fill="#FFD34D"/>
+          <rect x="41" y="64" width="20" height="20" rx="5.5" fill="#9FD0FF"/>
+          <rect x="65" y="64" width="20" height="20" rx="5.5" fill="#FFB38A"/>
+          <rect x="89" y="64" width="20" height="20" rx="5.5" fill="#BFEBA9"/>
+        </g>
+        <path d="M51 43.6c-3.3 0-5.6 2.4-5.6 5.4 0 3.8 5.6 8.6 5.6 8.6s5.6-4.8 5.6-8.6c0-3-2.3-5.4-5.6-5.4z" fill="#E0218A" stroke-width="1.2"/>
+        <circle cx="51" cy="49.1" r="1.8" fill="#fff" stroke="none"/>
+        <path d="M72 56V45.2l8.4-2v10.6" fill="none" stroke-width="1.6"/>
+        <circle cx="70.4" cy="56.2" r="2.4" fill="#3A1022" stroke="none"/>
+        <circle cx="78.8" cy="54" r="2.4" fill="#3A1022" stroke="none"/>
+        <rect x="92.5" y="46" width="13" height="9.5" rx="2" fill="#fff" stroke-width="1.3"/>
+        <circle cx="99" cy="50.8" r="2.7" fill="#3A1022" stroke="none"/>
+        <rect x="95.8" y="44.2" width="5" height="2.4" rx=".8" fill="#3A1022" stroke="none"/>
+        <rect x="44.5" y="69.5" width="13" height="9" rx="1.6" fill="#fff" stroke-width="1.3"/>
+        <path d="M45 70.5l6 4.6 6-4.6" fill="none" stroke-width="1.2"/>
+        <path d="M69 68.5h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-7l-3.6 2.8v-2.8H69a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2z" fill="#fff" stroke-width="1.2"/>
+        <rect x="92" y="69.5" width="14" height="9.5" rx="1.8" fill="#fff" stroke-width="1.3"/>
+        <path d="M92.6 72.6h12.8" stroke-width="1.8"/>
+        <rect x="41" y="90" width="68" height="12" rx="6" fill="#FFE4EF" stroke-width="1.2"/>
+        <path d="M46.5 93.3v5.4l4.3-2.7z" fill="#E0218A" stroke="none"/>
+        <path d="M55 96h48" stroke="#EBB7CD" stroke-width="2"/>
+        <path d="M55 96h20" stroke="#E0218A" stroke-width="2"/>
+        <rect x="25" y="128" width="100" height="106" rx="15" fill="#FF9FCB" stroke-width="2.6"/>
+        <rect x="32" y="138" width="86" height="72" rx="9" fill="#FFC4DD" stroke-width="1.6"/>
+        <g fill="#FFF4F9" stroke-width="1.1"><rect x="36.0" y="142" width="9.0" height="10" rx="2.2"/><rect x="47.5" y="142" width="9.0" height="10" rx="2.2"/><rect x="59.0" y="142" width="9.0" height="10" rx="2.2"/><rect x="70.5" y="142" width="9.0" height="10" rx="2.2"/><rect x="82.0" y="142" width="9.0" height="10" rx="2.2"/><rect x="93.5" y="142" width="9.0" height="10" rx="2.2"/><rect x="105.0" y="142" width="9.0" height="10" rx="2.2"/><rect x="36.0" y="155" width="9.0" height="10" rx="2.2"/><rect x="47.5" y="155" width="9.0" height="10" rx="2.2"/><rect x="59.0" y="155" width="9.0" height="10" rx="2.2"/><rect x="70.5" y="155" width="9.0" height="10" rx="2.2"/><rect x="82.0" y="155" width="9.0" height="10" rx="2.2"/><rect x="93.5" y="155" width="9.0" height="10" rx="2.2"/><rect x="105.0" y="155" width="9.0" height="10" rx="2.2"/><rect x="36.0" y="168" width="9.0" height="10" rx="2.2"/><rect x="47.5" y="168" width="9.0" height="10" rx="2.2"/><rect x="59.0" y="168" width="9.0" height="10" rx="2.2"/><rect x="70.5" y="168" width="9.0" height="10" rx="2.2"/><rect x="82.0" y="168" width="9.0" height="10" rx="2.2"/><rect x="93.5" y="168" width="9.0" height="10" rx="2.2"/><rect x="105.0" y="168" width="9.0" height="10" rx="2.2"/><rect x="36.0" y="181" width="9.0" height="10" rx="2.2"/><rect x="47.5" y="181" width="9.0" height="10" rx="2.2"/><rect x="59.0" y="181" width="9.0" height="10" rx="2.2"/><rect x="70.5" y="181" width="9.0" height="10" rx="2.2"/><rect x="82.0" y="181" width="9.0" height="10" rx="2.2"/><rect x="93.5" y="181" width="9.0" height="10" rx="2.2"/><rect x="105.0" y="181" width="9.0" height="10" rx="2.2"/><rect x="36" y="194" width="9.0" height="10" rx="2.2"/><rect x="47.5" y="194" width="55" height="10" rx="2.2"/><rect x="105" y="194" width="9.0" height="10" rx="2.2"/></g>
+        <path d="M75 226s-5.2-3.3-5.2-6.3c0-1.7 1.3-2.9 2.8-2.9 1.1 0 1.9.6 2.4 1.4.5-.8 1.3-1.4 2.4-1.4 1.5 0 2.8 1.2 2.8 2.9 0 3-5.2 6.3-5.2 6.3z" fill="#E0218A" stroke-width="1"/>
+        <rect x="21" y="117" width="108" height="14" rx="7" fill="#E0218A" stroke-width="2.4"/>
+        <path d="M30 121.5h90" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/>
+        <path d="M117 10.5c5-6 15-5 17 2 1.4 5-.6 9 .6 15" fill="none" stroke-width="1.6"/>
+        <g fill="#FFF6EC" stroke-width="1.2"><circle cx="134.8" cy="31" r="3.4"/><circle cx="135.8" cy="38.4" r="3.4"/><circle cx="136.6" cy="45.8" r="3.4"/></g>
+        <path d="M137 52.6c-2.2-2.6-6.6-1.4-6.6 2.2 0 3.4 6.6 7.6 6.6 7.6s6.6-4.2 6.6-7.6c0-3.6-4.4-4.8-6.6-2.2z" fill="#E8B23A" stroke-width="1.3"/>
+      </g>
+    </symbol>
+    <symbol id="take-back" viewBox="0 0 112 128">
+      <g stroke="#3A1022" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="6" y="6" width="100" height="116" rx="16" fill="#FF9FCB" stroke-width="2.6"/>
+        <path d="M14 20c0-5 4-8 9-8h24" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.4"/>
+        <rect x="18" y="18" width="76" height="30" rx="15" fill="#E0218A" stroke-width="2"/>
+        <circle cx="35" cy="33" r="10.5" fill="#3A1022" stroke="none"/>
+        <circle cx="35" cy="33" r="6.6" fill="#5E3A4A" stroke="#FFF6EC" stroke-width="1.2"/>
+        <circle cx="32.6" cy="30.6" r="1.9" fill="#fff" fill-opacity=".85" stroke="none"/>
+        <rect x="53" y="23.5" width="34" height="19" rx="6" fill="#DCD6E6" stroke-width="1.8"/>
+        <circle cx="68" cy="33" r="6.2" fill="#3A1022" stroke="none"/>
+        <circle cx="66.4" cy="31.4" r="1.6" fill="#fff" fill-opacity=".85" stroke="none"/>
+        <circle cx="82" cy="28" r="1.9" fill="#E6455E" stroke="none"/>
+        <rect x="28" y="60" width="56" height="30" rx="7" fill="#2B1F2B" stroke-width="2"/>
+        <rect x="38" y="67" width="14" height="5" rx="2.5" fill="#FF9FCB" stroke="none"/>
+        <rect x="55" y="67" width="19" height="5" rx="2.5" fill="#FF9FCB" stroke="none"/>
+        <circle cx="40" cy="81" r="2" fill="#9EDFD6" stroke="none"/>
+        <rect x="45" y="79.5" width="28" height="3" rx="1.5" fill="#7A4A5C" stroke="none"/>
+        <text x="56" y="111" text-anchor="middle" font-family="Yellowtail, cursive" font-size="15" fill="#B0106A" stroke="none">take</text>
+      </g>
+    </symbol>
+    <symbol id="take-hero" viewBox="0 0 160 100">
+      <circle cx="104" cy="44" r="40" fill="#fff" fill-opacity=".6"/>
+      <rect x="141" y="9" width="15" height="13" rx="1.5" fill="#fff" stroke="#3A1022" stroke-width="1.3"/>
+      <path d="M148.5 19.4s-3.4-2.1-3.4-4.1c0-1.1.9-1.9 1.8-1.9.7 0 1.3.4 1.6.9.3-.5.9-.9 1.6-.9.9 0 1.8.8 1.8 1.9 0 2-3.4 4.1-3.4 4.1z" fill="#E0218A"/>
+      <rect x="0" y="80" width="160" height="20" fill="#FFE4EF"/>
+      <path d="M0 80h160" stroke="#3A1022" stroke-width="1.6"/>
+      <ellipse cx="104" cy="90" rx="27" ry="3.6" fill="#3A1022" fill-opacity=".12"/>
+      <g stroke="#3A1022" stroke-width="1.6" stroke-linejoin="round">
+        <path d="M84 74v12c0 2.6 9 4.8 20 4.8s20-2.2 20-4.8V74" fill="#FFF6EC"/>
+        <path d="M84 80.5c0 2.6 9 4.8 20 4.8s20-2.2 20-4.8" fill="none" stroke="#E0218A" stroke-width="2.6"/>
+        <ellipse cx="104" cy="74" rx="20" ry="4.6" fill="#fff"/>
+      </g>
+      <use href="#take-open" x="84" y="12.6" width="40" height="69.87"/>
+      <g transform="rotate(-9 140 78)"><use href="#take-back" x="128" y="64.6" width="24" height="27.4"/></g>
+      <g stroke="#3A1022" stroke-width="1.3" stroke-linejoin="round">
+        <path d="M67.5 80.5c0-4.6 7-4.6 7 0" fill="none"/>
+        <path d="M63 80.5h16l1.5 11.5h-19z" fill="#FF5FA8"/>
+        <path d="M71 89s-3-1.9-3-3.6c0-1 .8-1.7 1.6-1.7.6 0 1.1.3 1.4.8.3-.5.8-.8 1.4-.8.8 0 1.6.7 1.6 1.7 0 1.7-3 3.6-3 3.6z" fill="#fff" stroke-width=".9"/>
+      </g>
+      <use href="#ic-sparkle" x="127" y="13" width="10" height="10" fill="#E8B23A"/>
+      <use href="#ic-sparkle" x="73" y="28" width="7" height="7" fill="#FF5FA8"/>
+      <use href="#ic-sparkle" x="135" y="44" width="6" height="6" fill="#fff"/>
+    </symbol>
     <symbol id="ic-house" viewBox="0 0 24 24">
       <path d="M2.5 11L12 3.2l9.5 7.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M5.5 10v10.5h13V10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
@@ -979,6 +1267,7 @@ html { scrollbar-color: var(--pink) var(--blush); }
       </div>
       <ul class="facts">
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-heart"/></svg>Howard University, CS + Business, Magna Cum Laude</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-heart"/></svg><span>Master&rsquo;s student at USC &middot; <a class="text-link" href="#studio">see my semester project</a></span></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-heart"/></svg>Technical Project Manager &amp; Business Analyst, Johns Hopkins APL</li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-heart"/></svg><span>Internships at Microsoft, Amazon, and NACo &middot; <a class="text-link" href="#living-room--internships">see them</a></span></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-heart"/></svg>Cyber Policy Fellow, Cyber Policy Leadership Institute</li>
@@ -1030,7 +1319,7 @@ html { scrollbar-color: var(--pink) var(--blush); }
         <li><a class="career" href="#library" data-enter aria-label="Process Designer Tolulope: Case IQ, in The Library"><span class="career-name">Process Designer</span><span class="career-window" style="--suit:#F5B21B;--suit-d:#B97C00"><svg viewBox="0 0 220 420" aria-hidden="true"><use href="#doll"/></svg></span><span class="career-proj">Case IQ</span><span class="career-proof">3 service areas at once</span></a></li>
         <li><a class="career" href="#observatory" data-enter aria-label="Evaluator Tolulope: Janney Grants, in Observatory"><span class="career-name">Evaluator</span><span class="career-window" style="--suit:#EDE7FF;--suit-d:#A99BE0"><svg viewBox="0 0 220 420" aria-hidden="true"><use href="#doll"/></svg></span><span class="career-proj">Janney Grants</span><span class="career-proof">40 years of grants to measure</span></a></li>
         <li><a class="career" href="#passport-suite" data-enter aria-label="Researcher Tolulope: Voyager Research, in Passport Suite"><span class="career-name">Researcher</span><span class="career-window" style="--suit:#FF6B4A;--suit-d:#C9412A"><svg viewBox="0 0 220 420" aria-hidden="true"><use href="#doll"/></svg></span><span class="career-proj">Voyager Research</span><span class="career-proof">Fieldwork in Japan and Nigeria</span></a></li>
-        <li><a class="career" href="#studio" data-enter aria-label="Grad Student Tolulope: Master&rsquo;s at USC, in The Studio"><span class="career-name">Grad Student</span><span class="career-window" style="--suit:#B01E36;--suit-d:#74101F"><svg viewBox="0 0 220 420" aria-hidden="true"><use href="#doll"/></svg></span><span class="career-proj">Master&rsquo;s at USC</span><span class="career-proof">New for Fall 2026</span></a></li>
+        <li><a class="career" href="#studio" data-enter aria-label="Product Manager Tolulope: The Take Phone, in The Studio"><span class="career-name">Product Manager</span><span class="career-window" style="--suit:#B01E36;--suit-d:#74101F"><svg viewBox="0 0 220 420" aria-hidden="true"><use href="#doll"/></svg></span><span class="career-proj">The Take Phone</span><span class="career-proof">My USC semester project</span></a></li>
         <li><a class="career" href="#poolside-bar" data-enter aria-label="Business Builder Tolulope: Sipfinity, in Poolside Bar"><span class="career-name">Business Builder</span><span class="career-window" style="--suit:#14B8B0;--suit-d:#0B7F79"><svg viewBox="0 0 220 420" aria-hidden="true"><use href="#doll"/></svg></span><span class="career-proj">Sipfinity</span><span class="career-proof">About 7 events a month</span></a></li>
         <li><a class="career" href="#garden-room" data-enter aria-label="Community Leader Tolulope: Teaching &amp; Policy, in Garden Room"><span class="career-name">Community Leader</span><span class="career-window" style="--suit:#2FA866;--suit-d:#1D7446"><svg viewBox="0 0 220 420" aria-hidden="true"><use href="#doll"/></svg></span><span class="career-proj">Teaching &amp; Policy</span><span class="career-proof">From student to instructor</span></a></li>
       </ul>
@@ -1089,7 +1378,7 @@ html { scrollbar-color: var(--pink) var(--blush); }
     <div class="mini-cards">
       <a class="mini-card" href="#poolside-bar" data-enter><span class="next-thumb wp-sky"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#sc-bar"/></svg></span><span><strong>Poolside Bar</strong><span>Sipfinity, the business I built with my sister</span></span></a>
       <a class="mini-card" href="#garden-room" data-enter><span class="next-thumb wp-sky"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#sc-garden"/></svg></span><span><strong>Garden Room</strong><span>Teaching, mentoring, and cyber policy</span></span></a>
-      <a class="mini-card" href="#studio" data-enter><span class="next-thumb wp-mint"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#sc-studio"/></svg></span><span><strong>The Studio</strong><span>My master&rsquo;s at USC and class projects</span></span></a>
+      <a class="mini-card" href="#studio" data-enter><span class="next-thumb wp-mint"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#sc-studio"/></svg></span><span><strong>The Studio</strong><span>My USC semester project, the Take Phone</span></span></a>
       <a class="mini-card" href="#closet" data-enter><span class="next-thumb wp-gingham"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#sc-closet"/></svg></span><span><strong>Walk-in Closet</strong><span>My tools, methods, and training</span></span></a>
     </div>
   </section>
@@ -1818,56 +2107,271 @@ html { scrollbar-color: var(--pink) var(--blush); }
 </section>
 </article>
 
-<article class="room" id="studio" aria-labelledby="h-studio">
+<article class="room" id="studio" aria-labelledby="h-studio"><span class="sr-anchor" id="take-phone"></span>
   <header class="room-hero">
     <div>
       <span class="room-kicker">Attic &middot; The Studio</span>
-      <h2 class="room-persona" id="h-studio" tabindex="-1">Grad Student Tolulope</h2>
-      <div class="room-project">M.S. in Integrated Design, Business and Technology &middot; USC</div>
-      <p class="room-lede">I&rsquo;m earning my master&rsquo;s online at USC&rsquo;s Iovine and Young Academy, in a program built where design, business, and technology meet. This room holds what I&rsquo;m making there, plus a few projects from before.</p>
-      <div class="room-tags"><span class="room-tag">Product Management</span><span class="room-tag">Design Thinking</span><span class="room-tag">Creative Problem Solving</span><span class="room-tag">User Research</span></div>
+      <h2 class="room-persona" id="h-studio" tabindex="-1">Product Manager Tolulope</h2>
+      <div class="room-project">The Take Phone &middot; Semester project for IDSN 599 Product Management</div>
+      <p class="room-lede">The Take Phone is a fashion-forward second phone that keeps nearly everything a smartphone does, except social media. My team, Birds of a Feather, developed the concept and pitched it as our semester project, part of my master&rsquo;s at USC&rsquo;s Iovine and Young Academy. I owned our competitive analysis and drafted the product requirements.</p>
+      <div class="room-tags"><span class="room-tag">Competitive Analysis</span><span class="room-tag">Product Positioning</span><span class="room-tag">PRD Writing</span><span class="room-tag">User Interviews</span></div>
     </div>
-    <div class="room-stage" style="--suit:#B01E36;--suit-d:#74101F"><div class="room-frame wp-mint"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#sc-studio"/></svg></div><svg class="room-doll" viewBox="0 0 220 420" aria-hidden="true"><use href="#doll"/></svg></div>
+    <div class="room-stage" style="--suit:#B01E36;--suit-d:#74101F"><div class="room-frame wp-mint"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#take-hero"/></svg></div><svg class="room-doll" viewBox="0 0 220 420" aria-hidden="true"><use href="#doll"/></svg></div>
   </header>
   <div class="tags">
-    <div class="tag"><div class="tag-num">Fall 2026</div><div class="tag-label">when I started my master&rsquo;s at USC</div></div>
-    <div class="tag"><div class="tag-num"><span data-count="2">2</span></div><div class="tag-label">courses this semester: Product Management, and Processes and Perspectives</div></div>
-    <div class="tag"><div class="tag-num"><span data-count="4">4</span></div><div class="tag-label">projects pinned up in this room</div></div>
+    <div class="tag"><div class="tag-num"><span data-count="6">6</span></div><div class="tag-label">students on Team Birds of a Feather</div></div>
+    <div class="tag"><div class="tag-num"><span data-count="7">7</span></div><div class="tag-label">phones on the positioning map I built</div></div>
+    <div class="tag"><div class="tag-num"><span data-count="13">13</span></div><div class="tag-label">requirements I ranked P0 to P2 in our PRD</div></div>
+    <div class="tag"><div class="tag-num">$3.96B</div><div class="tag-label">serviceable market for a $375 second phone</div></div>
   </div>
-  <section class="room-section" id="studio--program">
-    <div class="section-label"><span class="badge">Master&rsquo;s</span> USC Iovine and Young Academy</div>
-    <div class="section-title">Design, Business &amp; Technology in One Degree</div>
-    <p class="section-subtitle">The Master of Science in Integrated Design, Business and Technology is taught online, so I take it alongside work. It is project-based: most weeks I am researching, building, or presenting something with a team.</p>
-    <div class="detail-grid">
-      <div class="detail-block">
-        <div class="detail-block-title">This Semester</div>
-        <div class="detail-item"><strong>IDSN 599 &middot; Product Management:</strong> taking a product concept from a user problem to a requirements document, with market sizing, competitive analysis, and a business model</div>
-        <div class="detail-item"><strong>IDSN 540 &middot; Processes and Perspectives:</strong> creative problem solving, from mapping how people come up with ideas to defining a problem and designing concepts as a team</div>
+
+  <section class="room-section" id="studio--role" data-toc="My Role">
+    <div class="section-label">An individual write-up of a team project</div>
+    <div class="section-title">My Role on Team Birds of a Feather</div>
+    <p class="section-subtitle">Six of us shared the work and the stage. The concept, research, and slides were a team effort, and everything on this page comes from our semester presentation and working documents. Here is the part I owned.</p>
+    <div class="role-grid">
+      <div class="role-card">
+        <div class="detail-block-title">What I did</div>
+        <ul class="role-list">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-heart"/></svg><span><strong>Owned the competitive analysis</strong> in our semester presentation: a SWOT, a feature comparison of four alternatives, and a positioning map of seven phones.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-heart"/></svg><span><strong>Checked every competitor at the source,</strong> verifying features and prices on each company&rsquo;s own site on Oct. 16, 2026.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-heart"/></svg><span><strong>Drafted our product requirements document:</strong> goals and non-goals, 13 requirements ranked P0 to P2 with acceptance criteria, release phases with gates, and risks.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-heart"/></svg><span><strong>Ran one of our seven user interviews</strong> about how people relate to their phones.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-heart"/></svg><span><strong>Built the slides and submitted</strong> one of our team assignments.</span></li>
+        </ul>
       </div>
-      <div class="detail-block tint-gold">
-        <div class="detail-block-title gold">Up Next: Spring 2027</div>
-        <div class="detail-item"><strong>IDSN 598 &middot; Future Fashion</strong></div>
-        <div class="detail-item"><strong>IDSN 546 &middot; Integrative Studio</strong></div>
-        <div class="detail-item"><strong>IDSN 518 &middot; Innovation Practicum</strong></div>
+      <div class="role-split">
+        <div class="detail-block-title">How we split the presentation</div>
+        <ol class="split-list">
+          <li>Opening, problem, and vision</li>
+          <li>Value proposition, customer profile, and solution</li>
+          <li>Marketing strategy</li>
+          <li class="is-me">Competitive analysis <span class="badge">Me</span></li>
+          <li>Market sizing, use of funds, and pro forma</li>
+          <li>Executive summary</li>
+        </ol>
+        <p class="split-note">Each of us also ran at least one user interview.</p>
       </div>
     </div>
   </section>
-  <section class="room-section" id="studio--projects">
-    <div class="section-label">On My Desk</div>
-    <div class="section-title">What I&rsquo;m Building This Semester</div>
+
+  <section class="room-section" id="studio--problem" data-toc="Problem">
+    <div class="section-label">The problem</div>
+    <div class="section-title">Phones We Need, Feeds We Don&rsquo;t</div>
+    <p class="section-subtitle">Gen Z wants less social media but can&rsquo;t give up what their phones do for them, and today&rsquo;s fixes are either too harsh or too easy to undo.</p>
+    <div class="problem-row">
+      <div class="stat-card"><div class="stat-num">70%</div><div class="stat-label">of U.S. adults 18 to 29 say they spend too much time on their phones (Pew Research Center, from our market sizing)</div></div>
+      <div class="pain-grid">
+        <div class="pain-grid-item"><div class="pain-title">Attention is the real cost</div><div class="pain-desc">Notifications, short videos, and endless feeds make it hard to stay focused and present.</div></div>
+        <div class="pain-grid-item"><div class="pain-title">It shows up in how we feel</div><div class="pain-desc">Comparison, anxiety, and FOMO are tangled up with time spent online.</div></div>
+        <div class="pain-grid-item"><div class="pain-title">Today&rsquo;s fixes fall short</div><div class="pain-desc">App blockers run on the same phone as the feed and are easy to override. Dumbphones drop maps, payments, the camera, and rideshare.</div></div>
+      </div>
+    </div>
+    <div class="section-label heard-label">What we heard in seven interviews</div>
+    <p class="insight">People don&rsquo;t want less technology. They want more control over their attention.</p>
+    <div class="quote-grid">
+      <figure class="quote-card"><blockquote>&ldquo;My phone has become another limb where I just open and close it every 5 minutes.&rdquo;</blockquote><figcaption>Student, 20</figcaption></figure>
+      <figure class="quote-card"><blockquote>&ldquo;I use app limits sometimes, but I usually override them.&rdquo;</blockquote><figcaption>Computer science student, 24</figcaption></figure>
+      <figure class="quote-card"><blockquote>&ldquo;If it actually looked cool and didn&rsquo;t feel like some old-person phone, I&rsquo;d be way more likely to carry one.&rdquo;</blockquote><figcaption>Student, 22</figcaption></figure>
+    </div>
+    <ul class="heard-list">
+      <li><strong>Phones are essential and distracting.</strong> Several people pick theirs up out of habit, with no intention at all.</li>
+      <li><strong>Limits don&rsquo;t stick.</strong> App limits and deleting apps help for a while, then get overridden or reinstalled.</li>
+      <li><strong>Convenience is non-negotiable.</strong> People still want maps, payments, the camera, messaging, music, Uber, and 2FA codes.</li>
+      <li><strong>Style matters, with function.</strong> Interest in a stylish dumbphone rose when it could still do the everyday jobs.</li>
+    </ul>
+  </section>
+
+  <section class="room-section" id="studio--product" data-toc="Product">
+    <div class="section-label">The solution</div>
+    <div class="section-title">Meet the Take Phone</div>
+    <p class="section-subtitle">Take keeps nearly everything a smartphone does and leaves social media behind. You capture the day on Take and post later from your main phone, so being offline feels like a choice instead of a sacrifice.</p>
+    <div class="tp-grid">
+      <figure class="tp-figure">
+        <div class="tp-shots">
+          <div class="tp-shot"><svg viewBox="0 0 150 262" aria-hidden="true"><use href="#take-open"/></svg><span>Open: a touchscreen on top, a QWERTY keyboard below</span></div>
+          <div class="tp-shot"><svg viewBox="0 0 112 128" aria-hidden="true"><use href="#take-back"/></svg><span>Closed: two cameras and a small outside screen</span></div>
+        </div>
+        <figcaption>A sketch of our concept, drawn from the team&rsquo;s product description. It comes in metallic silver, glossy black, pastel pink, and limited editions, with charms and straps to style it.</figcaption>
+      </figure>
+      <div class="tp-lists">
+        <div class="keep-card">
+          <div class="detail-block-title">What Take keeps</div>
+          <ul class="keep-list">
+            <li>Calls, texts, email, and video calls</li>
+            <li>Work and school apps like Slack, plus a full web browser</li>
+            <li>Maps, music, calendar, and banking</li>
+            <li>A high-res camera and a retro camcorder camera</li>
+            <li>Mobile payments and rideshare</li>
+          </ul>
+        </div>
+        <div class="leave-card">
+          <div class="detail-block-title">What it leaves behind</div>
+          <p>Instagram, TikTok, Snapchat, X, and other social platforms, blocked in apps and in the browser. The block lives in the device, so it can&rsquo;t be switched off in settings.</p>
+        </div>
+      </div>
+    </div>
+    <blockquote class="vp-statement"><span class="vp-label">Our value proposition</span>For Gen Z and millennials who want time away from social media and their main phone, the Take Phone is a fashionable middle ground between the smartphone and the dumbphone. It lets people disconnect without giving up the convenience they&rsquo;re used to.</blockquote>
+    <div class="section-label day-label">A day with Take</div>
+    <ol class="day-strip">
+      <li><span class="day-when">Morning</span><span class="day-what">Catch up on your main phone, then leave it at home.</span></li>
+      <li><span class="day-when">Daytime</span><span class="day-what">Class, work, coffee. Email, Slack, maps, and music all still work.</span></li>
+      <li><span class="day-when">Night out</span><span class="day-what">Call an Uber and take all the photos you want, with no feed to check.</span></li>
+      <li><span class="day-when">Next morning</span><span class="day-what">Your photos are on your main phone, ready for the photo dump.</span></li>
+    </ol>
+  </section>
+
+  <section class="room-section" id="studio--competition" data-toc="Competition">
+    <div class="section-label"><span class="badge">My part</span> Competitive analysis</div>
+    <div class="section-title">Where Take Can Win</div>
+    <p class="section-subtitle">I compared minimalist phones and app blockers on the features our interviews said matter, then mapped everyone on fashion appeal against everyday utility. Competitor features and prices were verified on each company&rsquo;s site on Oct. 16, 2026. Take&rsquo;s features and price are proposed.</p>
+    <div class="swot">
+      <div class="swot-cell s"><div class="swot-head"><span class="swot-letter">S</span>Strengths</div><ul><li>A fashion and lifestyle position no competitor owns</li><li>Attention reduction built into the device, not a setting</li><li>Enough everyday utility to carry it all day</li></ul></div>
+      <div class="swot-cell w"><div class="swot-head"><span class="swot-letter">W</span>Weaknesses</div><ul><li>A second device costs more and is one more thing to carry</li><li>Payments, authentication, and app access are hard to build</li><li>A new hardware brand needs certification and support</li></ul></div>
+      <div class="swot-cell o"><div class="swot-head"><span class="swot-letter">O</span>Opportunities</div><ul><li>Widespread concern about constant time online</li><li>Fashion collaborations can make disconnecting desirable</li><li>A simple story: a daytime break from social media</li></ul></div>
+      <div class="swot-cell t"><div class="swot-head"><span class="swot-letter">T</span>Threats</div><ul><li>Minimalist phones already serve this space</li><li>Screen-time blockers run on the phone people already own</li><li>Some people will reject carrying two phones</li></ul></div>
+    </div>
+    <p class="cmp-hint">Scroll the table sideways to see each phone.</p>
+    <div class="cmp-box">
+      <div class="cmp-head" aria-hidden="true">Feature comparison</div>
+      <div class="cmp-wrap">
+      <table class="cmp-table">
+        <caption class="vh-only">Feature comparison</caption>
+        <thead><tr><th scope="col">What people need</th><th scope="col">Light Phone III</th><th scope="col">Punkt MP02</th><th scope="col">Mudita Kompakt</th><th scope="col">Unpluq</th><th scope="col" class="is-take">The Take Phone <span>(proposed)</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Price</th><td>$899</td><td>About $349</td><td>$399</td><td>App plus an NFC tag</td><td class="is-take">$350 to $400</td></tr>
+          <tr><th scope="row">Calls and texts</th><td><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td><td><span class="nv">On your phone</span></td><td class="is-take"><span class="yes">Yes</span></td></tr>
+          <tr><th scope="row">Camera</th><td><span class="yes">Yes</span></td><td><span class="no">No</span></td><td><span class="yes">Yes</span></td><td><span class="nv">On your phone</span></td><td class="is-take"><span class="yes">Yes</span></td></tr>
+          <tr><th scope="row">Maps</th><td><span class="yes">Yes</span></td><td><span class="no">No</span></td><td><span class="yes">Offline</span></td><td><span class="nv">On your phone</span></td><td class="is-take"><span class="yes">Yes</span></td></tr>
+          <tr><th scope="row">Ride-hailing</th><td><span class="yes">Yes</span></td><td><span class="nv">Not verified</span></td><td><span class="nv">Not verified</span></td><td><span class="nv">On your phone</span></td><td class="is-take"><span class="yes">Yes</span></td></tr>
+          <tr><th scope="row">Digital payments</th><td><span class="nv">Not verified</span></td><td><span class="nv">Not verified</span></td><td><span class="nv">Not verified</span></td><td><span class="nv">On your phone</span></td><td class="is-take"><span class="yes">Yes</span></td></tr>
+          <tr><th scope="row">Off your main phone</th><td><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td><td><span class="no">No</span></td><td class="is-take"><span class="yes">Yes</span></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+    <p class="cmp-note">Ride-hailing was verified only on Light Phone III, and payments on none of them, so both are open gaps for Take and the riskiest things to build. Unpluq blocks apps on the phone you already own, so the feed stays in your pocket.</p>
+    <figure class="pm">
+      <div class="pm-head">Fashion appeal against everyday utility</div>
+      <div class="pm-wrap"><svg class="pm-wide" viewBox="0 0 760 440" role="img" aria-labelledby="pmTitle pmDesc"><title id="pmTitle">Positioning map: fashion and lifestyle appeal against everyday utility</title><desc id="pmDesc">Take and Light Flip are the only phones with both high fashion appeal and high everyday utility. The Take Phone ($350 to $400, proposed): high fashion appeal, high everyday utility; Light Flip ($349, ships April 2027): high fashion appeal, high everyday utility; Light Phone III ($899): high fashion appeal, low everyday utility; Minimal Phone 2 ($599 pre-order): high fashion appeal, low everyday utility; Mudita Kompakt ($399): low fashion appeal, low everyday utility; Light Phone II ($299, sold out): low fashion appeal, low everyday utility; Punkt MP02 (About $349): low fashion appeal, low everyday utility.</desc><rect class="pm-ocean" x="404.0" y="40" width="340.0" height="168.0"/><rect class="pm-frame" x="64" y="40" width="680" height="336" rx="6"/><path class="pm-mid" d="M404.0 40V376M64 208.0H744"/><text class="pm-ocean-label" x="730" y="66" text-anchor="end">Our blue ocean: fashion and full utility</text><text class="pm-axis" x="404.0" y="26" text-anchor="middle">High fashion and lifestyle appeal</text><text class="pm-axis" x="404.0" y="400" text-anchor="middle">Utilitarian, tech-minimalist</text><text class="pm-axis" x="64" y="426">Minimal utility</text><text class="pm-axis" x="744" y="426" text-anchor="end">High utility</text><path class="pm-arrow" d="M176 422H652"/><path class="pm-arrow-head" d="M645 417.5l7 4.5-7 4.5"/><g class="pt is-take"><title>The Take Phone, $350 to $400, proposed. Proposed. Camera, maps, music, messaging and rideshare, with social media blocked.</title><circle class="pm-halo" cx="676.6" cy="117.3" r="18"/><circle class="pm-take" cx="676.6" cy="117.3" r="10.5"/><text class="pm-name" x="652.6" y="114.3" text-anchor="end">The Take Phone</text><text class="pm-price" x="652.6" y="131.3" text-anchor="end">$350 to $400, proposed</text></g><g class="pt"><title>Light Flip, $349, ships April 2027. Flip design, six colors, 50MP camera, maps, music and rideshare.</title><circle class="pm-dot" cx="475.4" cy="178.9" r="8"/><text class="pm-name" x="490.4" y="175.9" text-anchor="start">Light Flip</text><text class="pm-price" x="490.4" y="192.9" text-anchor="start">$349, ships April 2027</text></g><g class="pt"><title>Light Phone III, $899. AMOLED screen, camera, maps, music, rideshare and hotspot.</title><circle class="pm-dot" cx="344.7" cy="152.0" r="8"/><text class="pm-name" x="329.7" y="149.0" text-anchor="end">Light Phone III</text><text class="pm-price" x="329.7" y="166.0" text-anchor="end">$899</text></g><g class="pt"><title>Minimal Phone 2, $599 pre-order. E-ink screen with a QWERTY keyboard.</title><circle class="pm-dot" cx="171.6" cy="97.1" r="8"/><text class="pm-name" x="186.6" y="94.1" text-anchor="start">Minimal Phone 2</text><text class="pm-price" x="186.6" y="111.1" text-anchor="start">$599 pre-order</text></g><g class="pt"><title>Mudita Kompakt, $399. E Ink screen, camera and offline maps.</title><circle class="pm-dot" cx="218.9" cy="236.0" r="8"/><text class="pm-name" x="233.9" y="233.0" text-anchor="start">Mudita Kompakt</text><text class="pm-price" x="233.9" y="250.0" text-anchor="start">$399</text></g><g class="pt"><title>Light Phone II, $299, sold out. E-ink screen and no camera.</title><circle class="pm-dot" cx="246.1" cy="307.7" r="8"/><text class="pm-name" x="261.1" y="304.7" text-anchor="start">Light Phone II</text><text class="pm-price" x="261.1" y="321.7" text-anchor="start">$299, sold out</text></g><g class="pt"><title>Punkt MP02, About $349. Voice and text only, no camera.</title><circle class="pm-dot" cx="284.3" cy="348.0" r="8"/><text class="pm-name" x="299.3" y="345.0" text-anchor="start">Punkt MP02</text><text class="pm-price" x="299.3" y="362.0" text-anchor="start">About $349</text></g></svg><svg class="pm-narrow" viewBox="0 0 420 512" aria-hidden="true"><rect class="pm-ocean" x="210.0" y="44" width="180.0" height="200.0"/><rect class="pm-frame" x="30" y="44" width="360" height="400" rx="6"/><path class="pm-mid" d="M210.0 44V444M30 244.0H390"/><text class="pm-ocean-label" x="378" y="68" text-anchor="end">Our blue ocean</text><text class="pm-axis" x="210.0" y="30" text-anchor="middle">High fashion and lifestyle appeal</text><text class="pm-axis" x="210.0" y="468" text-anchor="middle">Utilitarian, tech-minimalist</text><text class="pm-axis" x="30" y="496">Minimal utility</text><text class="pm-axis" x="390" y="496" text-anchor="end">High utility</text><path class="pm-arrow" d="M134 492H304"/><path class="pm-arrow-head" d="M297 487.5l7 4.5-7 4.5"/><g class="pt is-take"><circle class="pm-halo" cx="354.3" cy="136.0" r="18"/><circle class="pm-take" cx="354.3" cy="136.0" r="10.5"/><text class="pm-name" x="330.3" y="133.0" text-anchor="end">The Take Phone</text><text class="pm-price" x="330.3" y="150.0" text-anchor="end">$350 to $400</text></g><g class="pt"><circle class="pm-dot" cx="247.8" cy="209.3" r="8"/><text class="pm-name" x="262.8" y="206.3" text-anchor="start">Light Flip</text><text class="pm-price" x="262.8" y="223.3" text-anchor="start">$349, April 2027</text></g><g class="pt"><circle class="pm-dot" cx="178.6" cy="177.3" r="8"/><text class="pm-name" x="163.6" y="174.3" text-anchor="end">Light Phone III</text><text class="pm-price" x="163.6" y="191.3" text-anchor="end">$899</text></g><g class="pt"><circle class="pm-dot" cx="87.0" cy="112.0" r="8"/><text class="pm-name" x="102.0" y="109.0" text-anchor="start">Minimal Phone 2</text><text class="pm-price" x="102.0" y="126.0" text-anchor="start">$599 pre-order</text></g><g class="pt"><circle class="pm-dot" cx="112.0" cy="277.3" r="8"/><text class="pm-name" x="127.0" y="274.3" text-anchor="start">Mudita Kompakt</text><text class="pm-price" x="127.0" y="291.3" text-anchor="start">$399</text></g><g class="pt"><circle class="pm-dot" cx="126.4" cy="362.7" r="8"/><text class="pm-name" x="141.4" y="359.7" text-anchor="start">Light Phone II</text><text class="pm-price" x="141.4" y="376.7" text-anchor="start">$299, sold out</text></g><g class="pt"><circle class="pm-dot" cx="146.6" cy="410.7" r="8"/><text class="pm-name" x="161.6" y="407.7" text-anchor="start">Punkt MP02</text><text class="pm-price" x="161.6" y="424.7" text-anchor="start">About $349</text></g></svg></div>
+      <figcaption><span class="pm-key"><i class="k-take"></i>The Take Phone, proposed</span><span class="pm-key"><i class="k-comp"></i>Competitor</span><span>Positions are our team&rsquo;s judgment.</span></figcaption>
+    </figure>
+    <div class="detail-grid">
+      <div class="detail-block">
+        <div class="detail-block-title">Closest competitor: Light Flip</div>
+        <div class="detail-item">It ships in April 2027 at $349, with a flip design, six colors, a 50MP camera, maps, music, and rideshare. It is the only phone in our quadrant, so we should expect it to compete for the same buyers.</div>
+      </div>
+      <div class="detail-block tint-gold">
+        <div class="detail-block-title gold">How Take stays different</div>
+        <div class="detail-item"><strong>Create now, post later:</strong> capture everything, then share it from your main phone</div>
+        <div class="detail-item"><strong>A wearable second phone:</strong> styled like an accessory, on a bag chain or a strap</div>
+        <div class="detail-item"><strong>Wellness and influencer positioning:</strong> a story about being present, told by people Gen Z already follows</div>
+      </div>
+    </div>
+    <div class="ocean">
+      <div class="ocean-col"><div class="ocean-head">Where everyone else competes</div><p>Social media access and everyday functionality</p></div>
+      <div class="ocean-col is-take"><div class="ocean-head">Where Take competes</div><p>No social media, high fashion appeal, built as a second device, create now and post later, and wellness and influencer positioning</p></div>
+    </div>
+  </section>
+
+  <section class="room-section" id="studio--market" data-toc="Market">
+    <div class="section-label">Market sizing</div>
+    <div class="section-title">A $3.96B Serviceable Market</div>
+    <p class="section-subtitle">We sized U.S. adults 18 to 29 at a $375 average price, then set unit targets from how comparable phones have actually sold.</p>
+    <div class="mkt-grid">
+      <div class="mkt tam">
+        <div class="mkt-top"><span class="mkt-name">TAM</span><span class="mkt-val">$13.65B</span><span class="mkt-sub">36.4M people</span></div>
+        <p>55.3M U.S. adults 18 to 29, times 94% who own a smartphone, times 70% who say they spend too much time on it</p>
+        <div class="mkt sam">
+          <div class="mkt-top"><span class="mkt-name">SAM</span><span class="mkt-val">$3.96B</span><span class="mkt-sub">10.55M people</span></div>
+          <p>Of those, 58% tried to cut back in the past year, and we assume half have the budget or buy-now-pay-later access</p>
+          <div class="mkt som">
+            <div class="mkt-top"><span class="mkt-name">SOM</span><span class="mkt-val">About $14M</span><span class="mkt-sub">a year by Year 3</span></div>
+            <p>25,000 to 50,000 units a year by Year 3, about 0.4% of the SAM. Year 1: about 5,000 units, or $1.9M.</p>
+          </div>
+        </div>
+      </div>
+      <div class="detail-block mkt-bench">
+        <div class="detail-block-title">How we set the unit targets</div>
+        <div class="detail-item"><strong>Minimal Phone:</strong> about 1,000 to 1,500 backers at launch, the floor for a new brand</div>
+        <div class="detail-item"><strong>Light Phone:</strong> about 5,000 phones a year, nearly ten years in</div>
+        <div class="detail-item"><strong>Punkt MP02:</strong> about 50,000 units a year, a realistic ceiling for this niche</div>
+        <div class="detail-item"><strong>Category growth:</strong> about 25% a year, so the target rises each year</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="room-section" id="studio--gtm" data-toc="Go-to-Market">
+    <div class="section-label">Go-to-market</div>
+    <div class="section-title">Take Back Your Night</div>
+    <p class="section-subtitle">Almost every screen-time product sells discipline. We saw an empty space where fashion, nightlife, and digital wellness overlap, so Take launches as the phone you bring when you go out. Once it has momentum, it moves into the workday with &ldquo;Take back your time.&rdquo;</p>
+    <ol class="aud-steps">
+      <li><span class="aud-when">Launch</span><span class="aud-who">Fashion-forward Gen Z, 18 to 24, in Los Angeles and New York</span><span class="aud-why">She goes out, she posts, and she&rsquo;s tired of what her phone does to her nights.</span></li>
+      <li><span class="aud-when">Next</span><span class="aud-who">College students, 18 to 25</span><span class="aud-why">Campus is where trends spread fastest, friend to friend.</span></li>
+      <li><span class="aud-when">Later</span><span class="aud-who">Early-career professionals, 22 to 34</span><span class="aud-why">The same idea for the workday: more focus and less noise.</span></li>
+    </ol>
+    <div class="opp-grid three">
+      <div class="opp-card"><div class="opp-num">The launch</div><div class="opp-title">Take 1 Nights</div><div class="opp-desc">Editorial dinners in LA and New York for creators, stylists, and a few celebrity guests. Everyone leaves their main phone behind and carries only Take, and their photo dumps the next morning become our first wave of content.</div></div>
+      <div class="opp-card"><div class="opp-num">The campaigns</div><div class="opp-title">#TakeMyLook and #Take1Moment</div><div class="opp-desc">One for getting ready, with Take styled into the outfit. One for the morning after, sharing the moments people were fully there for.</div></div>
+      <div class="opp-card"><div class="opp-num">The collectible</div><div class="opp-title">Drops and accessories</div><div class="opp-desc">Limited colorways plus bag chains, charms, sticker packs, and cases, timed to back-to-school, Halloween, New Year&rsquo;s Eve, and festival season.</div></div>
+    </div>
+    <div class="tags">
+      <div class="tag"><div class="tag-num">$375</div><div class="tag-label">retail price, with buy now, pay later</div></div>
+      <div class="tag"><div class="tag-num">$100K</div><div class="tag-label">launch-quarter marketing budget</div></div>
+      <div class="tag"><div class="tag-num">$3.3M</div><div class="tag-label">raise to get Take to market</div></div>
+    </div>
+    <p class="gtm-measure"><strong>How we&rsquo;d measure it:</strong> preorders and waitlist growth, unpaid creator posts, campus signups, and how fast each drop sells out.</p>
+  </section>
+
+  <section class="room-section" id="studio--prd" data-toc="PRD">
+    <div class="section-label"><span class="badge">My part</span> Product requirements</div>
+    <div class="section-title">What We&rsquo;d Build First</div>
+    <p class="section-subtitle">In the PRD I ranked 13 requirements using our interviews and the comparison chart. P0 is required for launch, P1 ships at launch if it proves feasible, and P2 comes after.</p>
+    <div class="prio-grid">
+      <div class="prio p0"><div class="prio-head"><span class="prio-tag">P0</span>Must have at launch</div><ul><li>Calls and messaging</li><li>Email</li><li>Regular apps, including Slack</li><li>High-res camera for photo and video</li><li>GPS navigation</li><li>Music</li><li>Social media blocked at the device level</li><li>Create now, post later transfer</li></ul></div>
+      <div class="prio p1"><div class="prio-head"><span class="prio-tag">P1</span>At launch, if feasible</div><ul><li>Ride-hailing</li><li>2FA codes</li><li>Digital payments</li></ul></div>
+      <div class="prio p2"><div class="prio-head"><span class="prio-tag">P2</span>After launch</div><ul><li>Voice assistance</li><li>Wearable carry and accessories</li></ul></div>
+    </div>
+    <div class="section-label phase-label">Release phases</div>
+    <ol class="phases">
+      <li class="phase"><span class="phase-name">Validate</span><span class="phase-what">Decide whether payments, 2FA, and rideshare can ship</span></li>
+      <li class="gate" aria-label="Gate 1: feasibility decided"><span class="gate-dia" aria-hidden="true"></span><span class="gate-name">Gate 1</span><span class="gate-what">Feasibility decided</span></li>
+      <li class="phase"><span class="phase-name">Launch</span><span class="phase-what">Year 1: about 5,000 units, or $1.9M</span></li>
+      <li class="gate" aria-label="Gate 2: about 5,000 units sold"><span class="gate-dia" aria-hidden="true"></span><span class="gate-name">Gate 2</span><span class="gate-what">About 5,000 units sold</span></li>
+      <li class="phase"><span class="phase-name">Scale</span><span class="phase-what">Year 3: 25,000 to 50,000 units</span></li>
+    </ol>
+    <p class="cmp-note"><strong>Scope rule:</strong> regular apps are allowed by default, while social media, feeds, and short-form video are blocked. Borderline cases, like the browser or messaging apps with feeds, need a clear in-or-out decision before build.</p>
+  </section>
+
+  <section class="room-section" id="studio--takeaways" data-toc="Takeaways">
+    <div class="section-label">Reflection</div>
+    <div class="section-title">What I Took Away</div>
+    <div class="finding-cards">
+      <div class="finding-card"><div class="finding-label">Check the source</div><div class="finding-title">Our open gap came from verifying, not assuming</div><div class="finding-body">Checking each competitor on its own site showed ride-hailing on only one phone and payments on none. That became both our opening and the first thing to validate.</div></div>
+      <div class="finding-card"><div class="finding-label">Name the threat</div><div class="finding-title">Facing Light Flip made our pitch sharper</div><div class="finding-body">A $349 flip phone with a camera, launching in April 2027, overlaps with us. Naming it directly pushed us to lead with what only Take does.</div></div>
+      <div class="finding-card"><div class="finding-label">Keep the docs in step</div><div class="finding-title">The spec has to match the story</div><div class="finding-body">When we decided Take keeps email and work apps like Slack, I moved both into the PRD&rsquo;s must-haves so the requirements matched what we were pitching.</div></div>
+    </div>
+  </section>
+
+  <section class="room-section" id="studio--more" data-toc="More Projects">
+    <div class="section-label">Also in the Studio</div>
+    <div class="section-title">More of My Work</div>
+    <p class="section-subtitle">The Take Phone is one of my projects in the M.S. in Integrated Design, Business and Technology at USC&rsquo;s Iovine and Young Academy, which I take online alongside work. Here are a few more, from this semester and before.</p>
     <div class="interns">
       <div class="intern-card">
-        <div class="proj-label">IDSN 599 &middot; Product Management &middot; Team of six</div>
-        <div class="intern-top"><div class="intern-org">The Take Phone</div><div class="intern-when">Fall 2026 &middot; Concept</div></div>
-        <div class="intern-role">The second phone for your day</div>
-        <p class="proj-desc">A fashion-forward second phone for Gen Z. It keeps what people rely on (calls, texts, maps, music, a camera, even email and Slack) and leaves social media off. Capture the moment now, post later from your main phone.</p>
-        <div class="proj-mine">My part</div>
+        <div class="proj-label">USC Iovine and Young Academy &middot; Online</div>
+        <div class="intern-top"><div class="intern-org">My Master&rsquo;s Program</div><div class="intern-when">Started Fall 2026</div></div>
+        <div class="intern-role">M.S. in Integrated Design, Business and Technology</div>
+        <p class="proj-desc">A project-based program where design, business, and technology meet. Most weeks I am researching, building, or presenting something with a team.</p>
+        <div class="proj-mine">This semester</div>
         <ul>
-          <li>Drafted the <strong>product requirements document</strong> (PRD)</li>
-          <li>Presented the <strong>market sizing</strong> and the comparison with minimalist phones and app blockers</li>
-          <li>Presented the <strong>positioning map</strong>: fashion appeal against everyday utility</li>
+          <li><strong>IDSN 599 &middot; Product Management:</strong> from a user problem to a PRD, with market sizing, competitive analysis, and a business model</li>
+          <li><strong>IDSN 540 &middot; Processes and Perspectives:</strong> creative problem solving, from defining a problem to designing concepts as a team</li>
         </ul>
-        <div class="chips"><span class="chip">PRD</span><span class="chip">Market Sizing</span><span class="chip">Competitive Analysis</span><span class="chip">Positioning</span></div>
+        <div class="proj-mine">Up next, Spring 2027</div>
+        <ul>
+          <li>Future Fashion, Integrative Studio, and Innovation Practicum</li>
+        </ul>
       </div>
       <div class="intern-card">
         <div class="proj-label">IDSN 540 &middot; Processes and Perspectives &middot; Group project</div>
@@ -1887,12 +2391,6 @@ html { scrollbar-color: var(--pink) var(--blush); }
         </ul>
         <div class="chips"><span class="chip">Secondary Research</span><span class="chip">Personas</span><span class="chip">Ideation</span><span class="chip">Concept Design</span></div>
       </div>
-    </div>
-  </section>
-  <section class="room-section" id="studio--earlier">
-    <div class="section-label">From the Archive</div>
-    <div class="section-title">Earlier Projects</div>
-    <div class="interns">
       <div class="intern-card">
         <div class="proj-label">Howard University &middot; Product Manager &middot; Team of four</div>
         <div class="intern-top"><div class="intern-org">Outfit Generator</div><div class="intern-when">2024</div></div>
@@ -2003,7 +2501,7 @@ html { scrollbar-color: var(--pink) var(--blush); }
           <button type="button" class="suit-btn" data-suit="marigold" aria-pressed="false" title="Marigold, worn by Process Designer Tolulope" style="--c:#F5B21B;--d:#B97C00"><svg viewBox="0 0 56 62" aria-hidden="true"><use href="#ic-blazer"/></svg><span>Marigold</span></button>
           <button type="button" class="suit-btn" data-suit="moonlight" aria-pressed="false" title="Moonlight, worn by Evaluator Tolulope" style="--c:#EDE7FF;--d:#A99BE0"><svg viewBox="0 0 56 62" aria-hidden="true"><use href="#ic-blazer"/></svg><span>Moonlight</span></button>
           <button type="button" class="suit-btn" data-suit="coral" aria-pressed="false" title="Coral, worn by Researcher Tolulope" style="--c:#FF6B4A;--d:#C9412A"><svg viewBox="0 0 56 62" aria-hidden="true"><use href="#ic-blazer"/></svg><span>Coral</span></button>
-          <button type="button" class="suit-btn" data-suit="cardinal" aria-pressed="false" title="Cardinal, worn by Grad Student Tolulope" style="--c:#B01E36;--d:#74101F"><svg viewBox="0 0 56 62" aria-hidden="true"><use href="#ic-blazer"/></svg><span>Cardinal</span></button>
+          <button type="button" class="suit-btn" data-suit="cardinal" aria-pressed="false" title="Cardinal, worn by Product Manager Tolulope" style="--c:#B01E36;--d:#74101F"><svg viewBox="0 0 56 62" aria-hidden="true"><use href="#ic-blazer"/></svg><span>Cardinal</span></button>
           <button type="button" class="suit-btn" data-suit="aqua" aria-pressed="false" title="Aqua, worn by Business Builder Tolulope" style="--c:#14B8B0;--d:#0B7F79"><svg viewBox="0 0 56 62" aria-hidden="true"><use href="#ic-blazer"/></svg><span>Aqua</span></button>
           <button type="button" class="suit-btn" data-suit="emerald" aria-pressed="false" title="Emerald, worn by Community Leader Tolulope" style="--c:#2FA866;--d:#1D7446"><svg viewBox="0 0 56 62" aria-hidden="true"><use href="#ic-blazer"/></svg><span>Emerald</span></button>
           <button type="button" class="suit-btn" data-suit="onyx" aria-pressed="false" title="Onyx" style="--c:#2B1F2B;--d:#120B14"><svg viewBox="0 0 56 62" aria-hidden="true"><use href="#ic-blazer"/></svg><span>Onyx</span></button>
@@ -2156,7 +2654,7 @@ html { scrollbar-color: var(--pink) var(--blush); }
     { id: 'library', name: 'The Library', portal: 'Library', floor: 'F3', wp: 'wp-damask', persona: 'Process Designer Tolulope', project: 'Case IQ Implementation', say: 'Case IQ. I replaced email-driven legal intake with a case system that holds up under scrutiny.', icon: 'sc-library', keys: 'case iq legal compliance eeo ethics audits workflow change management stakeholder tradeoffs confidentiality rollout vendor management' },
     { id: 'observatory', name: 'Observatory', portal: 'Observatory', floor: 'Attic', wp: 'wp-blush', persona: 'Evaluator Tolulope', project: 'Janney Grants Evaluation', say: 'Janney Grants. I built the data foundation to measure 40 years of innovation funding.', icon: 'sc-observatory', keys: 'janney grants evaluation measurement metrics mixed methods bibliometrics survey interviews logic model data dataset idea to award benchmarking' },
     { id: 'passport-suite', name: 'Passport Suite', portal: 'Passport Suite', floor: 'F2', wp: 'wp-peach', persona: 'Researcher Tolulope', project: 'Voyager Healthcare Research', say: 'My Voyager research in Japan and Nigeria on why people trust some health tech and not others.', icon: 'sc-passport', keys: 'voyager obama chesky scholar healthcare health tech research japan nigeria telemedicine trust design ux user research international' },
-    { id: 'studio', name: 'The Studio', portal: 'Studio', floor: 'Attic', wp: 'wp-mint', persona: 'Grad Student Tolulope', project: 'Master’s at USC · class projects', say: 'My master&rsquo;s at USC, plus class projects like the Take Phone.', icon: 'sc-studio', keys: 'masters master’s master\'s degree grad graduate school usc iovine young academy msidbt integrated design business technology product management prd take phone design thinking creative problem solving wellness travel habit projects outfit generator whats what\'s next financial literacy fashion studio courses' },
+    { id: 'studio', name: 'The Studio', portal: 'Studio', floor: 'Attic', wp: 'wp-mint', persona: 'Product Manager Tolulope', project: 'The Take Phone · my USC semester project', say: 'My USC semester project, the Take Phone: everything a phone does, minus social media.', icon: 'sc-studio', keys: 'semester project bof birds of a feather take phone flip phone second phone social media detox swot competitive analysis competitors positioning map light flip light phone punkt mudita unpluq tam sam som market sizing go to market launch requirements roadmap masters master’s master\'s degree grad graduate school usc iovine young academy msidbt integrated design business technology product management prd take phone design thinking creative problem solving wellness travel habit projects outfit generator whats what\'s next financial literacy fashion studio courses' },
     { id: 'poolside-bar', name: 'Poolside Bar', portal: 'Poolside Bar', floor: 'Yard', wp: 'wp-sky', persona: 'Business Builder Tolulope', project: 'Sipfinity · Mixology Events', say: 'Sipfinity! I built the business side of my sister&rsquo;s mixology company.', icon: 'sc-bar', keys: 'sipfinity mixology bartending events small business entrepreneur side project pricing business model invoices booking sister' },
     { id: 'garden-room', name: 'Garden Room', portal: 'Garden Room', floor: 'Yard', wp: 'wp-sky', persona: 'Community Leader Tolulope', project: 'Community, teaching & policy', say: 'Where I give back: Black Girls Code, NSBE, and cyber policy work.', icon: 'sc-garden', keys: 'community black girls code bgc nsbe torch cyber policy cpli fellow fellowship mentorship mentoring teaching volunteering leadership' },
     { id: 'closet', name: 'Walk-in Closet', portal: 'Walk-in Closet', floor: 'F1', wp: 'wp-gingham', persona: 'What I Wear to Work', project: 'Tools, methods & training', say: 'Everything I wear to work: my methods, tools, and training.', icon: 'sc-closet', keys: 'dress up suit suits outfit colors change clothes skills tools toolkit methods training certifications agile scrum iiba business analysis confluence azure devops sql r bigquery excel visio qualtrics mixpanel github aws react' },
@@ -2305,7 +2803,7 @@ html { scrollbar-color: var(--pink) var(--blush); }
       nav.className = 'room-toc';
       nav.setAttribute('aria-label', 'In this room');
       nav.innerHTML = '<span class="room-toc-label">In this room</span>' +
-        sections.map(s => `<a href="#${s.id}" data-section="${s.id}">${esc($('.section-title', s).textContent.trim())}</a>`).join('');
+        sections.map(s => `<a href="#${s.id}" data-section="${s.id}">${esc(s.dataset.toc || $('.section-title', s).textContent.trim())}</a>`).join('');
       const anchor = $('.tags', roomEl) || $('.room-hero', roomEl);
       anchor.after(nav);
     }
@@ -2323,7 +2821,8 @@ html { scrollbar-color: var(--pink) var(--blush); }
   let lastTile = null;
   let activeRoom = null;
   function parseRoute() {
-    const h = decodeURIComponent(location.hash.slice(1));
+    const raw = decodeURIComponent(location.hash.slice(1));
+    const h = ({ 'take-phone': 'studio', bof: 'studio', 'studio--projects': 'studio', 'studio--program': 'studio--more', 'studio--earlier': 'studio--more' })[raw] || raw;
     if (!h) return { view: 'house' };
     if (h === 'all') return { view: 'all' };
     if (byId.has(h)) return { view: 'room', room: h };
