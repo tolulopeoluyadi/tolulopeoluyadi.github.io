@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en" data-page="about" data-theme="day">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Tolulope Oluyadi | The Living Room</title>
+<meta name="description" content="Meet Tolulope Oluyadi: technical project manager and business analyst in the Washington, DC area. Her story, her path from Black Girls Code to Johns Hopkins APL and USC, her internships, community work, toolkit, and what she does off the clock.">
+<meta name="theme-color" content="#E0218A">
+<meta property="og:title" content="About Tolulope Oluyadi">
+<meta property="og:image" content="https://tolulopeoluyadi.github.io/assets/tolulope.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 11L12 3l10 8' stroke='%233A1022' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='5' y='10' width='14' height='11' rx='2' fill='%23E0218A' stroke='%233A1022' stroke-width='1.6'/%3E%3C/svg%3E">
+<script>(function(){var d=document.documentElement;d.classList.add('js');var t=null;try{t=localStorage.getItem('dh-theme')}catch(e){}if(t)d.setAttribute('data-theme',t);try{var c=sessionStorage.getItem('dh-curtain');if(c){sessionStorage.removeItem('dh-curtain');d.style.setProperty('--dh-curtain',c);d.classList.add('dh-entering')}}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500..900;1,6..96,500..900&family=Caveat:wght@500;700&family=Outfit:wght@400;500;600;700;800&family=Yellowtail&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+:root {
+  --bg: #FFF7FA; --card: #FFFFFF; --ink: #3A1022; --muted: #7A4A5C; --line: #3A1022; --line-soft: #EBB7CD;
+  --pink: #E0218A; --pink-mid: #FF5FA8; --pink-soft: #FF9FCB; --pink-deep: #B0106A; --blush: #FFE4EF; --gold: #E8B23A; --hard: #FFC4DD;
+  --stripe: #FFE6F1; --paper: #FFFDF8;
+  --display: 'Bodoni Moda', Didot, Georgia, serif; --body: 'Outfit', system-ui, -apple-system, sans-serif; --script: 'Yellowtail', cursive; --hand: 'Caveat', 'Bradley Hand', cursive;
+}
+[data-theme="night"] {
+  --bg: #1E0A17; --card: #2E1126; --ink: #FFEAF3; --muted: #E3B6CA; --line: #12040D; --line-soft: #5A2347;
+  --pink: #FF4FA3; --pink-deep: #FF8FC4; --blush: #3A1530; --hard: #4A1838; --stripe: #26101D; --paper: #2E1126;
+  --dlg-bg: #2E1126; --dlg-ink: #FFEAF3; --dlg-muted: #E3B6CA; --dlg-field: #1E0A17; --dlg-soft: #5A2347; --dlg-line: #12040D;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { font-family: var(--body); color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; }
+::selection { background: var(--pink); color: #fff; }
+:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; border-radius: 6px; }
+img { max-width: 100%; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 999px; border: 2.5px solid var(--line); background: var(--card); color: var(--ink); font: 700 15px var(--body); text-decoration: none; cursor: pointer; box-shadow: 4px 4px 0 var(--line); transition: transform .12s, box-shadow .12s; white-space: nowrap; }
+.btn:hover { transform: translate(-1px,-1px); box-shadow: 5px 5px 0 var(--line); }
+.btn:active { transform: translate(3px,3px); box-shadow: 1px 1px 0 var(--line); }
+.btn-pink { background: var(--pink); color: #fff; }
+.btn svg { width: 18px; height: 18px; }
+[data-theme="night"] .btn { border-color: var(--pink); box-shadow: 4px 4px 0 var(--pink); }
+
+/* HUD */
+.hud { position: sticky; top: 0; z-index: 60; height: 66px; display: flex; align-items: center; gap: 18px; padding: 0 28px; background: var(--pink); color: #fff; }
+.hud::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 12px; background: radial-gradient(circle at 10px 0, var(--pink) 9px, transparent 9.5px) 0 0 / 20px 12px repeat-x; }
+[data-theme="night"] .hud { background: #8E0F55; } [data-theme="night"] .hud::after { background: radial-gradient(circle at 10px 0, #8E0F55 9px, transparent 9.5px) 0 0 / 20px 12px repeat-x; }
+.logo { font-family: var(--script); font-size: 30px; color: #fff; text-decoration: none; text-shadow: 2px 2px 0 rgba(58,16,34,.35); white-space: nowrap; }
+.crumb { font-family: var(--script); font-size: 22px; opacity: .95; white-space: nowrap; }
+.hud-nav { display: flex; gap: 2px; margin-left: auto; }
+.hud-nav a { padding: 8px 12px; border-radius: 999px; font-weight: 600; font-size: 14.5px; color: #fff; text-decoration: none; }
+.hud-nav a:hover { background: rgba(255,255,255,.18); }
+.hud-btn { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--line); background: #fff; color: #3A1022; cursor: pointer; box-shadow: 2px 2px 0 var(--line); }
+.hud-btn svg { width: 17px; height: 17px; }
+.sun-i { display: none; } [data-theme="night"] .sun-i { display: block; } [data-theme="night"] .moon-i { display: none; }
+.hud .btn { height: 40px; padding: 0 16px; font-size: 14px; background: #FFD34D; color: #3A1022; border-color: var(--line); box-shadow: 3px 3px 0 var(--line); }
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 40px; }
+.kick { font-family: var(--script); font-size: 30px; color: var(--pink); display: inline-block; transform: rotate(-2deg); }
+.h2 { font-family: var(--display); font-style: italic; font-weight: 900; font-size: clamp(38px, 4.8vw, 58px); line-height: 1.03; letter-spacing: -1px; margin: 4px 0 14px; }
+.sub { font-size: 17px; line-height: 1.7; color: var(--muted); max-width: 680px; }
+section { position: relative; }
+
+/* ── Hero: the living room wall ── */
+.hero { padding: 70px 0 90px; background: repeating-linear-gradient(90deg, var(--stripe) 0 22px, transparent 22px 44px); border-bottom: 3px solid var(--line); overflow: hidden; }
+.hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 26px; background: #D99A6C; border-top: 3px solid var(--line); background-image: repeating-linear-gradient(90deg, transparent 0 118px, rgba(58,16,34,.4) 118px 120px); }
+.hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 60px; align-items: center; }
+.hello { font-family: var(--display); font-style: italic; font-weight: 900; font-size: clamp(56px, 7.4vw, 104px); line-height: .95; letter-spacing: -2px; margin: 10px 0 22px; }
+.hello em { font-style: normal; font-family: var(--script); font-weight: 400; color: var(--pink); letter-spacing: 0; display: inline-block; text-shadow: 3px 3px 0 var(--line); }
+.wave { display: inline-block; transform-origin: 70% 80%; animation: wave 2.6s ease-in-out 1s infinite; }
+@keyframes wave { 0%, 60%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(16deg); } 20%, 40% { transform: rotate(-8deg); } }
+.lede p { font-size: 18px; line-height: 1.75; color: var(--muted); max-width: 600px; }
+.lede p + p { margin-top: 14px; }
+.lede strong { color: var(--ink); }
+.hero .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+
+.photo-wall { position: relative; height: 560px; }
+.frame { position: absolute; left: 50%; top: 10px; width: 340px; margin-left: -170px; padding: 16px 16px 70px; background: #fff; border: 3px solid var(--line); box-shadow: 12px 12px 0 var(--hard); rotate: 3deg; transition: rotate .5s cubic-bezier(.3,.7,.2,1.3), scale .5s; z-index: 2; }
+.frame:hover { rotate: -1deg; scale: 1.02; }
+.frame img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 18%; border: 2px solid var(--line); }
+.frame figcaption { position: absolute; left: 0; right: 0; bottom: 16px; text-align: center; font-family: var(--hand); font-weight: 700; font-size: 30px; color: #3A1022; }
+.tape { position: absolute; width: 110px; height: 30px; background: rgba(255,159,203,.78); border: 1.5px dashed rgba(58,16,34,.25); }
+.frame .tape { top: -15px; left: 50%; margin-left: -55px; rotate: -4deg; }
+.note { position: absolute; z-index: 3; width: 150px; padding: 16px 14px 18px; font-family: var(--hand); font-weight: 700; font-size: 23px; line-height: 1.05; color: #3A1022; text-align: center; border: 2px solid var(--line); box-shadow: 4px 4px 0 rgba(58,16,34,.18); animation: bobNote 5s ease-in-out infinite; }
+.note small { display: block; font-family: var(--body); font-weight: 600; font-size: 12px; letter-spacing: .5px; margin-top: 6px; opacity: .75; }
+.note.n1 { left: -10px; top: 70px; background: #FFF0A8; rotate: -8deg; }
+.note.n2 { right: -14px; top: 210px; background: #C9F0E8; rotate: 7deg; animation-delay: -1.5s; }
+.note.n3 { left: 0; bottom: -46px; background: #FFD3E6; rotate: 5deg; animation-delay: -3s; }
+@keyframes bobNote { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+.lamp { position: absolute; right: 6px; bottom: -10px; width: 70px; z-index: 1; }
+
+/* ── Little things ── */
+.things { padding: 100px 0 90px; }
+.thing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 34px; }
+.thing { position: relative; padding: 22px 20px 20px; background: var(--card); border: 2.5px solid var(--line); border-radius: 20px; box-shadow: 5px 5px 0 var(--hard); transition: transform .3s cubic-bezier(.3,.7,.2,1.4), box-shadow .3s; rotate: var(--r, 0deg); }
+.thing:nth-child(odd) { --r: -1.2deg; } .thing:nth-child(3n) { --r: 1deg; }
+.thing:hover { transform: translateY(-6px) rotate(calc(var(--r) * -2)); box-shadow: 8px 10px 0 var(--pink-soft); }
+.thing svg { width: 54px; height: 54px; display: block; margin-bottom: 12px; }
+.thing svg .ic { transform-box: fill-box; transform-origin: center; }
+.thing:hover svg .ic { animation: jiggle .6s ease; }
+@keyframes jiggle { 25% { transform: rotate(-10deg) scale(1.08); } 75% { transform: rotate(8deg) scale(1.08); } }
+.thing h3 { font-size: 18px; font-weight: 800; }
+.thing p { font-size: 14.5px; line-height: 1.55; color: var(--muted); margin-top: 4px; }
+.thing.why { grid-column: span 2; background: var(--ink); color: #FFEAF3; border-color: var(--line); --r: 0deg; }
+.thing.why h3 { font-family: var(--display); font-style: italic; font-size: 26px; font-weight: 800; color: var(--pink-soft); }
+.thing.why p { color: #FFE0EE; font-size: 15.5px; line-height: 1.7; }
+.thing.why a { color: #FFD34D; font-weight: 700; }
+[data-theme="night"] .thing.why { background: #12040D; }
+
+/* ── Journey ── */
+.journey { padding: 100px 0; background: var(--ink); color: #FFEAF3; overflow: hidden; }
+[data-theme="night"] .journey { background: #12040D; }
+.journey .kick { color: var(--pink-soft); }
+.journey .sub { color: #F2CFDF; }
+.road { position: relative; margin-top: 50px; padding-left: 0; list-style: none; }
+.road::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 4px; margin-left: -2px; background: rgba(255,255,255,.14); border-radius: 4px; }
+.road-fill { position: absolute; left: 50%; top: 0; width: 4px; margin-left: -2px; height: var(--fill, 0%); background: linear-gradient(var(--pink-mid), #FFD34D); border-radius: 4px; box-shadow: 0 0 16px rgba(255,95,168,.7); }
+.stop { position: relative; width: 50%; padding: 0 48px 42px 0; }
+.stop:nth-child(odd) { margin-left: 50%; padding: 0 0 42px 48px; }
+.stop::before { content: ''; position: absolute; top: 6px; right: -11px; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); border: 4px solid var(--pink-mid); z-index: 1; transition: background .4s, transform .4s; }
+[data-theme="night"] .stop::before { background: #12040D; }
+.stop:nth-child(odd)::before { right: auto; left: -11px; }
+.stop.is-in::before { background: #FFD34D; transform: scale(1.15); }
+.stop-card { padding: 20px 22px; border-radius: 18px; background: rgba(255,255,255,.06); border: 2px solid rgba(255,255,255,.14); transition: border-color .3s, background .3s; }
+.stop-card:hover { border-color: var(--pink-mid); background: rgba(255,95,168,.1); }
+.stop:not(:nth-child(odd)) .stop-card { text-align: right; }
+.when { font: 700 12.5px var(--body); letter-spacing: 1.6px; text-transform: uppercase; color: #FFD34D; }
+.stop h3 { font-family: var(--display); font-style: italic; font-weight: 800; font-size: 24px; line-height: 1.15; margin: 6px 0 6px; }
+.stop p { font-size: 15px; line-height: 1.6; color: #F2CFDF; }
+.stop a { color: var(--pink-soft); font-weight: 700; }
+.stop-tag { display: inline-block; margin-top: 10px; padding: 3px 10px; border-radius: 999px; background: rgba(255,95,168,.2); color: #FFC4DD; font-size: 12.5px; font-weight: 700; }
+
+/* ── Internships ── */
+.interns-sec { padding: 100px 0 70px; }
+.interns { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 34px; }
+.intern { position: relative; padding: 26px 26px 22px; background: var(--paper); border: 2.5px solid var(--line); border-radius: 6px; box-shadow: 6px 6px 0 var(--hard); }
+.intern::before { content: ''; position: absolute; top: -13px; left: 28px; width: 90px; height: 26px; background: var(--tape, rgba(255,211,77,.8)); border: 1.5px dashed rgba(58,16,34,.25); rotate: -3deg; }
+.intern:nth-child(2) { --tape: rgba(158,223,214,.85); } .intern:nth-child(3) { --tape: rgba(255,159,203,.8); } .intern:nth-child(4) { --tape: rgba(201,167,245,.8); }
+.i-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 14px; }
+.i-org { font-family: var(--display); font-style: italic; font-weight: 900; font-size: 28px; }
+.i-when { font-size: 13.5px; font-weight: 600; color: var(--muted); }
+.i-role { font-weight: 700; color: var(--pink-deep); margin: 4px 0 12px; }
+.intern ul { padding-left: 20px; display: grid; gap: 8px; }
+.intern li { font-size: 15px; line-height: 1.6; color: var(--muted); }
+.intern li strong { color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+.chip { padding: 4px 11px; border-radius: 999px; border: 2px solid var(--line-soft); background: var(--card); font-size: 12.5px; font-weight: 600; }
+
+/* ── Community: the garden ── */
+.garden { padding: 100px 0; background: linear-gradient(#EAF8EE, #D4F0DD); color: #173B26; border-block: 3px solid var(--line); overflow: hidden; }
+[data-theme="night"] .garden { background: linear-gradient(#10261A, #0B1C13); color: #DFF5E6; }
+.garden .kick { color: #1D7446; } [data-theme="night"] .garden .kick { color: #7FE0A8; }
+.garden .sub { color: #2E5C40; } [data-theme="night"] .garden .sub { color: #B9E3C7; }
+.g-stats { display: flex; flex-wrap: wrap; gap: 16px; margin: 30px 0 34px; }
+.g-stat { flex: 1 1 200px; padding: 16px 20px; background: #fff; border: 2.5px solid var(--line); border-radius: 16px; box-shadow: 4px 4px 0 #9ED8AE; }
+[data-theme="night"] .g-stat { background: #173B26; box-shadow: 4px 4px 0 #2F5A43; }
+.g-num { font-family: var(--display); font-weight: 800; font-size: 30px; color: #1D7446; } [data-theme="night"] .g-num { color: #7FE0A8; }
+.g-lab { font-size: 13.5px; color: #2E5C40; margin-top: 2px; } [data-theme="night"] .g-lab { color: #B9E3C7; }
+.g-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.g-card { position: relative; padding: 26px 24px 24px; background: #fff; border: 2.5px solid var(--line); border-radius: 22px 22px 22px 4px; box-shadow: 6px 6px 0 #9ED8AE; }
+[data-theme="night"] .g-card { background: #173B26; box-shadow: 6px 6px 0 #2F5A43; }
+.g-card .leaf { position: absolute; right: 16px; top: -18px; width: 44px; animation: leaf 4s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes leaf { 0%, 100% { rotate: -6deg; } 50% { rotate: 6deg; } }
+.g-org { font-size: 12.5px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: #1D7446; } [data-theme="night"] .g-org { color: #7FE0A8; }
+.g-card h3 { font-family: var(--display); font-style: italic; font-weight: 800; font-size: 24px; margin: 6px 0 8px; }
+.g-card p { font-size: 15px; line-height: 1.65; }
+
+/* ── Toolkit: the closet ── */
+.closet { padding: 100px 0 90px; background: linear-gradient(90deg, rgba(255,95,168,.08) 50%, transparent 50%) 0 0 / 22px 22px, linear-gradient(rgba(255,95,168,.08) 50%, transparent 50%) 0 0 / 22px 22px, var(--bg); }
+.dressup { display: grid; grid-template-columns: 260px 1fr; gap: 40px; align-items: center; margin: 34px 0 50px; padding: 26px; background: var(--card); border: 2.5px solid var(--line); border-radius: 26px; box-shadow: 6px 6px 0 var(--hard); }
+.mirror { position: relative; height: 320px; border: 4px solid var(--gold); border-radius: 130px 130px 16px 16px; background: radial-gradient(120% 90% at 30% 10%, rgba(255,255,255,.95), rgba(255,228,239,.9) 60%, #FFD3E6); overflow: hidden; box-shadow: inset 0 0 0 4px #fff, 0 0 0 2.5px var(--line); }
+.mirror::before { content: ''; position: absolute; left: 18%; top: 8%; width: 18px; height: 60%; border-radius: 10px; background: rgba(255,255,255,.7); rotate: 18deg; }
+.mirror svg { position: absolute; left: 50%; bottom: 0; width: 138px; translate: -50% 0; transition: transform .3s; }
+.mirror.spin svg { animation: twirl .6s cubic-bezier(.5,0,.3,1); }
+@keyframes twirl { to { transform: rotateY(360deg); } }
+.rail { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 18px; border-top: 4px solid var(--line); position: relative; }
+.suit-btn { display: grid; justify-items: center; gap: 4px; width: 78px; padding: 6px 4px 8px; border: 2px solid transparent; border-radius: 14px; background: none; cursor: pointer; font: 600 11.5px var(--body); color: var(--ink); transform-origin: 50% 0; transition: transform .2s, border-color .2s, background .2s; }
+.suit-btn:hover { transform: rotate(-6deg); }
+.suit-btn[aria-pressed="true"] { border-color: var(--pink); background: var(--blush); }
+.suit-btn i { width: 40px; height: 44px; background: var(--c); border: 2px solid var(--line); clip-path: polygon(30% 0, 70% 0, 100% 18%, 100% 100%, 0 100%, 0 18%); position: relative; }
+.wearing { margin-top: 14px; font-size: 15px; color: var(--muted); }
+.wearing strong { color: var(--ink); }
+.racks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+.rack { position: relative; padding: 30px 24px 22px; background: var(--card); border: 2.5px solid var(--line); border-radius: 18px; }
+.rack::before { content: ''; position: absolute; left: 18px; right: 18px; top: 12px; height: 5px; border-radius: 4px; background: var(--line); }
+.rack h3 { font-family: var(--script); font-weight: 400; font-size: 30px; color: var(--pink); margin-bottom: 10px; }
+.rack .chip { position: relative; transition: transform .25s; }
+.rack .chip:hover { transform: rotate(-4deg) translateY(2px); border-color: var(--pink); }
+.rack.wide { grid-column: 1 / -1; }
+
+/* ── Pillars & contact ── */
+.thread { padding: 100px 0 40px; text-align: center; }
+.pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 34px; text-align: left; }
+.pillar { padding: 26px; border: 2.5px solid var(--line); border-radius: 22px; background: var(--card); box-shadow: 5px 5px 0 var(--hard); }
+.pillar h3 { font-family: var(--script); font-weight: 400; font-size: 40px; color: var(--pink); line-height: 1; }
+.pillar p { font-size: 15.5px; line-height: 1.6; color: var(--muted); margin-top: 6px; }
+.contact { padding: 60px 0 130px; }
+.c-card { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: center; padding: 40px; background: var(--pink); color: #fff; border: 3px solid var(--line); border-radius: 30px; box-shadow: 10px 10px 0 var(--line); overflow: hidden; }
+.c-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255,255,255,.09) 50%, transparent 50%) 0 0 / 34px 34px, linear-gradient(rgba(255,255,255,.09) 50%, transparent 50%) 0 0 / 34px 34px; pointer-events: none; }
+.c-face { position: relative; z-index: 1; width: 150px; height: 150px; border-radius: 50%; border: 4px solid #fff; box-shadow: 0 0 0 3px var(--line); object-fit: cover; }
+.c-body { position: relative; z-index: 1; }
+.c-body h2 { font-family: var(--script); font-weight: 400; font-size: clamp(40px, 5vw, 62px); line-height: 1; text-shadow: 3px 3px 0 var(--line); }
+.c-body p { font-size: 17px; line-height: 1.6; margin: 10px 0 22px; max-width: 560px; }
+.c-body .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.c-body .btn { box-shadow: 4px 4px 0 var(--line); border-color: var(--line); }
+.c-email { margin-top: 18px; font-size: 15px; font-weight: 600; }
+.c-email a { color: #fff; }
+.c-foot { margin-top: 6px; font-size: 13.5px; opacity: .85; }
+
+/* Reveal flavor */
+.js .stop[data-reveal] { transform: translateX(-30px); } .js .stop:nth-child(odd)[data-reveal] { transform: translateX(30px); }
+.js .stop[data-reveal].is-in { transform: none; }
+
+@media (max-width: 1000px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+  .photo-wall { height: 520px; max-width: 520px; margin: 0 auto; width: 100%; }
+  .thing-grid { grid-template-columns: repeat(2, 1fr); }
+  .interns, .racks { grid-template-columns: 1fr; }
+  .g-grid, .pillars { grid-template-columns: 1fr; }
+  .dressup { grid-template-columns: 1fr; }
+  .mirror { max-width: 260px; width: 100%; margin: 0 auto; }
+  .crumb { display: none; }
+}
+@media (max-width: 700px) {
+  .wrap { padding: 0 20px; }
+  .hud { padding: 0 14px; } .hud-nav { display: none; } .hud .btn span { display: none; } .hud .btn { width: 40px; padding: 0; } .hud-tools { margin-left: auto; }
+  .road::before, .road-fill { left: 14px; }
+  .stop, .stop:nth-child(odd) { width: 100%; margin-left: 0; padding: 0 0 30px 44px; }
+  .stop::before, .stop:nth-child(odd)::before { left: 3px; right: auto; }
+  .stop:not(:nth-child(odd)) .stop-card { text-align: left; }
+  .js .stop[data-reveal], .js .stop:nth-child(odd)[data-reveal] { transform: translateY(20px); }
+  .thing-grid { grid-template-columns: 1fr; } .thing.why { grid-column: auto; }
+  .frame { width: 270px; margin-left: -135px; }
+  .note { width: 124px; font-size: 19px; }
+  .photo-wall { height: 470px; }
+  .c-card { grid-template-columns: 1fr; padding: 28px; text-align: center; } .c-face { margin: 0 auto; width: 120px; height: 120px; } .c-body .actions { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="doll" viewBox="0 0 220 420">
+      <g fill="none" stroke="#3A1022" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M110 46C78 46 66 70 66 102l-4 98c0 10 8 14 18 12h60c10 2 18-2 18-12l-4-98c0-32-12-56-44-56z" style="fill:var(--hair,#1F0F0A)"/>
+        <path d="M100 126v24h20v-24" style="fill:var(--skin,#7A4A30)"/>
+        <ellipse cx="110" cy="100" rx="31" ry="35" style="fill:var(--skin,#7A4A30)"/>
+        <path d="M93 87q6-3.5 12-1M115 86q6-2.5 12 1" stroke="#1F0F0A" stroke-width="2.6"/>
+        <ellipse cx="98" cy="100" rx="4.2" ry="5" fill="#2A120A" stroke="none"/><ellipse cx="122" cy="100" rx="4.2" ry="5" fill="#2A120A" stroke="none"/>
+        <circle cx="99.6" cy="98.2" r="1.5" fill="#fff" stroke="none"/><circle cx="123.6" cy="98.2" r="1.5" fill="#fff" stroke="none"/>
+        <path d="M93.5 96.5l-3-2.2M126.5 96.5l3-2.2" stroke="#2A120A" stroke-width="1.6"/>
+        <path d="M108 104q3 6-1 8q3 1.5 6 0" stroke="#4E2C1A" stroke-width="1.6"/>
+        <ellipse cx="91" cy="113" rx="6" ry="3.5" fill="#FF6FA8" opacity=".38" stroke="none"/><ellipse cx="129" cy="113" rx="6" ry="3.5" fill="#FF6FA8" opacity=".38" stroke="none"/>
+        <path d="M100 118q10 8 20 0q-10 2.5-20 0z" fill="#fff" stroke="#8E1046" stroke-width="1.4"/>
+        <path d="M70 244h80l8 148h-38l-10-112-10 112H62z" style="fill:var(--suit,#E0218A);transition:fill .28s"/>
+        <path d="M88 262l-7 126M132 262l7 126" stroke-width="1.5" style="stroke:var(--suit-d,#B0106A)"/>
+        <path d="M64 392h34l3 9H61zM122 392h34l4 9h-41z" style="fill:var(--suit-d,#B0106A);transition:fill .28s"/>
+        <path d="M74 166c2-12 16-18 36-18s34 6 36 18l6 80H68z" style="fill:var(--suit,#E0218A);transition:fill .28s"/>
+        <path d="M99 150l11 36 11-36z" fill="#1F1418"/>
+        <path d="M99 150l11 36-9 20-15-44zM121 150l-11 36 9 20 15-44z" style="fill:var(--suit-d,#B0106A);transition:fill .28s"/>
+        <rect x="70" y="240" width="80" height="8" style="fill:var(--suit-d,#B0106A);transition:fill .28s"/>
+        <rect x="104" y="238.5" width="12" height="11" rx="2" fill="#E8B23A"/>
+        <circle cx="110" cy="216" r="2.6" fill="#E8B23A"/><circle cx="110" cy="229" r="2.6" fill="#E8B23A"/>
+        <path d="M80 166l-22 44 22 28" stroke="#3A1022" stroke-width="24"/><path d="M80 166l-22 44 22 28" stroke-width="19" style="stroke:var(--suit,#E0218A);transition:stroke .28s"/>
+        <circle cx="82" cy="238" r="8" style="fill:var(--skin,#7A4A30)"/>
+        <rect x="138" y="204" width="50" height="33" rx="4" fill="#FFF6EC"/>
+        <path d="M163 228c-5-3.6-6.6-6.8-3.9-8.3 1.6-.9 3.2.1 3.9 1.2.7-1.1 2.3-2.1 3.9-1.2 2.7 1.5 1.1 4.7-3.9 8.3z" fill="#E0218A" stroke="none"/>
+        <path d="M140 166l22 40-12 18" stroke="#3A1022" stroke-width="24"/><path d="M140 166l22 40-12 18" stroke-width="19" style="stroke:var(--suit,#E0218A);transition:stroke .28s"/>
+        <circle cx="150" cy="226" r="8" style="fill:var(--skin,#7A4A30)"/>
+        <path d="M110 52C88 52 76 64 75 86c-1 18 0 36-2 54-1 16-4 30-7 42l15 3c3-15 3-33 3-49 0-20-2-38 0-50 2-12 12-22 26-24z" style="fill:var(--hair,#1F0F0A)"/>
+        <path d="M110 52c22 0 34 12 35 34 1 18 0 36 2 54 1 16 4 30 7 42l-15 3c-3-15-3-33-3-49 0-20 2-38 0-50-2-12-12-22-26-24z" style="fill:var(--hair,#1F0F0A)"/>
+        <path d="M80 78c-2 18-2 40-4 62M140 78c2 18 2 40 4 62" stroke="#5A3828" stroke-width="2.2" opacity=".85"/>
+        <circle cx="86" cy="122" r="3.2" fill="#FFF3C4" stroke="#E8B23A" stroke-width="1.6"/><circle cx="134" cy="122" r="3.2" fill="#FFF3C4" stroke="#E8B23A" stroke-width="1.6"/>
+        <g stroke="#D4157A" stroke-width="2.6" fill="rgba(255,255,255,.2)"><path d="M85 90.5l22 2.5-1 11q-.6 3.4-3.8 3.4H92.8q-3.2 0-3.9-3.2z"/><path d="M135 90.5l-22 2.5 1 11q.6 3.4 3.8 3.4h9.4q3.2 0 3.9-3.2z"/><path d="M107 96q3-2 6 0" fill="none"/></g>
+      </g>
+    </symbol>
+    <symbol id="leaf" viewBox="0 0 44 50"><g stroke="#3A1022" stroke-width="2" stroke-linejoin="round"><path d="M22 48V24" fill="none"/><path d="M22 30C10 30 3 20 4 8c12 0 18 10 18 22zM22 26c0-12 7-20 18-20 0 12-7 20-18 20z" fill="#6CC48A"/></g></symbol>
+  </defs>
+</svg>
+
+<header class="hud">
+  <a class="logo" href="../" aria-label="Tolulope Oluyadi, back to the Dream House">Tolulope Oluyadi</a>
+  <span class="crumb" aria-hidden="true">&middot; Floor 1 &middot; The Living Room</span>
+  <nav class="hud-nav" aria-label="On this page">
+    <a href="#journey">My path</a>
+    <a href="#internships">Internships</a>
+    <a href="#community">Community</a>
+    <a href="#toolkit">Toolkit</a>
+  </nav>
+  <div class="hud-tools" style="display:flex;gap:10px;align-items:center">
+    <button class="hud-btn" type="button" id="themeBtn" aria-label="Turn the lights down" aria-pressed="false">
+      <svg class="moon-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <svg class="sun-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+    </button>
+    <button class="btn" type="button" data-contact><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg><span>Contact me</span></button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hello">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kick">Welcome to the living room <span class="wave" aria-hidden="true">👋🏾</span></span>
+        <h1 class="hello" id="hello">Meet <em>Tolulope</em></h1>
+        <div class="lede">
+          <p>I&rsquo;m a <strong>technical project manager and business analyst</strong> in the Washington, DC area. At Johns Hopkins APL, I delivered enterprise platforms across procurement, legal intake, and AI routing, which mostly means I translate between the people who use a system, the process it has to follow, and the data that proves it works.</p>
+          <p>I studied <strong>computer science and business at Howard University</strong>, graduating magna cum laude in 2025. Now I&rsquo;m earning an <strong>M.S. in Integrated Design, Business and Technology at USC&rsquo;s Iovine and Young Academy</strong>, online, alongside work.</p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-pink" type="button" data-contact>Send me a message</button>
+          <a class="btn" href="https://www.linkedin.com/in/tolulope-oluyadi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>LinkedIn</a>
+        </div>
+      </div>
+      <div class="photo-wall">
+        <figure class="frame">
+          <span class="tape" aria-hidden="true"></span>
+          <picture><source srcset="../assets/tolulope.webp" type="image/webp"><img src="../assets/tolulope.jpg" alt="Tolulope Oluyadi smiling in pink glittery glasses" width="800" height="1200"></picture>
+          <figcaption>hi, that&rsquo;s me!</figcaption>
+        </figure>
+        <div class="note n1">People, process &amp; data<small>my whole thing</small></div>
+        <div class="note n2">DC area<small>where I&rsquo;m based</small></div>
+        <div class="note n3">Howard &rsquo;25 &rarr; USC<small>BS done, MS in progress</small></div>
+        <svg class="lamp" viewBox="0 0 70 160" aria-hidden="true"><g stroke="#3A1022" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M10 50h50L50 10H20z" fill="#FFE9A8"/><path d="M35 50v100M20 152h30" fill="none"/></g></svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="things" id="offclock" aria-labelledby="thingsTitle">
+    <div class="wrap">
+      <span class="kick">A little more about me</span>
+      <h2 class="h2" id="thingsTitle">Off the clock</h2>
+      <p class="sub">The things I&rsquo;d tell you over coffee.</p>
+      <div class="thing-grid">
+        <div class="thing why" data-reveal>
+          <h3>Why I do this work</h3>
+          <p>During a serious health period in my family, the digital tools meant to help us coordinate care added friction instead. The portal was confusing and the next step was never clear. That&rsquo;s when I started caring about technology as a lived experience, not a feature list, and it&rsquo;s the thread through everything in this house. It even became my <a href="../voyager/">Voyager research</a>.</p>
+        </div>
+        <div class="thing" data-reveal style="--d:.05s">
+          <svg viewBox="0 0 54 54" aria-hidden="true"><g class="ic" fill="none" stroke="#3A1022" stroke-width="2.4" stroke-linejoin="round"><path d="M27 14c-6-4-14-5-21-3v32c7-2 15-1 21 3 6-4 14-5 21-3V11c-7-2-15-1-21 3z" fill="#FFD3E6"/><path d="M27 14v32"/><path d="M11 20c4-1 8-.5 11 1M11 27c4-1 8-.5 11 1M32 21c3-1.5 7-2 11-1" stroke-linecap="round"/></g></svg>
+          <h3>Reading</h3><p>Book recommendations always welcome.</p>
+        </div>
+        <div class="thing" data-reveal style="--d:.1s">
+          <svg viewBox="0 0 54 54" aria-hidden="true"><g class="ic" fill="none" stroke="#3A1022" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M40 8L14 44" stroke-width="3"/><ellipse cx="40.5" cy="9.5" rx="2.6" ry="4.4" transform="rotate(35 40.5 9.5)"/><path d="M38 12c-12 2-22 10-20 18s16 6 18 14-8 6-12 2" stroke="#E0218A"/></g></svg>
+          <h3>Sewing</h3><p>Design you can wear.</p>
+        </div>
+        <div class="thing" data-reveal style="--d:.15s">
+          <svg viewBox="0 0 54 54" aria-hidden="true"><g class="ic" fill="none" stroke="#3A1022" stroke-width="2.4" stroke-linejoin="round"><path d="M10 44l4-12L36 10l8 8-22 22z" fill="#FFE9A8"/><path d="M32 14l8 8M10 44l12-4" stroke-linecap="round"/><circle cx="14" cy="14" r="5" fill="#FF9FCB"/><rect x="34" y="34" width="12" height="12" rx="2" fill="#9EDFD6"/></g></svg>
+          <h3>Design</h3><p>Which is how I ended up in a design, business, and tech master&rsquo;s.</p>
+        </div>
+        <div class="thing" data-reveal style="--d:.2s">
+          <svg viewBox="0 0 54 54" aria-hidden="true"><g class="ic" fill="none" stroke="#3A1022" stroke-width="2.4" stroke-linejoin="round"><rect x="13" y="13" width="28" height="28" rx="6" fill="#C9A7F5"/><path d="M27 19c1 5 3 7 8 8-5 1-7 3-8 8-1-5-3-7-8-8 5-1 7-3 8-8z" fill="#fff"/><path d="M20 13V7M34 13V7M20 47v-6M34 47v-6M13 20H7M13 34H7M47 20h-6M47 34h-6" stroke-linecap="round"/></g></svg>
+          <h3>Responsible AI</h3><p>I build with AI, and I care a lot about where a person still needs to be in the loop.</p>
+        </div>
+        <div class="thing" data-reveal style="--d:.25s">
+          <svg viewBox="0 0 54 54" aria-hidden="true"><g class="ic" fill="none" stroke="#3A1022" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M8 40h38" stroke-width="3"/><rect x="10" y="34" width="34" height="6" rx="3" fill="#FF9FCB"/><circle cx="20" cy="16" r="4" fill="#FFD3E6"/><path d="M20 20l2 9 12-4M22 29l-6 5"/><path d="M34 25l6-6"/></g></svg>
+          <h3>Lagree &amp; Pilates</h3><p>A regular.</p>
+        </div>
+        <div class="thing" data-reveal style="--d:.3s">
+          <svg viewBox="0 0 54 54" aria-hidden="true"><g class="ic" fill="none" stroke="#3A1022" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M8 34c4 0 8-6 12-6l8 4c4 2 10 2 16 2 2 0 3 2 3 4v2H8z" fill="#FFE9A8"/><path d="M8 40h39" /><path d="M24 30l3-4M29 32l3-4M34 33l2-4" /><path d="M12 20h8M8 24h8M14 16h8" stroke="#E0218A"/></g></svg>
+          <h3>Fitness for kids</h3><p>A big believer in getting kids moving early.</p>
+        </div>
+        <div class="thing" data-reveal style="--d:.35s">
+          <svg viewBox="0 0 54 54" aria-hidden="true"><g class="ic" fill="none" stroke="#3A1022" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><circle cx="38" cy="14" r="6" fill="#FFD34D"/><path d="M4 30c5-4 9-4 14 0s9 4 14 0 9-4 14 0 4 3 4 3" stroke="#2BA3B5"/><path d="M4 39c5-4 9-4 14 0s9 4 14 0 9-4 14 0 4 3 4 3" stroke="#2BA3B5"/></g></svg>
+          <h3>Near the water</h3><p>Where I&rsquo;m happiest.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="journey" id="journey" aria-labelledby="journeyTitle">
+    <div class="wrap">
+      <span class="kick">The photo wall</span>
+      <h2 class="h2" id="journeyTitle">How I got here</h2>
+      <p class="sub">From learning to code at Black Girls Code to teaching there, then engineering, program management, and delivery at a national laboratory.</p>
+      <ol class="road" id="road">
+        <span class="road-fill" id="roadFill" aria-hidden="true"></span>
+        <li class="stop" data-reveal><div class="stop-card"><span class="when">Where it started</span><h3>Black Girls Code</h3><p>I learned to code as a student participant at Black Girls Code. Years later I came back as an assistant instructor.</p><a href="#community">Read more in the garden</a></div></li>
+        <li class="stop" data-reveal><div class="stop-card"><span class="when">Summer 2022 &middot; Seattle</span><h3>Amazon Future Engineer</h3><p>Built a real-time DynamoDB dashboard for a data quality monitoring app.</p></div></li>
+        <li class="stop" data-reveal><div class="stop-card"><span class="when">Summer 2023 &middot; New York</span><h3>Software Engineer Intern, Amazon</h3><p>Built a goal approval workflow UI in React that cut approval time by 50%.</p></div></li>
+        <li class="stop" data-reveal><div class="stop-card"><span class="when">Since December 2023</span><h3>Cyber Policy Fellow</h3><p>Research briefs, speaker sessions, and roundtables at the Cyber Policy Leadership Institute.</p></div></li>
+        <li class="stop" data-reveal><div class="stop-card"><span class="when">2024 &ndash; present</span><h3>Sipfinity</h3><p>Started building the business side of my sister&rsquo;s mixology events company.</p><a href="../sipfinity/">Visit the Poolside Bar</a></div></li>
+        <li class="stop" data-reveal><div class="stop-card"><span class="when">Summer 2024 &middot; Redmond</span><h3>Technical Program Manager Intern, Microsoft</h3><p>Capacity and demand planning for network infrastructure, with tools that made forecasting 30% more accurate.</p></div></li>
+        <li class="stop" data-reveal><div class="stop-card"><span class="when">Sept 2024 &ndash; Feb 2025 &middot; DC</span><h3>Product &amp; Data Analyst Intern, NACo</h3><p>SQL audits that cut outdated records by 40% on a platform serving 3,069 organizations.</p></div></li>
+        <li class="stop" data-reveal><div class="stop-card"><span class="when">2025</span><h3>Howard University, Magna Cum Laude</h3><p>B.S. in Computer Science + Business. Programs Chair for T.O.R.C.H. in Howard&rsquo;s NSBE chapter.</p></div></li>
+        <li class="stop" data-reveal><div class="stop-card"><span class="when">2025 &ndash; 2026</span><h3>Technical Project Manager &amp; Business Analyst, Johns Hopkins APL</h3><p>Scrum Master for one-week sprints, weekly quality reports for leadership, business reviews, and personas and user journeys for the teams I supported.</p><span class="stop-tag">4 rooms in this house</span></div></li>
+        <li class="stop" data-reveal><div class="stop-card"><span class="when">Fall 2026 &rarr;</span><h3>USC Iovine and Young Academy</h3><p>M.S. in Integrated Design, Business and Technology, online alongside work.</p><a href="../take-phone/">See my semester project</a></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="interns-sec" id="internships" aria-labelledby="internTitle">
+    <div class="wrap">
+      <span class="kick">Before APL</span>
+      <h2 class="h2" id="internTitle">My internships</h2>
+      <p class="sub">Four internships across engineering, program management, and data, each one teaching me a different side of how technology gets built and used.</p>
+      <div class="interns">
+        <article class="intern" data-reveal>
+          <div class="i-top"><h3 class="i-org">NACo</h3><span class="i-when">Sept 2024 &ndash; Feb 2025 &middot; Washington, DC</span></div>
+          <div class="i-role">Product &amp; Data Analyst Intern</div>
+          <ul>
+            <li>Wrote <strong>SQL audits</strong> against a source-of-truth reference, cutting outdated records by <strong>40%</strong> on a platform serving 3,069 organizations</li>
+            <li>Configured a <strong>GPT-4 validator</strong> to cross-check CRM data inside the team&rsquo;s existing workflow</li>
+          </ul>
+          <div class="chips"><span class="chip">SQL</span><span class="chip">Data Quality</span><span class="chip">GPT-4</span><span class="chip">CRM</span></div>
+        </article>
+        <article class="intern" data-reveal style="--d:.06s">
+          <div class="i-top"><h3 class="i-org">Microsoft</h3><span class="i-when">Summer 2024 &middot; Redmond, WA</span></div>
+          <div class="i-role">Technical Program Manager Intern</div>
+          <ul>
+            <li>Led network <strong>capacity and demand planning</strong> work, producing monthly cost estimation reports for 10+ product groups</li>
+            <li>Built a capacity request template and centralized request tool that improved forecasting accuracy by <strong>30%</strong> and made processing <strong>60% faster</strong></li>
+            <li>Designed an inorganic demand forecasting process combining compute, storage, and network signals, and set up its validation with <strong>3 cross-functional teams</strong></li>
+          </ul>
+          <div class="chips"><span class="chip">Azure</span><span class="chip">Capacity Planning</span><span class="chip">Forecasting</span><span class="chip">Program Management</span></div>
+        </article>
+        <article class="intern" data-reveal>
+          <div class="i-top"><h3 class="i-org">Amazon</h3><span class="i-when">Summer 2023 &middot; New York, NY</span></div>
+          <div class="i-role">Software Engineer Intern</div>
+          <ul>
+            <li>Built a goal approval workflow UI in <strong>React</strong> that cut approval time by <strong>50%</strong></li>
+            <li>Added a justification field that raised user satisfaction ratings by <strong>30%</strong></li>
+            <li>Refined database schemas and goal service models in <strong>Java and SQL</strong> for <strong>25% faster</strong> queries</li>
+          </ul>
+          <div class="chips"><span class="chip">React</span><span class="chip">JavaScript</span><span class="chip">Java</span><span class="chip">SQL</span></div>
+        </article>
+        <article class="intern" data-reveal style="--d:.06s">
+          <div class="i-top"><h3 class="i-org">Amazon</h3><span class="i-when">Summer 2022 &middot; Seattle, WA</span></div>
+          <div class="i-role">Amazon Future Engineer</div>
+          <ul>
+            <li>Built a <strong>real-time dashboard on DynamoDB</strong> for the Overwatch data quality monitoring app, giving clearer visibility into job status and execution details</li>
+          </ul>
+          <div class="chips"><span class="chip">DynamoDB</span><span class="chip">Dashboards</span><span class="chip">Data Quality</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="garden" id="community" aria-labelledby="gardenTitle">
+    <div class="wrap">
+      <span class="kick">The Garden Room</span>
+      <h2 class="h2" id="gardenTitle">Opening doors for the next person</h2>
+      <p class="sub">Teaching girls to code, leading community service, and contributing to cybersecurity policy work. Making technology easier to understand for the people it affects is the same translation work that runs through every other room in this house.</p>
+      <div class="g-stats">
+        <div class="g-stat" data-reveal><div class="g-num">Student &rarr; Instructor</div><div class="g-lab">my path at Black Girls Code</div></div>
+        <div class="g-stat" data-reveal style="--d:.06s"><div class="g-num"><span data-count="20">20</span>&ndash;50</div><div class="g-lab">girls per group taught to code</div></div>
+        <div class="g-stat" data-reveal style="--d:.12s"><div class="g-num">Since 2023</div><div class="g-lab">Cyber Policy Fellow at the Cyber Policy Leadership Institute</div></div>
+      </div>
+      <div class="g-grid">
+        <article class="g-card" data-reveal><svg class="leaf" viewBox="0 0 44 50" aria-hidden="true"><use href="#leaf"/></svg><div class="g-org">Black Girls Code</div><h3>From student to instructor</h3><p>I started at Black Girls Code as a student participant and later came back as an <strong>Assistant Instructor</strong>, teaching coding to groups of about 20 to 50 girls through workshops, hands-on exercises, one-on-one support, and mentoring.</p></article>
+        <article class="g-card" data-reveal style="--d:.06s"><svg class="leaf" viewBox="0 0 44 50" aria-hidden="true" style="animation-delay:-1.3s"><use href="#leaf"/></svg><div class="g-org">Cyber Policy Leadership Institute</div><h3>Cyber Policy Fellow</h3><p>Since December 2023, I have contributed to <strong>research briefs, speaker sessions, and roundtables</strong> on cybersecurity policy, and taken part in the institute&rsquo;s mentorship programming.</p></article>
+        <article class="g-card" data-reveal style="--d:.12s"><svg class="leaf" viewBox="0 0 44 50" aria-hidden="true" style="animation-delay:-2.6s"><use href="#leaf"/></svg><div class="g-org">NSBE &middot; Howard University</div><h3>T.O.R.C.H. Programs Chair</h3><p>As T.O.R.C.H. Programs Chair for Howard&rsquo;s chapter of the National Society of Black Engineers, I led the chapter&rsquo;s <strong>community service programming</strong>.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="closet" id="toolkit" aria-labelledby="closetTitle">
+    <div class="wrap">
+      <span class="kick">The Walk-in Closet</span>
+      <h2 class="h2" id="closetTitle">What I wear to work</h2>
+      <p class="sub">Every look needs the right accessories. These are the methods, platforms, and tools I reach for most.</p>
+      <div class="dressup" data-reveal>
+        <div class="mirror" id="mirror" aria-hidden="true"><svg viewBox="0 0 220 420" id="mirrorDoll"><use href="#doll"/></svg></div>
+        <div>
+          <h3 style="font-family:var(--display);font-style:italic;font-weight:800;font-size:28px">Pick my suit</h3>
+          <p class="sub" style="font-size:15.5px;margin:4px 0 18px">Every room in the house has its own suit color. Take one off the rack.</p>
+          <div class="rail" role="group" aria-label="Suit colors" id="rail">
+            <button type="button" class="suit-btn" data-suit="#E0218A,#B0106A" data-name="Signature Pink" aria-pressed="true" style="--c:#E0218A"><i></i>Pink</button>
+            <button type="button" class="suit-btn" data-suit="#2F4CD1,#1B2F94" data-name="Sapphire, worn in the Command Center" aria-pressed="false" style="--c:#2F4CD1"><i></i>Sapphire</button>
+            <button type="button" class="suit-btn" data-suit="#9A5CE6,#6C36B8" data-name="Lilac, worn in the AI Lab" aria-pressed="false" style="--c:#9A5CE6"><i></i>Lilac</button>
+            <button type="button" class="suit-btn" data-suit="#F5B21B,#B97C00" data-name="Marigold, worn in the Library" aria-pressed="false" style="--c:#F5B21B"><i></i>Marigold</button>
+            <button type="button" class="suit-btn" data-suit="#EDE7FF,#A99BE0" data-name="Moonlight, worn in the Observatory" aria-pressed="false" style="--c:#EDE7FF"><i></i>Moonlight</button>
+            <button type="button" class="suit-btn" data-suit="#FF6B4A,#C9412A" data-name="Coral, worn in the Passport Suite" aria-pressed="false" style="--c:#FF6B4A"><i></i>Coral</button>
+            <button type="button" class="suit-btn" data-suit="#B01E36,#74101F" data-name="Cardinal, worn in the Studio" aria-pressed="false" style="--c:#B01E36"><i></i>Cardinal</button>
+            <button type="button" class="suit-btn" data-suit="#14B8B0,#0B7F79" data-name="Aqua, worn at the Poolside Bar" aria-pressed="false" style="--c:#14B8B0"><i></i>Aqua</button>
+            <button type="button" class="suit-btn" data-suit="#2FA866,#1D7446" data-name="Emerald, worn in the Garden Room" aria-pressed="false" style="--c:#2FA866"><i></i>Emerald</button>
+            <button type="button" class="suit-btn" data-suit="#2B1F2B,#120B14" data-name="Onyx" aria-pressed="false" style="--c:#2B1F2B"><i></i>Onyx</button>
+          </div>
+          <p class="wearing" aria-live="polite">Now wearing: <strong id="suitName">Signature Pink</strong></p>
+        </div>
+      </div>
+      <div class="racks">
+        <div class="rack" data-reveal><h3>Methods</h3><div class="chips"><span class="chip">Requirements Gathering</span><span class="chip">Process Mapping</span><span class="chip">Gap Analysis</span><span class="chip">User Stories</span><span class="chip">Personas &amp; User Journeys</span><span class="chip">SIT / UAT</span><span class="chip">Backlog Prioritization</span><span class="chip">Agile &amp; Scrum</span><span class="chip">Sprint Planning</span><span class="chip">Release Management</span><span class="chip">Roadmapping</span><span class="chip">Stakeholder Management</span><span class="chip">Vendor Management</span><span class="chip">Change Management</span><span class="chip">Mixed-Methods Research</span><span class="chip">Surveys &amp; Interviews</span></div></div>
+        <div class="rack" data-reveal style="--d:.06s"><h3>Platforms &amp; Tools</h3><div class="chips"><span class="chip">ServiceNow</span><span class="chip">Denodo</span><span class="chip">Confluence</span><span class="chip">Azure DevOps</span><span class="chip">Asana</span><span class="chip">Microsoft Project</span><span class="chip">Smartsheet</span><span class="chip">SharePoint</span><span class="chip">Visio</span><span class="chip">Excel (Advanced)</span><span class="chip">PowerPoint</span><span class="chip">Qualtrics</span><span class="chip">Mixpanel</span><span class="chip">Slack</span></div></div>
+        <div class="rack" data-reveal><h3>Data &amp; Code</h3><div class="chips"><span class="chip">SQL / PostgreSQL</span><span class="chip">R</span><span class="chip">Google BigQuery</span><span class="chip">C#</span><span class="chip">React</span><span class="chip">APIs</span><span class="chip">GitHub</span><span class="chip">AWS</span></div></div>
+        <div class="rack" data-reveal style="--d:.06s"><h3>AI &amp; Automation</h3><div class="chips"><span class="chip">ChatGPT</span><span class="chip">Claude</span><span class="chip">Claude Code</span><span class="chip">Microsoft Copilot</span><span class="chip">Prompt Engineering</span><span class="chip">A/B Testing</span><span class="chip">AI Agents</span><span class="chip">n8n</span><span class="chip">Zapier</span></div></div>
+        <div class="rack wide" data-reveal><h3>Training</h3><div class="chips"><span class="chip">Agile Fundamentals (JHU APL)</span><span class="chip">Business Analysis Fundamentals (IIBA)</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="thread" aria-labelledby="threadTitle">
+    <div class="wrap">
+      <span class="kick">What connects it all</span>
+      <h2 class="h2" id="threadTitle">People, Process, Data</h2>
+      <p class="sub" style="margin:0 auto">Every project in this house started with a messy problem that couldn&rsquo;t be solved by technology alone.</p>
+      <div class="pillars">
+        <div class="pillar" data-reveal><h3>People</h3><p>Stakeholder alignment, change management, user research, trust design</p></div>
+        <div class="pillar" data-reveal style="--d:.06s"><h3>Process</h3><p>Workflow design, Source-to-Pay delivery, implementation playbooks, feedback loops</p></div>
+        <div class="pillar" data-reveal style="--d:.12s"><h3>Data</h3><p>Mixed methods, evaluation frameworks, AI testing, evidence-based iteration</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contactTitle">
+    <div class="wrap">
+      <div class="c-card" data-reveal>
+        <img class="c-face" src="../assets/tolulope-face.jpg" alt="" width="150" height="150" loading="lazy">
+        <div class="c-body">
+          <h2 id="contactTitle">Let&rsquo;s connect</h2>
+          <p>Thank you for stopping by the living room. Have a role, a project, or a question in mind? Send me a note and I&rsquo;ll get back to you.</p>
+          <div class="actions">
+            <button class="btn" type="button" data-contact>Send me a message</button>
+            <button class="btn" type="button" data-copy="oluyadit@gmail.com">Copy email</button>
+            <a class="btn" href="https://github.com/tolulopeoluyadi" target="_blank" rel="noopener">GitHub</a>
+          </div>
+          <div class="c-email"><a href="mailto:oluyadit@gmail.com">oluyadit@gmail.com</a></div>
+          <div class="c-foot">Tolulope Oluyadi &middot; Project Manager &amp; Business Analyst &middot; Washington, DC area</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="../assets/site.js"></script>
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const root = document.documentElement;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Lights */
+  const tb = $('#themeBtn');
+  const sync = () => { const n = root.dataset.theme === 'night'; tb.setAttribute('aria-pressed', String(n)); tb.setAttribute('aria-label', n ? 'Turn the lights up' : 'Turn the lights down'); };
+  sync();
+  tb.addEventListener('click', () => { root.dataset.theme = root.dataset.theme === 'night' ? 'day' : 'night'; window.DreamHouse.store.set('dh-theme', root.dataset.theme); sync(); });
+
+  /* Journey line fills as you scroll */
+  const road = $('#road'), fill = $('#roadFill');
+  const onScroll = () => {
+    const r = road.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (innerHeight * .6 - r.top) / r.height));
+    fill.style.setProperty('--fill', (p * 100).toFixed(1) + '%');
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* Dress-up mirror */
+  const mirror = $('#mirror'), doll = $('#mirrorDoll'), name = $('#suitName');
+  let saved = window.DreamHouse.store.get('dh-suit');
+  function wear(btn, animate) {
+    $$('.suit-btn').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    const [c, d] = btn.dataset.suit.split(',');
+    const apply = () => { doll.style.setProperty('--suit', c); doll.style.setProperty('--suit-d', d); };
+    name.textContent = btn.dataset.name;
+    if (animate && !reduce) { mirror.classList.remove('spin'); void mirror.offsetWidth; mirror.classList.add('spin'); setTimeout(apply, 260); } else apply();
+  }
+  $$('.suit-btn').forEach(b => b.addEventListener('click', () => { wear(b, true); window.DreamHouse.store.set('dh-suit', b.dataset.suit); }));
+  const start = $$('.suit-btn').find(b => b.dataset.suit === saved);
+  if (start) wear(start, false);
+})();
+</script>
+</body>
+</html>
