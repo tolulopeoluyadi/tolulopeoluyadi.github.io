@@ -782,56 +782,137 @@ html { scrollbar-color: var(--pink) var(--blush); }
   .cmp-table .is-take { position: sticky; right: 0; z-index: 2; box-shadow: -6px 0 8px -6px rgba(58,16,34,.28); }
   .cmp-table tbody th, .cmp-table thead th:first-child { width: 92px; min-width: 92px; }
 }
+
+/* ─── Little signs of life ─── */
+.doll-eyes { transform-origin: 110px 97.4px; animation: dollBlink 5.6s infinite; animation-delay: var(--blink-delay, 0s); }
+.doll-wave { transform-origin: 168px 169px; animation: var(--wave-name, dollWave) var(--wave-dur, 7s) ease-in-out var(--wave-delay, 1.4s) infinite; }
+@keyframes dollBlink { 0%, 93%, 100% { transform: scaleY(1); } 95.5% { transform: scaleY(.08); } }
+@keyframes dollWave { 0%, 80%, 100% { transform: rotate(0); } 84% { transform: rotate(-16deg); } 88% { transform: rotate(10deg); } 92% { transform: rotate(-12deg); } 96% { transform: rotate(5deg); } }
+@keyframes dollWaveFast { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-16deg); } 75% { transform: rotate(12deg); } }
+/* the doll is drawn with <use>, so hover state reaches her through custom properties */
+.doll-stand:hover, .career:hover .career-window, .career:focus-visible .career-window { --wave-name: dollWaveFast; --wave-dur: .9s; --wave-delay: 0s; }
+.shelf li:nth-child(2) .career-window  { --wave-delay: 3.1s; --blink-delay: 1.9s; }
+.shelf li:nth-child(3) .career-window  { --wave-delay: 5.3s; --blink-delay: .7s; }
+.shelf li:nth-child(4) .career-window  { --wave-delay: 2.2s; --blink-delay: 3.4s; }
+.shelf li:nth-child(5) .career-window  { --wave-delay: 6.1s; --blink-delay: 2.6s; }
+.shelf li:nth-child(6) .career-window  { --wave-delay: .4s; --blink-delay: 4.3s; }
+.shelf li:nth-child(7) .career-window  { --wave-delay: 4.4s; --blink-delay: 1.2s; }
+.shelf li:nth-child(8) .career-window  { --wave-delay: 2.7s; --blink-delay: 3.9s; }
+.twinkle circle { animation: twinkle 3.4s ease-in-out infinite; }
+.twinkle circle:nth-child(3n) { animation-delay: -1.2s; } .twinkle circle:nth-child(3n+1) { animation-delay: -2.3s; } .twinkle circle:nth-child(4n) { animation-duration: 2.6s; }
+@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+.chimney .puff { position: absolute; left: 50%; top: -14px; width: 14px; height: 14px; margin-left: -7px; fill: var(--pink); stroke: var(--line); stroke-width: 2.2px; overflow: visible; opacity: 0; animation: puff 6s ease-out infinite; pointer-events: none; }
+.chimney .puff:nth-child(2) { animation-delay: 2s; width: 11px; height: 11px; } .chimney .puff:nth-child(3) { animation-delay: 4s; width: 9px; height: 9px; }
+@keyframes puff { 0% { opacity: 0; transform: translate(0, 0) scale(.5); } 12% { opacity: 1; } 60% { opacity: .9; } 100% { opacity: 0; transform: translate(10px, -36px) scale(1.1) rotate(14deg); } }
+.polaroid { position: absolute; z-index: 4; left: -74px; bottom: 58px; width: 128px; margin: 0; padding: 7px 7px 0; background: #FFFDF9; border: 2.5px solid var(--line); border-radius: 3px; box-shadow: 6px 6px 0 var(--hard); transform: rotate(-7deg); transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
+.polaroid::before { content: ''; position: absolute; z-index: 1; top: -11px; left: 50%; width: 58px; height: 20px; margin-left: -29px; transform: rotate(5deg); background: repeating-linear-gradient(-45deg, rgba(255,111,168,.7) 0 5px, rgba(255,255,255,.7) 5px 10px); border: 1.5px solid rgba(58,16,34,.28); }
+.polaroid img { display: block; width: 100%; height: auto; border: 1.5px solid var(--line); background: #F3D9E6; }
+.polaroid figcaption { font-family: var(--script); font-size: 21px; line-height: 1; color: #C2187A; text-align: center; padding: 6px 0 8px; transform: rotate(-2deg); }
+.polaroid:hover { transform: rotate(-2deg) scale(1.05); }
+@media (max-width: 980px) { .polaroid { left: -46px; width: 112px; } }
+@media (max-width: 760px) { .polaroid { left: -10px; bottom: 92px; width: 96px; padding: 5px 5px 0; } .polaroid figcaption { font-size: 17px; padding: 4px 0 6px; } }
 </style>
 </head>
 <body>
 <a class="skip" href="#house">Skip to the house</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <!-- ═══ The doll (original character) ═══ -->
+    <!-- ═══ The doll (original character): fashion-doll proportions, hand on hip, waving ═══ -->
     <symbol id="doll" viewBox="0 0 220 420">
       <g fill="none" stroke="#3A1022" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M110 46C78 46 66 70 66 102l-4 98c0 10 8 14 18 12h60c10 2 18-2 18-12l-4-98c0-32-12-56-44-56z" style="fill:var(--hair,#1F0F0A)"/>
-        <path d="M100 126v24h20v-24" style="fill:var(--skin,#8B5A3C)"/>
-        <ellipse cx="110" cy="100" rx="31" ry="35" style="fill:var(--skin,#8B5A3C)"/>
-        <path d="M93 89q6-3.5 12-1M115 88q6-2.5 12 1" stroke="#1F0F0A" stroke-width="2.6"/>
-        <ellipse cx="98" cy="100" rx="4.2" ry="5" fill="#2A120A" stroke="none"/>
-        <ellipse cx="122" cy="100" rx="4.2" ry="5" fill="#2A120A" stroke="none"/>
-        <circle cx="99.6" cy="98.2" r="1.5" fill="#fff" stroke="none"/><circle cx="123.6" cy="98.2" r="1.5" fill="#fff" stroke="none"/>
-        <path d="M93.5 96.5l-3-2.2M126.5 96.5l3-2.2" stroke="#2A120A" stroke-width="1.6"/>
-        <path d="M108 104q3 6-1 8q3 1.5 6 0" stroke="#5E3622" stroke-width="1.6"/>
-        <ellipse cx="91" cy="111" rx="6" ry="3.5" fill="#FF6FA8" opacity=".38" stroke="none"/>
-        <ellipse cx="129" cy="111" rx="6" ry="3.5" fill="#FF6FA8" opacity=".38" stroke="none"/>
-        <path d="M101 118q9 7 18 0q-9 2.5-18 0z" fill="#C2185B" stroke="#8E1046" stroke-width="1.4"/>
-        <path d="M70 244h80l8 148h-38l-10-112-10 112H62z" style="fill:var(--suit,#E0218A);transition:fill .28s,stroke .28s"/>
-        <path d="M88 262l-7 126M132 262l7 126" stroke-width="1.5" style="stroke:var(--suit-d,#B0106A);transition:fill .28s,stroke .28s"/>
-        <path d="M64 392h34l3 9H61zM122 392h34l4 9h-41z" style="fill:var(--suit-d,#B0106A);transition:fill .28s,stroke .28s"/>
-        <path d="M74 166c2-12 16-18 36-18s34 6 36 18l6 80H68z" style="fill:var(--suit,#E0218A);transition:fill .28s,stroke .28s"/>
-        <path d="M99 150l11 36 11-36z" fill="#FFF6EC"/>
-        <path d="M99 150l11 36-9 20-15-44zM121 150l-11 36 9 20 15-44z" style="fill:var(--suit-d,#B0106A);transition:fill .28s,stroke .28s"/>
-        <g fill="#FFFFFF" stroke="#3A1022" stroke-width="1"><circle cx="101.5" cy="153" r="2.1"/><circle cx="104" cy="158" r="2.1"/><circle cx="107" cy="161.5" r="2.1"/><circle cx="110" cy="163" r="2.1"/><circle cx="113" cy="161.5" r="2.1"/><circle cx="116" cy="158" r="2.1"/><circle cx="118.5" cy="153" r="2.1"/></g>
-        <path d="M128 188l12-2" stroke-width="1.6" style="stroke:var(--suit-d,#B0106A);transition:fill .28s,stroke .28s"/>
-        <path d="M130 186l3-6 4 5z" fill="#FFF6EC" stroke-width="1.2"/>
-        <rect x="70" y="240" width="80" height="8" style="fill:var(--suit-d,#B0106A);transition:fill .28s,stroke .28s"/>
-        <rect x="104" y="238.5" width="12" height="11" rx="2" fill="#E8B23A"/>
-        <circle cx="110" cy="216" r="2.6" fill="#E8B23A"/><circle cx="110" cy="229" r="2.6" fill="#E8B23A"/>
-        <path d="M80 166l-22 44 22 28" stroke="#3A1022" stroke-width="24"/>
-        <path d="M80 166l-22 44 22 28" stroke-width="19" style="stroke:var(--suit,#E0218A);transition:fill .28s,stroke .28s"/>
-        <circle cx="82" cy="238" r="8" style="fill:var(--skin,#8B5A3C)"/>
-        <rect x="138" y="204" width="50" height="33" rx="4" fill="#FFF6EC"/>
-        <path d="M163 228c-5-3.6-6.6-6.8-3.9-8.3 1.6-.9 3.2.1 3.9 1.2.7-1.1 2.3-2.1 3.9-1.2 2.7 1.5 1.1 4.7-3.9 8.3z" fill="#E0218A" stroke="none"/>
-        <path d="M140 166l22 40-12 18" stroke="#3A1022" stroke-width="24"/>
-        <path d="M140 166l22 40-12 18" stroke-width="19" style="stroke:var(--suit,#E0218A);transition:fill .28s,stroke .28s"/>
-        <circle cx="150" cy="226" r="8" style="fill:var(--skin,#8B5A3C)"/>
-        <path d="M110 52C88 52 76 64 75 86c-1 18 0 36-2 54-1 16-4 30-7 42l15 3c3-15 3-33 3-49 0-20-2-38 0-50 2-12 12-22 26-24z" style="fill:var(--hair,#1F0F0A)"/>
-        <path d="M110 52c22 0 34 12 35 34 1 18 0 36 2 54 1 16 4 30 7 42l-15 3c-3-15-3-33-3-49 0-20 2-38 0-50-2-12-12-22-26-24z" style="fill:var(--hair,#1F0F0A)"/>
-        <path d="M80 78c-2 18-2 40-4 62M140 78c2 18 2 40 4 62" stroke="#7A5240" stroke-width="2.2" opacity=".85"/>
-        <path d="M110 52v10" stroke="#5A3828" stroke-width="1.4"/>
-        <circle cx="85" cy="125" r="6.5" stroke="#E8B23A" stroke-width="3"/>
-        <circle cx="135" cy="125" r="6.5" stroke="#E8B23A" stroke-width="3"/>
+        <!-- back hair: big, soft waves -->
+        <g transform="rotate(-4 110 140)">
+          <path d="M110 38C78 37 61 58 61 90c0 22-3 40-7 58-5 22-3 44 6 58 3 6 9 9 14 6 2 7 10 10 16 6 3 3 8 4 12 2h16c4 2 9 1 12-2 6 4 14 1 16-6 5 3 11 0 13-6 9-14 11-36 6-58-4-18-7-36-7-58 0-32-17-53-49-52z" style="fill:var(--hair,#1F0F0A)"/>
+          <path d="M67 134c-4 14-7 28-5 44 0-15 3-29 5-44zM153 134c4 14 7 28 5 44 0-15-3-29-5-44z" fill="#fff" fill-opacity=".14" stroke="none"/>
+        </g>
+        <!-- neck -->
+        <path d="M102 116v32h16v-32" style="fill:var(--skin,#8B5A3C)"/>
+        <path d="M102 128c4 5 12 5 16-1v9c-5 4-11 4-16 0z" fill="#3A1022" fill-opacity=".16" stroke="none"/>
+        <!-- trousers: long flared legs, weight on her right -->
+        <path d="M104 238v24c1 26 4 52 8 76 3 22 7 40 14 58h36c-8-16-14-34-16-56-4-34-8-68-12-102z" style="fill:var(--suit,#E0218A);transition:fill .28s,stroke .28s"/>
+        <path d="M104 262c1 26 4 52 8 76 3 22 7 40 14 58h36c-8-16-14-34-16-56-4-34-8-68-12-102h-30z" style="fill:var(--suit-d,#B0106A);transition:fill .28s" fill-opacity=".28" stroke="none"/>
+        <path d="M124 256c2 30 4 60 7 86 2 20 6 36 11 52" stroke-width="1.4" style="stroke:var(--suit-d,#B0106A);transition:stroke .28s"/>
+        <path d="M85 238c-2 36-2 68-4 102-2 22-7 40-15 58h40c-1-20-2-38-1-58 1-28 5-54 9-78v-24z" style="fill:var(--suit,#E0218A);transition:fill .28s,stroke .28s"/>
+        <path d="M96 250c-1 30-2 62-4 90-1 22-3 40-5 56" stroke-width="1.4" style="stroke:var(--suit-d,#B0106A);transition:stroke .28s"/>
+        <!-- pointed pink pumps -->
+        <path d="M70 397c-6 3-11 7-14 11 14 2 30 2 44 0l4-11z" fill="#FF4FA3"/>
+        <path d="M128 395l2 11c13 3 27 3 38 1-4-5-9-9-14-12z" fill="#FF4FA3"/>
+        <path d="M62 404c6-2 14-3 22-2M136 401c7 2 14 3 22 3" stroke="#fff" stroke-opacity=".6" stroke-width="1.4"/>
+        <!-- blazer: nipped waist and a little peplum -->
+        <path d="M101 146c-9 3-18 5-23 10-5 6-4 15 1 21 4 12 8 24 12 37-6 9-10 17-12 26 18 5 42 5 60 0-2-9-6-17-12-26 4-13 8-25 12-37 5-6 6-15 1-21-5-5-14-7-23-10z" style="fill:var(--suit,#E0218A);transition:fill .28s,stroke .28s"/>
+        <path d="M91 214c-6 9-10 17-12 26 6 2 12 3 18 3l3-29z" style="fill:var(--suit-d,#B0106A);transition:fill .28s" fill-opacity=".4" stroke="none"/>
+        <path d="M101 146l9 40 9-40c-6 4-12 4-18 0z" fill="#FFF6EC"/>
+        <path d="M101 146l9 40-6 8-11-24 3-10-3-8zM119 146l-9 40 6 8 11-24-3-10 3-8z" style="fill:var(--suit-d,#B0106A);transition:fill .28s,stroke .28s"/>
+        <g fill="#FFFDF7" stroke="#3A1022" stroke-width=".9"><circle cx="103" cy="150.5" r="1.9"/><circle cx="105.4" cy="154.6" r="1.9"/><circle cx="108.4" cy="157.4" r="1.9"/><circle cx="111.7" cy="157.6" r="1.9"/><circle cx="114.7" cy="155" r="1.9"/><circle cx="117" cy="151" r="1.9"/></g>
+        <path d="M91 211q19 5 38 0l1 7q-20 5-40 0z" style="fill:var(--suit-d,#B0106A);transition:fill .28s"/>
+        <rect x="105" y="210" width="10" height="10" rx="2.5" fill="#E8B23A" stroke-width="1.6"/>
+        <circle cx="112" cy="199" r="2.3" fill="#E8B23A" stroke-width="1.3"/>
+        <path d="M127 178c4 1 7 1 10-1" stroke-width="1.4" style="stroke:var(--suit-d,#B0106A)"/>
+        <!-- her right arm: hand on hip -->
+        <path d="M82 162l-22 33 22 18" stroke="#3A1022" stroke-width="21"/>
+        <path d="M82 162l-22 33 22 18" stroke-width="16.4" style="stroke:var(--suit,#E0218A);transition:stroke .28s"/>
+        <path d="M78 170l-13 24" stroke-width="5" stroke-opacity=".25" style="stroke:var(--suit-d,#B0106A)"/>
+        <path d="M78 207l5 4" stroke="#3A1022" stroke-width="20"/>
+        <path d="M78 207l5 4" stroke-width="15.4" style="stroke:var(--suit-d,#B0106A);transition:stroke .28s"/>
+        <path d="M84 208c5-3 11-1 12 4 1 5-2 9-6 10-4 1-7-1-8-4" style="fill:var(--skin,#8B5A3C)"/><path d="M89 214l5.5 .5M88.6 217.4l5 .6" stroke-width="1"/>
+        <!-- her left arm: waving hello -->
+        <path d="M138 162l22 32 9-30" stroke="#3A1022" stroke-width="21"/>
+        <path d="M138 162l22 32 9-30" stroke-width="16.4" style="stroke:var(--suit,#E0218A);transition:stroke .28s"/>
+        <path d="M144 172l12 18" stroke-width="5" stroke-opacity=".25" style="stroke:var(--suit-d,#B0106A)"/>
+        <g class="doll-wave">
+        <path d="M167 170l2-6" stroke="#3A1022" stroke-width="20"/>
+        <path d="M167 170l2-6" stroke-width="15.4" style="stroke:var(--suit-d,#B0106A);transition:stroke .28s"/>
+        <path d="M164 160c-1-5 0-11 2-15 1-2 3-2 4 0l1 9 1-12c0-2 3-3 4 0l0 12 2-10c1-2 4-2 4 1l-1 11 2-7c1-2 4-1 4 1-1 6-3 11-6 14-4 3-11 2-14-1-2-1-2-2-3-3z" style="fill:var(--skin,#8B5A3C)"/>
+        </g>
+        <!-- head, tilted a touch -->
+        <g transform="rotate(-4 110 140)">
+          <path d="M110 62c16 0 27 13 27 31 0 15-8 27-19 31-5 2-11 2-16 0-11-4-19-16-19-31 0-18 11-31 27-31z" style="fill:var(--skin,#8B5A3C)"/>
+          <path d="M124 70c8 6 13 14 13 23 0 15-8 27-19 31-3 1-6 2-9 2 13-6 19-18 19-31 0-10-1-18-4-25z" fill="#3A1022" fill-opacity=".1" stroke="none"/>
+          <!-- shimmer shadow + brows -->
+          <path d="M92.5 94.6q6.4-5.4 12.8-.4M114.8 94.2q6.6-5 12.8.4" stroke="#FF7EBE" stroke-opacity=".55" stroke-width="3.4"/>
+          <path d="M90.5 85.5q7-6.5 15-2.5" stroke="#1A0A05" stroke-width="2.6"/><path d="M114.5 83q8-4 15 2.5" stroke="#1A0A05" stroke-width="2.6"/>
+          <!-- big doll eyes with lashes -->
+          <g class="doll-eyes">
+          <path d="M91.5 98q7-8.4 14 0q-7 6.2-14 0z" fill="#fff" stroke-width="1.1"/>
+          <path d="M114.5 98q7-8.4 14 0q-7 6.2-14 0z" fill="#fff" stroke-width="1.1"/>
+          <circle cx="98.8" cy="97.4" r="4.2" fill="#4A2310" stroke="none"/><circle cx="121.6" cy="97.4" r="4.2" fill="#4A2310" stroke="none"/>
+          <circle cx="98.8" cy="97.4" r="2" fill="#120603" stroke="none"/><circle cx="121.6" cy="97.4" r="2" fill="#120603" stroke="none"/>
+          <circle cx="100.4" cy="95.7" r="1.4" fill="#fff" stroke="none"/><circle cx="123.2" cy="95.7" r="1.4" fill="#fff" stroke="none"/>
+          <circle cx="97.4" cy="99" r=".6" fill="#fff" stroke="none"/><circle cx="120.2" cy="99" r=".6" fill="#fff" stroke="none"/>
+          <path d="M90.8 98.6q7.4-9.4 15-.8M114 97.8q7.6-8.6 15 .8" stroke="#120603" stroke-width="2.5"/>
+          <path d="M91.2 97.2l-3.6-2M92.2 95.4l-2.8-3M94.4 93.8l-1.6-3.4M129.2 97.2l3.6-2M128.2 95.4l2.8-3M126 93.8l1.6-3.4" stroke="#120603" stroke-width="1.3"/>
+          </g>
+          <!-- her pink glitter cat-eye glasses -->
+          <g class="doll-specs">
+            <path d="M86.5 86.5C92 88 100 89 106 89.5c1.2.1 1.8 1.1 1.6 2.5l-.8 7c-.5 3.6-3.2 5.8-6.8 5.8h-5.6c-3.8 0-6-2.4-6.4-6.2zM133.9 86.5c-5.5 1.5-13.5 2.5-19.5 3-1.2.1-1.8 1.1-1.6 2.5l.8 7c.5 3.6 3.2 5.8 6.8 5.8h5.6c3.8 0 6-2.4 6.4-6.2z" fill="#fff" fill-opacity=".14" stroke="#3A1022" stroke-width="3.6"/>
+            <path d="M107.6 93q2.6-1.8 5.2 0M86.6 88.4l-2.8 2M133.8 88.4l2.8 2" stroke="#3A1022" stroke-width="3.4"/>
+            <path d="M86.5 86.5C92 88 100 89 106 89.5c1.2.1 1.8 1.1 1.6 2.5l-.8 7c-.5 3.6-3.2 5.8-6.8 5.8h-5.6c-3.8 0-6-2.4-6.4-6.2zM133.9 86.5c-5.5 1.5-13.5 2.5-19.5 3-1.2.1-1.8 1.1-1.6 2.5l.8 7c.5 3.6 3.2 5.8 6.8 5.8h5.6c3.8 0 6-2.4 6.4-6.2zM107.6 93q2.6-1.8 5.2 0M86.6 88.4l-2.8 2M133.8 88.4l2.8 2" stroke="#E0218A" stroke-width="2"/>
+            <g fill="#FFC2DF" stroke="none"><circle cx="88.4" cy="87.6" r=".7"/><circle cx="95" cy="88.6" r=".55"/><circle cx="102.6" cy="89.3" r=".7"/><circle cx="107" cy="96" r=".55"/><circle cx="91" cy="104.6" r=".6"/><circle cx="131.6" cy="87.8" r=".7"/><circle cx="124.6" cy="88.7" r=".55"/><circle cx="117.4" cy="89.3" r=".7"/><circle cx="113.6" cy="97.2" r=".55"/><circle cx="129.4" cy="104.4" r=".6"/></g>
+            <g fill="#fff" stroke="none"><circle cx="91.6" cy="88.1" r=".5"/><circle cx="99" cy="89" r=".45"/><circle cx="121" cy="89.1" r=".45"/><circle cx="128.4" cy="88.2" r=".5"/><circle cx="96" cy="104.8" r=".45"/><circle cx="124.6" cy="104.8" r=".45"/></g>
+            <path d="M101 92.4l-6 8.6M124.6 92.4l-6 8.6" stroke="#fff" stroke-opacity=".55" stroke-width="1.2"/>
+          </g>
+          <!-- nose, blush, glossy smile -->
+          <path d="M110.4 104c.6 2.4.6 4.2-.6 5.6M107.2 110.4q2.6 1.4 5.4 0" stroke="#4E2A18" stroke-width="1.4"/>
+          <ellipse cx="94" cy="108" rx="5.6" ry="3.2" fill="#FF6FA8" fill-opacity=".38" stroke="none"/>
+          <ellipse cx="126" cy="108" rx="5.6" ry="3.2" fill="#FF6FA8" fill-opacity=".38" stroke="none"/>
+          <path d="M102 115.2c3-1.6 5.6-1.4 8 .2 2.4-1.6 5-1.8 8-.2-2 4.8-5 7.2-8 7.2s-6-2.4-8-7.2z" fill="#E0218A" stroke="#9E1053" stroke-width="1.3"/>
+          <path d="M103.2 116.2q6.8 2 13.6 0" stroke="#9E1053" stroke-width="1"/>
+          <path d="M107 119.6q3 .9 5.6-.2" stroke="#fff" stroke-opacity=".75" stroke-width="1.3"/>
+          <!-- front hair: deep side part, sweeping wave -->
+          <path d="M104 50c-15 0-25 10-27 26-2 16 1 30-1 44-1 12-5 22-11 30 4 4 10 4 14 0 7-9 10-21 10-33 0-12-1-24 3-34 3-8 7-13 12-17z" style="fill:var(--hair,#1F0F0A)"/>
+          <path d="M103 50c22-6 40 4 43 24 3 18-2 32 1 48 2 12 7 20 12 28-6 3-12 1-15-4-5-9-6-20-6-32 0-14 1-26-5-36-5-9-14-12-24-10-6 1-10 4-13 8 0-12 3-20 7-26z" style="fill:var(--hair,#1F0F0A)"/>
+          <path d="M107 56.5c12-4 25 1 31 12-8-6-19-9-31-8z" fill="#fff" fill-opacity=".22" stroke="none"/><path d="M84.5 80c-2.4 8-2.6 18-3.6 28 3-8 4.4-18 3.6-28z" fill="#fff" fill-opacity=".2" stroke="none"/>
+          <path d="M116 59.4c4.6.6 8.4 3 10.6 6.4" stroke="#fff" stroke-opacity=".5" stroke-width="1.3"/><path d="M141 92c2.4 8 1.6 16 2.8 24-2.6-7-3.6-15-2.8-24z" fill="#fff" fill-opacity=".18" stroke="none"/>
+          <!-- gold hoops -->
+          <circle cx="87" cy="114" r="5.6" stroke="#E8B23A" stroke-width="2.6"/>
+          <circle cx="135" cy="114" r="5.6" stroke="#E8B23A" stroke-width="2.6"/>
+        </g>
+        <!-- one lock swept over her right shoulder -->
+        <path d="M80 150c-3 10-8 18-6 30 2 12 10 18 8 28 8-3 13-12 12-22-1-10-6-16-6-26 0-6 1-10 0-14z" style="fill:var(--hair,#1F0F0A)"/>
+        <path d="M82 160c-3 8-3 17 1 26-1-9-1-18-1-26z" fill="#fff" fill-opacity=".2" stroke="none"/>
       </g>
     </symbol>
-    <symbol id="doll-head" viewBox="54 42 112 112"><use href="#doll" x="0" y="0" width="220" height="420"/></symbol>
+    <symbol id="doll-head" viewBox="54 38 112 112"><use href="#doll" x="0" y="0" width="220" height="420"/></symbol>
 
     <!-- ═══ Room scenes (160 x 100) ═══ -->
     <symbol id="sc-living" viewBox="0 0 160 100">
@@ -1065,7 +1146,7 @@ html { scrollbar-color: var(--pink) var(--blush); }
     <symbol id="loft-observatory" viewBox="0 0 170 138">
       <g fill="none" stroke="#4A1838" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
         <rect x="-2" y="-2" width="174" height="142" fill="#3B2A6E" stroke="none"/>
-        <g fill="#FFF6EC" stroke="none">
+        <g class="twinkle" fill="#FFF6EC" stroke="none">
           <circle cx="104" cy="56" r="1.6"/><circle cx="122" cy="40" r="1.3"/><circle cx="160" cy="24" r="1.5"/><circle cx="162" cy="70" r="1.3"/>
           <circle cx="76" cy="76" r="1.5"/><circle cx="52" cy="92" r="1.2"/><circle cx="30" cy="100" r="1.3"/><circle cx="92" cy="92" r="1.1"/>
           <circle cx="150" cy="96" r="1.2"/><circle cx="128" cy="62" r="1"/>
@@ -1282,7 +1363,7 @@ html { scrollbar-color: var(--pink) var(--blush); }
       </div>
       <nav class="house" id="houseMap" aria-label="Rooms">
         <div class="roof">
-          <div class="chimney" aria-hidden="true"></div>
+          <div class="chimney" aria-hidden="true"><svg class="puff"><use href="#ic-heart"/></svg><svg class="puff"><use href="#ic-heart"/></svg><svg class="puff"><use href="#ic-heart"/></svg></div>
           <div class="loft">
             <a class="room-tile loft-room loft-l wp-blush" href="#observatory" data-enter data-room="observatory"><svg class="rt-scene" viewBox="0 0 170 138" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#loft-observatory"/></svg><span class="plate">Observatory</span><svg class="vh" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-heart"/></svg></a>
             <a class="room-tile loft-room loft-r wp-mint" href="#studio" data-enter data-room="studio"><svg class="rt-scene" viewBox="0 0 170 138" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#loft-studio"/></svg><span class="plate">The Studio</span><svg class="vh" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-heart"/></svg></a>
@@ -1354,6 +1435,7 @@ html { scrollbar-color: var(--pink) var(--blush); }
       <div class="box-window"><svg viewBox="0 0 220 420" aria-hidden="true"><use href="#doll"/></svg></div>
       <div class="box-burst" aria-hidden="true"><svg viewBox="0 0 100 100"><polygon points="50.0,2.0 57.6,11.7 68.4,5.7 71.7,17.6 83.9,16.1 82.4,28.3 94.3,31.6 88.3,42.4 98.0,50.0 88.3,57.6 94.3,68.4 82.4,71.7 83.9,83.9 71.7,82.4 68.4,94.3 57.6,88.3 50.0,98.0 42.4,88.3 31.6,94.3 28.3,82.4 16.1,83.9 17.6,71.7 5.7,68.4 11.7,57.6 2.0,50.0 11.7,42.4 5.7,31.6 17.6,28.3 16.1,16.1 28.3,17.6 31.6,5.7 42.4,11.7" fill="#E8B23A" stroke="#3A1022" stroke-width="2.5" stroke-linejoin="round"/></svg><span>Now with Gen&#8209;AI!</span></div>
       <div class="box-foot">Accessories included: laptop, roadmap, sticky notes, and a very full calendar</div>
+      <figure class="polaroid"><picture><source srcset="assets/tolulope-polaroid.webp" type="image/webp"><img src="assets/tolulope-polaroid.jpg" width="360" height="420" alt="Photo of Tolulope smiling in her pink glitter glasses" loading="lazy" decoding="async"></picture><figcaption>the real me &hearts;</figcaption></figure>
     </div>
   </header>
   <div class="tags">
