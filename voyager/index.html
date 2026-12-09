@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en" data-page="voyager">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voyager Healthcare Research | Tolulope Oluyadi</title>
+<meta name="description" content="Obama-Chesky Voyager Scholar research by Tolulope Oluyadi across Japan and Nigeria on healthcare technology adoption, trust and access equity: four methods, six core findings and two testable product opportunities.">
+<meta name="theme-color" content="#E6D5B5">
+<meta property="og:title" content="Voyager research: health tech trust in Japan &amp; Nigeria, by Tolulope Oluyadi">
+<meta property="og:description" content="Obama-Chesky Voyager Scholar research by Tolulope Oluyadi across Japan and Nigeria on healthcare technology adoption, trust and access equity: four methods, six core findings and two testable product opportunities.">
+<meta property="og:image" content="https://tolulopeoluyadi.github.io/assets/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='2' width='20' height='20' rx='4' fill='%23FBF5E6' stroke='%2322303F' stroke-width='1.6'/%3E%3Ccircle cx='12' cy='12' r='6' fill='none' stroke='%23D9533B' stroke-width='1.8'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');try{var c=sessionStorage.getItem('dh-curtain');if(c){sessionStorage.removeItem('dh-curtain');document.documentElement.style.setProperty('--dh-curtain',c);document.documentElement.classList.add('dh-entering')}}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/project.css">
+<style>
+:root {
+  --bg: #E6D5B5; --surface: #FBF5E6; --surface-2: #F1E5CC; --ink: #22303F; --muted: #56606B; --faint: #8C8A7E;
+  --line: #22303F; --line-soft: rgba(34,48,63,.2); --accent: #D9533B; --accent-2: #1F6F78; --accent-soft: rgba(217,83,59,.45); --accent-ink: #FFF8EC;
+  --tint: rgba(31,111,120,.08); --warn: #B8432F; --ok: #2E7D5B; --strong: #22303F;
+  --radius: 8px; --border: 1.5px solid rgba(34,48,63,.85); --shadow: 4px 5px 0 rgba(34,48,63,.14);
+  --display: 'DM Serif Display', Georgia, serif; --body: 'DM Sans', system-ui, sans-serif; --label-font: 'Special Elite', 'Courier New', monospace; --mono: 'Special Elite', monospace;
+  --h-weight: 400; --h-track: -.5px;
+  --bar-bg: #22303F; --bar-ink: #FBF5E6; --bar-line: #22303F;
+  --dlg-bg: #FBF5E6; --dlg-ink: #22303F; --dlg-muted: #56606B; --dlg-accent: #D9533B; --dlg-on-accent: #FFF8EC; --dlg-field: #fff; --dlg-line: #22303F; --dlg-soft: rgba(34,48,63,.2); --dlg-radius: 10px; --dlg-font: 'DM Sans', system-ui, sans-serif; --dlg-display: 'DM Serif Display', Georgia, serif; --dlg-shadow: 8px 10px 0 rgba(34,48,63,.2);
+}
+body { background-color: var(--bg); background-image: repeating-linear-gradient(17deg, rgba(120,90,40,.035) 0 2px, transparent 2px 9px), repeating-linear-gradient(-23deg, rgba(255,255,255,.08) 0 1px, transparent 1px 7px); }
+.p-mark { font-family: var(--display); font-size: 20px; font-weight: 400; }
+.p-mark em { font-family: var(--label-font); font-style: normal; font-size: 12px; margin-left: 6px; opacity: .75; }
+.p-toc a.is-current { background: #D9533B; color: #FFF8EC; }
+.p-cta:hover { background: #D9533B; border-color: #D9533B; }
+.p-progress { background: #D9533B; height: 3px; }
+.p-hero::before { content: ''; position: absolute; right: -120px; top: -120px; width: 520px; height: 520px; border-radius: 50%; border: 2px dashed rgba(34,48,63,.12); }
+.p-kick { font-family: var(--label-font); color: var(--accent-2); letter-spacing: 2px; }
+.p-title { font-size: clamp(60px, 8vw, 112px); }
+.p-title em { display: block; font-style: italic; color: var(--accent); font-size: .5em; letter-spacing: 0; line-height: 1.1; }
+.p-role { background: #FBF5E6; border: 1.5px solid var(--line); box-shadow: 3px 3px 0 rgba(34,48,63,.15); border-radius: 6px; }
+.p-tags span { font-family: var(--label-font); border: 1.5px dashed rgba(34,48,63,.45); color: var(--ink); border-radius: 4px; }
+.p-stat { position: relative; }
+.p-stat::after { content: ''; position: absolute; top: 10px; right: 10px; width: 26px; height: 26px; border-radius: 50%; border: 2px solid rgba(217,83,59,.5); }
+.p-stat b { font-family: var(--display); color: var(--accent); font-size: 46px; }
+
+.pass svg { filter: drop-shadow(10px 14px 0 rgba(34,48,63,.14)); overflow: visible; }
+.pass { transform: rotate(-2deg); transition: transform .5s cubic-bezier(.3,.7,.2,1.3); }
+.pass:hover { transform: rotate(0deg) scale(1.02); }
+.pass .tk-h { font: 400 15px 'Special Elite', monospace; fill: #FFF8EC; letter-spacing: 2px; }
+.pass .route { fill: none; stroke: #22303F; stroke-width: 2.2; stroke-dasharray: 2 8; stroke-linecap: round; animation: rt 1.4s linear infinite; }
+@keyframes rt { to { stroke-dashoffset: -20; } }
+.pass .ping { fill: none; stroke: #D9533B; stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: ping 2.4s ease-out infinite; }
+.pass .p2 { animation-delay: -1.2s; }
+@keyframes ping { 0% { transform: scale(.5); opacity: 1; } 100% { transform: scale(2.2); opacity: 0; } }
+.pass .code { font: 400 34px 'DM Serif Display', Georgia, serif; fill: #22303F; letter-spacing: 1px; }
+.pass .sub { font: 500 12.5px 'DM Sans', sans-serif; fill: #56606B; }
+.pass .lbl { font: 400 12px 'Special Elite', monospace; fill: #8C8A7E; letter-spacing: 2px; }
+.pass .val { font: 600 16px 'DM Sans', sans-serif; fill: #22303F; }
+.pass .bars rect { fill: #22303F; }
+.pass .stp { opacity: 0; animation: stampIn 8s infinite; transform-box: fill-box; transform-origin: center; }
+.pass .st1 { animation-delay: .6s; } .pass .st2 { animation-delay: 1.4s; }
+@keyframes stampIn { 0% { opacity: 0; scale: 1.6; } 4% { opacity: .9; scale: .95; } 6%, 90% { opacity: .85; scale: 1; } 96%, 100% { opacity: 0; scale: 1; } }
+.pass .st-t { font: 400 20px 'Special Elite', monospace; fill: #D9533B; letter-spacing: 2px; }
+.pass .st-s { font: 400 8.5px 'Special Elite', monospace; fill: #D9533B; letter-spacing: 1px; }
+.pass .teal { fill: #1F6F78; }
+
+/* sections: a field journal */
+.section-label { font-family: var(--label-font); font-size: 13.5px; color: var(--accent-2); letter-spacing: 1.5px; text-transform: uppercase; }
+.badge { background: var(--accent); color: var(--accent-ink); border-radius: 4px; transform: rotate(-3deg); font-family: var(--label-font); }
+.section-title { font-size: clamp(36px, 4.4vw, 56px); }
+.detail-block.tint-gold { position: relative; background: #FFF8EC; border: 1.5px solid var(--line); }
+.detail-block.tint-gold::before, .context-card::before, .opp-card::before { content: ''; position: absolute; top: -12px; left: 50%; width: 96px; height: 24px; margin-left: -48px; background: rgba(217,83,59,.32); transform: rotate(-3deg); border-left: 2px dotted rgba(255,255,255,.6); border-right: 2px dotted rgba(255,255,255,.6); }
+.detail-block-title { font-family: var(--display); font-weight: 400; font-size: 26px; text-transform: none; letter-spacing: 0; color: var(--accent); }
+.detail-block-title.gold { color: var(--accent); }
+.detail-item { border-bottom: 1.5px dashed rgba(34,48,63,.25); }
+.research-context { gap: 26px; margin-top: 34px; }
+.context-card { position: relative; padding: 30px 28px; background: #FFF8EC; background-image: linear-gradient(rgba(31,111,120,.07) 1px, transparent 1px); background-size: 100% 28px; }
+.context-card:nth-child(1) { transform: rotate(-.8deg); } .context-card:nth-child(2) { transform: rotate(.8deg); }
+.context-flag { font-size: 44px; line-height: 1; }
+.context-country { font-size: 40px; }
+.context-focus { font-family: var(--label-font); font-weight: 400; color: var(--accent-2); font-size: 13.5px; }
+.context-card::after { content: 'VISITED'; position: absolute; right: 22px; top: 26px; padding: 6px 12px; border: 3px double var(--accent); border-radius: 6px; font: 400 15px var(--label-font); letter-spacing: 3px; color: var(--accent); transform: rotate(10deg); opacity: .8; }
+.detail-full > div[style*="grid-template-columns"] > div { padding: 16px; background: #fff; border: 1.5px dashed rgba(34,48,63,.4) !important; border-radius: 8px; }
+.detail-full > div[style*="grid-template-columns"] > div > div:first-child { font-family: var(--display) !important; font-weight: 400 !important; font-size: 20px !important; color: var(--accent-2) !important; }
+.finding-card { position: relative; background: #FFF8EC; }
+.finding-label { display: inline-block; padding: 3px 10px; border: 2px solid var(--accent); border-radius: 4px; color: var(--accent); font-weight: 400; transform: rotate(-4deg); margin-bottom: 12px; }
+.finding-title { font-weight: 400; font-size: 22px; }
+.opp-grid { gap: 28px; margin-top: 30px; }
+.opp-card { position: relative; background: #FFF8EC; padding: 34px 30px 30px; }
+.opp-num { font-weight: 400; color: var(--accent-2); }
+.opp-title { font-weight: 400; font-size: 30px; }
+.room-section div[style*="var(--mono)"] { font-size: 15px !important; letter-spacing: 2px !important; text-transform: uppercase !important; color: var(--accent-2) !important; }
+.p-door { border-radius: 10px; border: 1.5px solid rgba(34,48,63,.4); }
+.p-btn { border-radius: 8px; }
+</style>
+</head>
+<body>
+
+<header class="p-bar">
+  <a class="p-mark" href="#top" aria-label="Voyager research case study, back to top"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="2" width="20" height="22" rx="3" fill="#D9533B" stroke="#FBF5E6" stroke-width="1.4"/><circle cx="13" cy="11" r="4.5" fill="none" stroke="#FBF5E6" stroke-width="1.4"/><path d="M8.5 19h9" stroke="#FBF5E6" stroke-width="1.4" stroke-linecap="round"/></svg><span>Voyager<em>field notes</em></span></a>
+  <nav class="p-toc" aria-label="Sections of this project"><a href="#research">The research</a><a href="#opportunities">Opportunities</a></nav>
+  <button class="p-cta" type="button" data-contact><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg><span>Contact me</span></button>
+  <span class="p-progress" aria-hidden="true"></span>
+</header>
+
+<main id="top">
+  <section class="p-hero" aria-labelledby="pTitle">
+    
+    <div class="wrap p-hero-in">
+      <div class="p-intro">
+        <div class="p-kick">Sample 05 &middot; Research + design thinking</div>
+        <h1 class="p-title" id="pTitle">Voyager<em>Healthcare Research</em></h1>
+        <p class="p-sub">Why some health technologies get trusted and adopted, and others sit unused</p>
+        <p class="p-lede">As an <strong>Obama-Chesky Voyager Scholar</strong>, I researched healthcare technology adoption, trust, and access equity across <strong>Japan and Nigeria</strong>, two very different health systems, then translated what I saw in the field into product opportunities worth testing.</p>
+        <div class="p-role"><img src="../assets/tolulope-face.jpg" alt="" width="30" height="30">Obama-Chesky Voyager Scholar &middot; field researcher</div>
+        <div class="p-tags"><span>Health tech</span><span>Japan &amp; Nigeria</span><span>Trust design</span><span>Field research</span></div>
+      </div>
+      <div class="p-visual"><div class="pass" aria-hidden="false">
+  <svg viewBox="0 0 560 470" role="img" aria-labelledby="vgT vgD">
+    <title id="vgT">A research journey between Nigeria and Japan</title>
+    <desc id="vgD">A ticket-style card with a dotted flight path between Nigeria and Japan, with passport stamps for trust, access and field research.</desc>
+    <defs>
+      <path id="route" d="M110 214C190 96 370 96 450 214"/>
+      <filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/></filter>
+      <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#22303F" opacity=".14"/></pattern>
+    </defs>
+    <g class="ticket">
+      <path d="M24 40h512a14 14 0 0 1 14 14v226a14 14 0 0 1-14 14H24a14 14 0 0 1-14-14V54a14 14 0 0 1 14-14z" fill="#FBF5E6" stroke="#22303F" stroke-width="2"/>
+      <rect x="10" y="40" width="540" height="40" rx="14" fill="#1F6F78"/><rect x="10" y="62" width="540" height="18" fill="#1F6F78"/>
+      <text x="34" y="66" class="tk-h">VOYAGER &#183; FIELD RESEARCH</text>
+      <text x="526" y="66" text-anchor="end" class="tk-h">2 COUNTRIES</text>
+      <rect x="22" y="92" width="516" height="150" fill="url(#dots)"/>
+      <use href="#route" class="route"/>
+      <g class="city"><circle cx="110" cy="214" r="7" fill="#D9533B"/><circle cx="110" cy="214" r="14" class="ping"/></g>
+      <g class="city"><circle cx="450" cy="214" r="7" fill="#D9533B"/><circle cx="450" cy="214" r="14" class="ping p2"/></g>
+      <text x="110" y="250" text-anchor="middle" class="code">NIGERIA</text>
+      <text x="450" y="250" text-anchor="middle" class="code">JAPAN</text>
+      <text x="110" y="268" text-anchor="middle" class="sub">rural access &#183; telemedicine</text>
+      <text x="450" y="268" text-anchor="middle" class="sub">aging &#183; assistive robotics</text>
+      <g class="plane"><path d="M-12 0l24 0M-2 -9l7 9-7 9M-10 -5l3 5-3 5" fill="none" stroke="#22303F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <animateMotion dur="6s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;1;0;0" keyTimes="0;.42;.5;.92;1" calcMode="spline" keySplines=".5 0 .5 1;0 0 1 1;.5 0 .5 1;0 0 1 1"><mpath href="#route"/></animateMotion></g>
+    </g>
+    <g class="stub">
+      <path d="M24 306h512a14 14 0 0 1 14 14v110a14 14 0 0 1-14 14H24a14 14 0 0 1-14-14V320a14 14 0 0 1 14-14z" fill="#FBF5E6" stroke="#22303F" stroke-width="2"/>
+      <path d="M30 300H530" stroke="#22303F" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round"/>
+      <text x="40" y="340" class="lbl">METHODS</text><text x="40" y="368" class="val">Observe &#183; Interview</text><text x="40" y="390" class="val">Synthesize &#183; Translate</text>
+      <text x="300" y="340" class="lbl">CARRYING</text><text x="300" y="368" class="val">6 findings</text><text x="300" y="390" class="val">2 opportunities</text>
+      <g class="bars"><rect x="40" y="408" width="3" height="22"/><rect x="46" y="408" width="1.5" height="22"/><rect x="51" y="408" width="4" height="22"/><rect x="58" y="408" width="1.5" height="22"/><rect x="62" y="408" width="2.5" height="22"/><rect x="68" y="408" width="4" height="22"/><rect x="75" y="408" width="1.5" height="22"/><rect x="80" y="408" width="3" height="22"/><rect x="86" y="408" width="1.5" height="22"/><rect x="91" y="408" width="4" height="22"/><rect x="98" y="408" width="2" height="22"/><rect x="104" y="408" width="3" height="22"/></g>
+    </g>
+    <g class="stamps" filter="url(#ink)">
+      <g transform="rotate(-14 472 382)"><g class="stp st1"><circle cx="472" cy="382" r="44" fill="none" stroke="#D9533B" stroke-width="3"/><circle cx="472" cy="382" r="36" fill="none" stroke="#D9533B" stroke-width="1.2"/><text x="472" y="378" text-anchor="middle" class="st-t">TRUST</text><text x="472" y="396" text-anchor="middle" class="st-s">IS THE FEATURE</text></g></g>
+      <g transform="rotate(8 280 226)"><g class="stp st2"><rect x="222" y="200" width="116" height="52" rx="4" fill="none" stroke="#1F6F78" stroke-width="3"/><text x="280" y="225" text-anchor="middle" class="st-t teal">ACCESS</text><text x="280" y="242" text-anchor="middle" class="st-s teal">IS A DESIGN PROBLEM</text></g></g>
+    </g>
+  </svg>
+</div></div>
+    </div>
+    <div class="wrap p-stats"><div class="p-stat" data-reveal style="--d:0.00s"><b><span data-count="2">2</span></b><span>countries studied: Japan and Nigeria</span></div><div class="p-stat" data-reveal style="--d:0.07s"><b><span data-count="4">4</span></b><span>research methods, from field observation to design translation</span></div><div class="p-stat" data-reveal style="--d:0.14s"><b><span data-count="6">6</span></b><span>core findings on adoption and trust</span></div><div class="p-stat" data-reveal style="--d:0.21s"><b><span data-count="2">2</span></b><span>testable product opportunities</span></div></div>
+  </section>
+
+  <div class="wrap p-main">
+<section class="room-section" id="research">
+<div class="section-label"><span class="badge badge-gold">Sample 05</span> Voyager Healthcare Research</div>
+    <div class="section-title">Technology, Trust &amp; Access Across Two Countries</div>
+ 
+    <div class="detail-block detail-full tint-gold" data-reveal style="margin-top:4px;">
+      <div class="detail-block-title gold">Why This Research: The Personal Origin</div>
+      <div class="detail-item" style="border:none;padding:0;">During a serious health period in my family, digital tools meant to support care coordination added friction instead. The portal was confusing, information was hard to interpret, and the next step was never clear. When someone is managing fear, fatigue, and time pressure, <strong>unclear digital experiences don&rsquo;t feel like minor inconvenience; they shape what people follow through on</strong>. That experience made me care about technology as a lived experience, not just a feature set. As an Obama-Chesky Voyager Scholar, I turned that question into research: <strong>why do some healthcare technologies get adopted and trusted while others (even free, well-funded ones) sit unused?</strong></div>
+    </div>
+ 
+    <div class="research-context" style="margin-top:20px;">
+      <div class="context-card" data-reveal>
+        <div class="context-flag">&#127471;&#127477;</div>
+        <div class="context-country">Japan</div>
+        <div class="context-focus">Aging Population &middot; Assistive Robotics &middot; Telemedicine</div>
+        <div class="context-details">
+          <p>Japan faces the world&rsquo;s most advanced aging crisis: over 29% of the population is 65+, the caregiver workforce is shrinking, and the government has invested billions in assistive robotics, remote monitoring, and telemedicine.</p>
+          <p>I studied how elderly patients and caregivers <strong>actually experience</strong> these tools, visiting care facilities, observing robotic-assist interactions, and interviewing patients managing chronic disease via telemedicine.</p>
+          <p><strong>Key tension:</strong> Japan has the infrastructure and the government support, but adoption among elderly patients remains uneven. The barriers are <em>human</em>: digital literacy, cognitive decline, distrust of non-face-to-face care, and the cultural expectation that healthcare is relational.</p>
+        </div>
+      </div>
+      <div class="context-card" data-reveal>
+        <div class="context-flag">&#127475;&#127468;</div>
+        <div class="context-country">Nigeria</div>
+        <div class="context-focus">Rural Access &middot; Telemedicine &middot; Infrastructure Constraints</div>
+        <div class="context-details">
+          <p>Nigeria has approximately 1 doctor per 2,500+ people, with most specialists concentrated in Lagos and Abuja. For rural patients, getting a diagnosis can mean a full day of travel and a cost many families cannot absorb.</p>
+          <p>I researched how telemedicine platforms and mobile health tools extend care to underserved populations, interviewing clinicians, patients, health workers, and the teams building these products.</p>
+          <p><strong>Key tension:</strong> The need is urgent and the potential enormous, but adoption depends on factors no one markets: <em>data costs</em> (patients avoid video calls to save bandwidth), <em>device sharing</em> (privacy on a family phone), and <em>trust in a provider you&rsquo;ve never met</em>.</p>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="detail-block detail-full" data-reveal style="margin-top:20px;">
+      <div class="detail-block-title gold">Research Methodology</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:16px;">
+        <div>
+          <div style="font-weight:600;font-size:14px;margin-bottom:6px;color:var(--gold);">Field Observation</div>
+          <div style="font-size:13px;line-height:1.65;color:var(--muted);">Embedded in clinics, hospitals, care facilities, and community health centers. Observed real technology use in situ, not demos, not staged settings.</div>
+        </div>
+        <div>
+          <div style="font-weight:600;font-size:14px;margin-bottom:6px;color:var(--gold);">Stakeholder Interviews</div>
+          <div style="font-size:13px;line-height:1.65;color:var(--muted);">Semi-structured interviews with clinicians, patients, caregivers, administrators, community health workers, and technology vendors.</div>
+        </div>
+        <div>
+          <div style="font-weight:600;font-size:14px;margin-bottom:6px;color:var(--gold);">Comparative Synthesis</div>
+          <div style="font-size:13px;line-height:1.65;color:var(--muted);">Cross-context analysis separating universal adoption factors (trust, workflow-fit) from context-dependent ones (infrastructure, cost, regulation).</div>
+        </div>
+        <div>
+          <div style="font-weight:600;font-size:14px;margin-bottom:6px;color:var(--gold);">Design Translation</div>
+          <div style="font-size:13px;line-height:1.65;color:var(--muted);">Findings synthesized into testable product opportunities and implementation frameworks, moving from academic insight to actionable design.</div>
+        </div>
+      </div>
+    </div>
+ 
+    <div style="font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-top:28px;margin-bottom:16px;">Core Findings</div>
+    <div class="finding-cards">
+      <div class="finding-card" data-reveal>
+        <div class="finding-label">Finding 01</div>
+        <div class="finding-title">Trust Is the Feature, Not the Add-On</div>
+        <div class="finding-body">In both countries, adoption correlated most strongly with whether the patient could <strong>identify and verify the provider</strong>, understand what would happen with their data, and trust that follow-up would occur. In Nigeria, patients asked &ldquo;who is this doctor?&rdquo; before engaging; in Japan, elderly patients preferred tools their in-person doctor explicitly endorsed.</div>
+      </div>
+      <div class="finding-card" data-reveal>
+        <div class="finding-label">Finding 02</div>
+        <div class="finding-title">Workflow-Fit Determines Survival</div>
+        <div class="finding-body">Technologies that matched existing routines were adopted. Those requiring <strong>new behaviors, extra documentation, or parallel systems</strong> were abandoned, regardless of sophistication. A clinic in Nigeria stopped using a platform because it doubled charting time. A care facility in Japan shelved a monitoring tool because it required input from already-stretched staff.</div>
+      </div>
+      <div class="finding-card" data-reveal>
+        <div class="finding-label">Finding 03</div>
+        <div class="finding-title">Access = Friction + Affordability, Not Connectivity</div>
+        <div class="finding-body">In Nigeria, <strong>data costs actively shaped usage</strong>: patients avoided video consultations to save bandwidth, defaulting to text-based interactions that lost diagnostic richness. In Japan, elderly patients struggled with interface complexity on modern devices. &ldquo;Access&rdquo; is a design problem involving cost, literacy, device constraints, and cognitive load.</div>
+      </div>
+      <div class="finding-card" data-reveal>
+        <div class="finding-label">Finding 04</div>
+        <div class="finding-title">Human Support Loops Are Non-Negotiable</div>
+        <div class="finding-body">In every high-adoption case, there was a person (a community health worker, a family member, a clinic navigator) who <strong>helped the patient use the tool</strong>. Technology without &ldquo;someone to ask&rdquo; consistently failed at the last mile. The human loop isn&rsquo;t a workaround; it&rsquo;s part of the product.</div>
+      </div>
+      <div class="finding-card" data-reveal>
+        <div class="finding-label">Finding 05</div>
+        <div class="finding-title">Equity Can Be Designed In From Day One</div>
+        <div class="finding-body">Products designed for the most constrained users (<strong>low literacy, low bandwidth, older devices, shared phones</strong>) were more scalable and trusted by all user groups. A telemedicine tool in Nigeria designed for 2G networks worked better for urban users too. Designing for the edge case first improved the product for everyone.</div>
+      </div>
+      <div class="finding-card" data-reveal>
+        <div class="finding-label">Finding 06</div>
+        <div class="finding-title">Infrastructure Redefines &ldquo;Usable&rdquo;</div>
+        <div class="finding-body">A tool that works on stable Wi-Fi fails where power is intermittent or devices are shared. In Japan, even with strong infrastructure, <strong>reliability expectations among elderly users were extremely high</strong>; a single crash eroded willingness to try again. The minimum viable experience is set by the user&rsquo;s worst-case environment.</div>
+      </div>
+    </div>
+</section>
+<section class="room-section" id="opportunities">
+<div class="section-label"><span class="badge badge-gold">Sample 05</span> From Insights to Direction</div>
+    <div class="section-title">Two Testable Product Opportunities</div>
+    <p class="section-subtitle">The research pointed to two product-level opportunities grounded in what I observed, each translating a core finding into a design direction worth testing.</p>
+    <div class="opp-grid">
+      <div class="opp-card" data-reveal>
+        <div class="opp-num">Opportunity 01</div>
+        <div class="opp-title">Trust &amp; Continuity Layer</div>
+        <div class="opp-desc">A lightweight layer built into telemedicine tools that addresses the #1 adoption blocker: <strong>trust</strong>. Verified provider identity, plain-language visit summaries, follow-up reminders, and low-bandwidth fallback, so the experience doesn&rsquo;t break when connectivity does. Measure: completion rate, follow-up adherence, and patient trust.</div>
+      </div>
+      <div class="opp-card" data-reveal>
+        <div class="opp-num">Opportunity 02</div>
+        <div class="opp-title">Implementation Playbook</div>
+        <div class="opp-desc">A structured onboarding kit for clinics adopting health tech: workflow mapping, staff training scripts, patient FAQ templates, and a first-week metrics dashboard. The insight: <strong>technology fails at the last mile without &ldquo;someone to ask.&rdquo;</strong> The playbook systematizes that human support loop. Measure: adoption rate with vs. without the playbook.</div>
+      </div>
+    </div>
+</section>
+  </div>
+  
+
+  <footer class="p-next">
+    <div class="wrap">
+      <div class="p-next-head">
+        <h2>Keep exploring the house</h2>
+        <button class="p-btn" type="button" data-contact><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>Talk to me about this project</button>
+      </div>
+      <div class="p-next-grid">
+        <a class="p-door is-prev" href="../janney-grants/" data-curtain="#0A0F24" style="--door-bg:#0A0F24;--door-ink:#E9E7FF"><i aria-hidden="true"></i><small>Previous room</small><strong>Janney Grants</strong><span>40 years of innovation, measured</span></a>
+        <a class="p-door is-next" href="../take-phone/" data-curtain="#FFE3EF" style="--door-bg:#FFE3EF;--door-ink:#1A0F16"><i aria-hidden="true"></i><small>Next room</small><strong>The Take Phone</strong><span>A second phone, minus the feeds</span></a>
+      </div>
+      <div class="p-foot">
+        <span>Tolulope Oluyadi &middot; Project Manager &amp; Business Analyst &middot; Washington, DC area</span>
+        <span class="links"><a href="../" data-curtain="#FFD3E6">The Dream House</a><a href="../about/" data-curtain="#FFF7FA">About me</a><a href="https://www.linkedin.com/in/tolulope-oluyadi" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/tolulopeoluyadi" target="_blank" rel="noopener">GitHub</a></span>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script src="../assets/site.js"></script>
+<script>
+(() => {
+  /* section nav: highlight the section in view, show reading progress */
+  const links = [...document.querySelectorAll('.p-toc a')];
+  const bar = document.querySelector('.p-progress');
+  const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const y = scrollY + innerHeight * .3;
+    let cur = -1;
+    secs.forEach((s, k) => { if (s.offsetTop <= y) cur = k; });
+    links.forEach((a, k) => a.classList.toggle('is-current', k === cur));
+    if (cur >= 0) { const a = links[cur]; const nav = a.parentElement; const l = a.offsetLeft - nav.clientWidth / 2 + a.clientWidth / 2; if (Math.abs(nav.scrollLeft - l) > 40) nav.scrollTo({ left: l, behavior: 'smooth' }); }
+    const h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.setProperty('--p', h > 0 ? (scrollY / h).toFixed(4) : 0);
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+})();
+
+</script>
+</body>
+</html>

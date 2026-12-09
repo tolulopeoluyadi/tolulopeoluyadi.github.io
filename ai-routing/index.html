@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en" data-page="ai-routing">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gen-AI Intake Routing | Tolulope Oluyadi</title>
+<meta name="description" content="How Tolulope Oluyadi built and shipped a generative-AI routing system on ServiceNow that classifies requests, routes confident ones to the right team and sends uncertain ones to a person, cutting triage time by 40 to 50%.">
+<meta name="theme-color" content="#07070D">
+<meta property="og:title" content="Gen-AI intake routing with a human in the loop, by Tolulope Oluyadi">
+<meta property="og:description" content="How Tolulope Oluyadi built and shipped a generative-AI routing system on ServiceNow that classifies requests, routes confident ones to the right team and sends uncertain ones to a person, cutting triage time by 40 to 50%.">
+<meta property="og:image" content="https://tolulopeoluyadi.github.io/assets/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2307070D'/%3E%3Ccircle cx='12' cy='12' r='5.5' fill='%23A98BFF'/%3E%3Ccircle cx='12' cy='12' r='8.5' fill='none' stroke='%235CE1E6' stroke-dasharray='2 3'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');try{var c=sessionStorage.getItem('dh-curtain');if(c){sessionStorage.removeItem('dh-curtain');document.documentElement.style.setProperty('--dh-curtain',c);document.documentElement.classList.add('dh-entering')}}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/project.css">
+<style>
+:root {
+  --bg: #07070D; --surface: #0F0F18; --surface-2: #161622; --ink: #EDE9FF; --muted: #A9A3C6; --faint: #6F6990;
+  --line: rgba(169,139,255,.5); --line-soft: rgba(169,139,255,.16); --accent: #A98BFF; --accent-2: #5CE1E6; --accent-soft: rgba(169,139,255,.45); --accent-ink: #0B0718;
+  --tint: rgba(169,139,255,.09); --warn: #FF7A93; --ok: #5CE1A6; --strong: #FFFFFF;
+  --radius: 16px; --border: 1px solid var(--line-soft); --shadow: 0 0 0 1px rgba(255,255,255,.02) inset;
+  --display: 'Space Grotesk', system-ui, sans-serif; --body: 'Space Grotesk', system-ui, sans-serif; --label-font: 'JetBrains Mono', ui-monospace, monospace; --mono: 'JetBrains Mono', monospace;
+  --h-weight: 700; --h-track: -1.5px;
+  --bar-bg: rgba(7,7,13,.8); --bar-ink: #EDE9FF; --bar-line: rgba(169,139,255,.14);
+  --dlg-bg: #0F0F18; --dlg-ink: #EDE9FF; --dlg-muted: #A9A3C6; --dlg-accent: #A98BFF; --dlg-on-accent: #0B0718; --dlg-field: #07070D; --dlg-line: rgba(169,139,255,.32); --dlg-soft: rgba(169,139,255,.2); --dlg-radius: 18px; --dlg-font: 'Space Grotesk', system-ui, sans-serif; --dlg-display: 'Space Grotesk', system-ui, sans-serif; --dlg-shadow: 0 0 0 1px rgba(169,139,255,.2), 0 30px 90px rgba(91,63,214,.35);
+}
+body { background: radial-gradient(900px 600px at 85% -10%, rgba(91,63,214,.25), transparent 60%), radial-gradient(700px 500px at -10% 40%, rgba(92,225,230,.08), transparent 60%), var(--bg); background-attachment: fixed; }
+.p-bar { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.p-mark { font-family: var(--mono); font-size: 14px; font-weight: 500; }
+.p-mark b { color: var(--accent); font-weight: 600; }
+.p-hero { border-bottom: 1px solid var(--line-soft); }
+.p-hero::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(169,139,255,.18) 1px, transparent 1.2px); background-size: 26px 26px; mask-image: radial-gradient(70% 80% at 70% 40%, #000, transparent); }
+.p-kick { font-family: var(--mono); color: var(--accent-2); }
+.p-title { background: linear-gradient(100deg, #FFFFFF 10%, #CDBEFF 45%, #5CE1E6 90%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .06em; }
+.p-role { background: rgba(169,139,255,.1); border: 1px solid var(--line-soft); }
+.p-tags span { font-family: var(--mono); font-size: 12px; }
+.p-stat { position: relative; background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(140deg, rgba(169,139,255,.55), rgba(92,225,230,.15) 60%, transparent) border-box; border: 1px solid transparent; }
+.p-stat b { color: #fff; }
+.p-stat b span, .p-stat b { text-shadow: 0 0 24px rgba(169,139,255,.6); }
+
+.router { overflow: visible; }
+.router .wire { fill: none; stroke: rgba(169,139,255,.32); stroke-width: 2; }
+.router .wire-h { stroke: rgba(255,181,92,.45); stroke-dasharray: 5 6; animation: dashH 1s linear infinite; }
+@keyframes dashH { to { stroke-dashoffset: -22; } }
+.router .in-stack rect { fill: #161622; stroke: rgba(169,139,255,.35); }
+.router .in-stack path { stroke: #6F6990; stroke-width: 3; stroke-linecap: round; }
+.router .lbl { font: 600 10.5px 'JetBrains Mono', monospace; letter-spacing: 1.6px; fill: #A98BFF; }
+.router .lbl.dim { fill: #6F6990; letter-spacing: .4px; font-weight: 500; }
+.router .lbl.warn { fill: #FFB55C; letter-spacing: .6px; }
+.router .ring { fill: none; stroke: rgba(169,139,255,.5); stroke-width: 1.5; stroke-dasharray: 3 7; transform-origin: 260px 220px; }
+.router .r1 { animation: spin 14s linear infinite; } .router .r2 { animation: spin 22s linear infinite reverse; stroke: rgba(92,225,230,.4); }
+@keyframes spin { to { transform: rotate(360deg); } }
+.router .halo { animation: breathe 3.2s ease-in-out infinite; transform-origin: 260px 220px; }
+@keyframes breathe { 50% { transform: scale(1.12); opacity: .7; } }
+.router .dest rect { fill: #11111B; stroke: rgba(169,139,255,.35); }
+.router .dest text { font: 600 13px 'Space Grotesk', sans-serif; fill: #EDE9FF; }
+.router .dest text.ok { font: 500 10px 'JetBrains Mono', monospace; fill: #5CE1A6; }
+.router .dest .human { fill: rgba(255,181,92,.08); stroke: rgba(255,181,92,.6); stroke-dasharray: 4 4; }
+.router .hum-i { fill: none; stroke: #FFB55C; stroke-width: 2; }
+.router .hum-t { font: 700 12.5px 'Space Grotesk', sans-serif !important; fill: #FFD9A8 !important; }
+.router .hum-s { font: 500 10px 'JetBrains Mono', monospace !important; fill: #FFB55C !important; }
+.router .pk { fill: #CDBEFF; filter: drop-shadow(0 0 6px #A98BFF); }
+.router .pk-h { fill: #FFB55C; filter: drop-shadow(0 0 6px #FFB55C); }
+
+.section-label { font-family: var(--mono); font-size: 12.5px; color: var(--accent-2); text-transform: uppercase; letter-spacing: 1px; }
+.badge { background: rgba(169,139,255,.14); color: var(--accent); border: 1px solid rgba(169,139,255,.4); }
+.section-title { color: #fff; }
+.pain-grid-item, .detail-block, .finding-card { transition: border-color .3s, transform .3s, box-shadow .3s; }
+.pain-grid-item:hover, .detail-block:hover { border-color: rgba(169,139,255,.45); box-shadow: 0 0 40px -12px rgba(169,139,255,.45); }
+.pain-title { color: var(--warn); }
+.detail-item { position: relative; padding-left: 20px; }
+.detail-item::before { content: ''; position: absolute; left: 2px; top: 1.05em; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); box-shadow: 0 0 10px var(--accent); transform: rotate(45deg); }
+.tint-warn .detail-item::before { background: var(--warn); box-shadow: 0 0 10px var(--warn); }
+.tint-ok .detail-item::before { background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+.timeline::before { border-top: 1px solid rgba(169,139,255,.35); }
+.timeline-dot { background: var(--bg); border: 2px solid var(--accent); box-shadow: 0 0 14px rgba(169,139,255,.7); }
+.timeline-step:nth-child(4) .timeline-dot { border-color: #FFB55C; box-shadow: 0 0 14px rgba(255,181,92,.7); }
+.timeline-step:nth-child(3) .timeline-dot { border-color: var(--ok); box-shadow: 0 0 14px rgba(92,225,166,.7); }
+
+/* threshold lab */
+.lab { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 22px; margin-top: 10px; padding: 22px; border-radius: 22px; background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(140deg, rgba(169,139,255,.6), rgba(92,225,230,.2) 50%, rgba(169,139,255,.1)) border-box; border: 1px solid transparent; }
+.lab-ctrl { padding: 8px 6px; }
+.lab-ctrl label { display: flex; justify-content: space-between; align-items: baseline; font: 600 13px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+.lab-ctrl output { font: 700 44px var(--display); color: #fff; letter-spacing: -1px; text-transform: none; }
+#thr { -webkit-appearance: none; appearance: none; width: 100%; height: 8px; margin: 18px 0 8px; border-radius: 99px; background: linear-gradient(90deg, var(--accent) var(--v, 50%), rgba(169,139,255,.18) var(--v, 50%)); outline-offset: 6px; }
+#thr::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 4px solid var(--accent); box-shadow: 0 0 18px rgba(169,139,255,.8); cursor: grab; }
+#thr::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 4px solid var(--accent); box-shadow: 0 0 18px rgba(169,139,255,.8); cursor: grab; }
+.lab-scale { display: flex; justify-content: space-between; font: 500 11.5px var(--mono); color: var(--faint); }
+.lab-meters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 22px; }
+.lab-meters .m { padding: 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line-soft); }
+.lab-meters b { display: block; font: 700 30px var(--display); color: #fff; }
+.lab-meters span { font-size: 12.5px; color: var(--muted); line-height: 1.3; display: block; margin-top: 2px; }
+.lab-meters .bad b { color: var(--warn); }
+.lab-msg { margin-top: 16px; min-height: 3.2em; font-size: 15px; line-height: 1.6; color: var(--ink); }
+.lab-note { margin-top: 12px; font: 500 11.5px/1.5 var(--mono); color: var(--faint); }
+.lab-list { list-style: none; display: grid; gap: 7px; }
+.lab-list li { display: grid; grid-template-columns: minmax(0, 1fr) 78px 190px; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid transparent; font-size: 14px; transition: border-color .25s, background .25s; }
+.lab-list q { quotes: none; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.conf { position: relative; font: 600 12px var(--mono); color: var(--muted); padding-left: 0; }
+.conf i { display: block; height: 4px; margin-bottom: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--accent) var(--c), rgba(169,139,255,.15) var(--c)); }
+.lab-list .dest { font-size: 12.5px; color: var(--muted); }
+.lab-list .dest b { color: var(--ink); }
+.lab-list .dest em { display: block; font-style: normal; color: var(--warn); font-size: 11.5px; }
+.lab-list li.is-auto .dest::before { content: '\2192  '; color: var(--ok); }
+.lab-list li.is-human { background: rgba(255,181,92,.07); border-color: rgba(255,181,92,.3); }
+.lab-list li.is-human .dest { color: #FFD9A8; }
+.lab-list li.is-human .dest::before { content: '\25CF  '; color: #FFB55C; }
+.lab-list li.is-wrong { background: rgba(255,122,147,.08); border-color: rgba(255,122,147,.4); }
+.lab-list li.is-wrong .dest::before { content: '\2715  '; color: var(--warn); }
+@media (max-width: 1000px) { .lab { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .lab { padding: 14px; } .lab-list li { grid-template-columns: minmax(0, 1fr) 64px; } .lab-list .dest { grid-column: 1 / -1; } .lab-list q { white-space: normal; } }
+</style>
+</head>
+<body>
+
+<header class="p-bar">
+  <a class="p-mark" href="#top" aria-label="Gen-AI intake routing case study, back to top"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#161622" stroke="rgba(169,139,255,.5)"/><circle cx="13" cy="13" r="5" fill="#A98BFF"/><circle cx="13" cy="13" r="8.5" fill="none" stroke="#5CE1E6" stroke-dasharray="2 3"/></svg><span><b>gen-ai</b>.routing</span></a>
+  <nav class="p-toc" aria-label="Sections of this project"><a href="#overview">Overview</a><a href="#demo">Try the threshold</a><a href="#trust">Earning trust</a><a href="#model">Behind the model</a></nav>
+  <button class="p-cta" type="button" data-contact><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg><span>Contact me</span></button>
+  <span class="p-progress" aria-hidden="true"></span>
+</header>
+
+<main id="top">
+  <section class="p-hero" aria-labelledby="pTitle">
+    
+    <div class="wrap p-hero-in">
+      <div class="p-intro">
+        <div class="p-kick">Sample 02 &middot; AI + automation</div>
+        <h1 class="p-title" id="pTitle">Gen-AI Intake Routing</h1>
+        <p class="p-sub">AI that triages requests, and knows when to hand one to a person</p>
+        <p class="p-lede">I built and shipped a <strong>generative-AI routing system on ServiceNow</strong> at Johns Hopkins APL. It reads each incoming request, works out what it is asking for, and gets it to the right team without manual triage. When it isn&rsquo;t sure, a person decides. It was the first AI workflow the division ran.</p>
+        <div class="p-role"><img src="../assets/tolulope-face.jpg" alt="" width="30" height="30">Builder &middot; evaluation, prompts, threshold, adoption</div>
+        <div class="p-tags"><span>ServiceNow</span><span>Custom LLM</span><span>Prompt engineering</span><span>A/B testing</span><span>Human-in-the-loop</span></div>
+      </div>
+      <div class="p-visual"><svg class="router" viewBox="0 0 560 440" role="img" aria-labelledby="rtT rtD">
+  <title id="rtT">How the router decides</title>
+  <desc id="rtD">Requests flow into the model, which gives each one a category and a confidence score. Confident requests go straight to a team; uncertain ones go to a person for review.</desc>
+  <defs>
+    <radialGradient id="orb" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#F3EDFF"/><stop offset=".35" stop-color="#B9A2FF"/><stop offset="1" stop-color="#5B3FD6"/></radialGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#A98BFF" stop-opacity=".55"/><stop offset="1" stop-color="#A98BFF" stop-opacity="0"/></radialGradient>
+    <path id="pIn" d="M96 220H232"/>
+    <path id="pA" d="M288 220C340 220 340 112 420 112"/>
+    <path id="pB" d="M288 220C350 220 360 196 420 196"/>
+    <path id="pC" d="M288 220C350 220 360 280 420 280"/>
+    <path id="pH" d="M288 220C330 220 320 372 420 372"/>
+  </defs>
+  <g class="in-stack">
+    <rect x="22" y="176" width="74" height="22" rx="6"/><rect x="22" y="206" width="74" height="22" rx="6"/><rect x="22" y="236" width="74" height="22" rx="6"/>
+    <path d="M32 187h40M32 217h50M32 247h28"/>
+    <text x="59" y="160" text-anchor="middle" class="lbl">REQUESTS</text>
+  </g>
+  <use href="#pIn" class="wire"/>
+  <use href="#pA" class="wire"/><use href="#pB" class="wire"/><use href="#pC" class="wire"/><use href="#pH" class="wire wire-h"/>
+  <circle cx="260" cy="220" r="90" fill="url(#glow)" class="halo"/>
+  <g class="rings"><circle cx="260" cy="220" r="46" class="ring r1"/><circle cx="260" cy="220" r="58" class="ring r2"/></g>
+  <circle cx="260" cy="220" r="30" fill="url(#orb)"/>
+  <text x="260" y="292" text-anchor="middle" class="lbl">MODEL</text>
+  <text x="260" y="307" text-anchor="middle" class="lbl dim">category + confidence</text>
+  <g class="dest">
+    <rect x="420" y="94" width="120" height="36" rx="10"/><text x="436" y="117">Team A</text><text x="526" y="117" text-anchor="end" class="ok">routed</text>
+    <rect x="420" y="178" width="120" height="36" rx="10"/><text x="436" y="201">Team B</text><text x="526" y="201" text-anchor="end" class="ok">routed</text>
+    <rect x="420" y="262" width="120" height="36" rx="10"/><text x="436" y="285">Team C</text><text x="526" y="285" text-anchor="end" class="ok">routed</text>
+    <rect x="420" y="352" width="120" height="40" rx="10" class="human"/><circle cx="440" cy="366" r="5" class="hum-i"/><path d="M432 382c0-6 4-9 8-9s8 3 8 9" class="hum-i"/><text x="456" y="377" class="hum-t">A person</text><text x="456" y="389" class="hum-s">reviews it</text>
+  </g>
+  <text x="352" y="330" class="lbl warn" transform="rotate(62 352 330)">below threshold</text>
+  <g class="pks">
+    <circle r="6" class="pk"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#pIn"/></animateMotion></circle>
+    <circle r="6" class="pk"><animateMotion dur="1.4s" begin="-.7s" repeatCount="indefinite"><mpath href="#pIn"/></animateMotion></circle>
+    <circle r="6" class="pk"><animateMotion dur="2.8s" repeatCount="indefinite"><mpath href="#pA"/></animateMotion></circle>
+    <circle r="6" class="pk"><animateMotion dur="2.8s" begin="-1.4s" repeatCount="indefinite"><mpath href="#pB"/></animateMotion></circle>
+    <circle r="6" class="pk"><animateMotion dur="2.8s" begin="-.5s" repeatCount="indefinite"><mpath href="#pC"/></animateMotion></circle>
+    <circle r="6" class="pk pk-h"><animateMotion dur="4.2s" begin="-2s" repeatCount="indefinite"><mpath href="#pH"/></animateMotion></circle>
+  </g>
+</svg></div>
+    </div>
+    <div class="wrap p-stats"><div class="p-stat" data-reveal style="--d:0.00s"><b><span data-count="40">40</span>&ndash;<span data-count="50">50</span>%</b><span>reduction in triage time</span></div><div class="p-stat" data-reveal style="--d:0.07s"><b><span data-count="200">200</span></b><span>people in the division it serves</span></div><div class="p-stat" data-reveal style="--d:0.14s"><b>1st</b><span>AI workflow the division ran, with human review built in</span></div><div class="p-stat" data-reveal style="--d:0.21s"><b><span data-count="5">5</span></b><span>steps from request to monitored route</span></div></div>
+  </section>
+
+  <div class="wrap p-main">
+<section class="room-section" id="overview">
+<div class="section-label"><span class="badge badge-teal">Sample 02</span> Gen-AI Intake Routing</div>
+    <div class="section-title">Bringing Generative AI to Request Intake</div>
+    <p class="section-subtitle">Building on the same intake-and-routing problems I worked on in Case IQ and ProcureHub, I built a <strong>generative-AI intake routing system on ServiceNow at APL</strong> that reads incoming requests, understands what they are asking for, and gets them to the right team without manual triage. It was the first AI workflow the division ran.</p>
+    <div class="pain-grid">
+      <div class="pain-grid-item" data-reveal>
+        <div class="pain-title">Manual Triage</div>
+        <div class="pain-desc">Every request coming into a 200-person division was read by a person, categorized, and passed to a team by hand.</div>
+      </div>
+      <div class="pain-grid-item" data-reveal>
+        <div class="pain-title">A Growing Backlog</div>
+        <div class="pain-desc">Triage was slow, so requests waited in a queue before anyone could start working on them.</div>
+      </div>
+      <div class="pain-grid-item" data-reveal>
+        <div class="pain-title">Invisible Work</div>
+        <div class="pain-desc">Because triage happened quietly between other tasks, nobody owned fixing it. The cost was real but never showed up anywhere.</div>
+      </div>
+    </div>
+    <div class="detail-block detail-full" data-reveal style="margin-top:24px;">
+      <div class="detail-block-title teal">How It Works</div>
+      <div class="timeline" data-reveal style="margin-top:8px;">
+        <div class="timeline-step">
+          <div class="timeline-num">Step 1</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-label">Request Arrives</div>
+          <div class="timeline-desc">Submitted through the normal intake form. Nothing changes for the requester</div>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-num">Step 2</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-label">AI Classifies</div>
+          <div class="timeline-desc">The model reads the request and assigns a category and a confidence score</div>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-num">Step 3</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-label">Confident: Route</div>
+          <div class="timeline-desc">Above the threshold, it goes straight to the right team</div>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-num">Step 4</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-label">Uncertain: Human Review</div>
+          <div class="timeline-desc">Below the threshold, a person decides instead of the model guessing</div>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-num">Step 5</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-label">Monitor &amp; Tune</div>
+          <div class="timeline-desc">Accuracy tracked after launch; threshold adjusted based on results</div>
+        </div>
+      </div>
+    </div>
+    <div class="detail-grid">
+      <div class="detail-block" data-reveal>
+        <div class="detail-block-title teal">Why I Built It</div>
+        <div class="detail-item">Intake is where every system I&rsquo;ve worked on wins or loses, and manual triage is the slowest, most error-prone step. Generative AI can read a request the way a person would, then route it with the consistency of a system.</div>
+      </div>
+      <div class="detail-block" data-reveal>
+        <div class="detail-block-title gold">Why It Fits the Thread</div>
+        <div class="detail-item">This is the same people-process-data pattern: understand how requests actually arrive (people), design routing logic that holds up (process), and build in the structured capture that makes routing auditable (data), now with AI as the triage layer.</div>
+      </div>
+    </div>
+</section>
+<section class="room-section" id="demo">
+    <div class="section-label"><span class="badge">Try it</span> An illustrative playground</div>
+    <div class="section-title">Move the Threshold, Watch the Trade-off</div>
+    <p class="section-subtitle">The fix that made the router safe was a <strong>confidence threshold</strong>. Drag it and see what happens to twelve <strong>made-up</strong> requests: a low bar routes more automatically but lets confident mistakes through, and a high bar catches them by sending more work to a person.</p>
+    <div class="lab" data-reveal>
+      <div class="lab-ctrl">
+        <label for="thr">Confidence threshold <output id="thrOut" for="thr">75%</output></label>
+        <input id="thr" type="range" min="50" max="98" step="1" value="75" aria-describedby="thrHelp">
+        <div class="lab-scale" aria-hidden="true"><span>route more</span><span>review more</span></div>
+        <div class="lab-meters" aria-live="polite">
+          <div class="m"><b id="mAuto">10</b><span>routed automatically</span></div>
+          <div class="m"><b id="mHuman">2</b><span>sent to a person</span></div>
+          <div class="m bad"><b id="mWrong">2</b><span>confident but wrong</span></div>
+        </div>
+        <p class="lab-msg" id="labMsg"></p>
+        <p class="lab-note" id="thrHelp">Illustrative only: these requests, teams and scores are invented to show how a threshold works. They are not APL data.</p>
+      </div>
+      <ul class="lab-list" id="labList"></ul>
+    </div>
+  </section>
+  <section class="room-section" id="trust">
+<div class="section-label"><span class="badge badge-teal">Sample 02</span> Testing, Failure &amp; Adoption</div>
+    <div class="section-title">Earning Trust in an AI System</div>
+    <p class="section-subtitle">Building the model was the easier half. The harder half was proving it worked, finding where it didn&rsquo;t, and getting a cautious team at a national laboratory to rely on it.</p>
+    <div class="detail-grid">
+      <div class="detail-block" data-reveal>
+        <div class="detail-block-title teal">How I Tested It</div>
+        <div class="detail-item">Before it touched live work, I built an <strong>evaluation set from historical tickets</strong></div>
+        <div class="detail-item">Compared the model&rsquo;s routing against <strong>the decisions human agents had actually made</strong></div>
+        <div class="detail-item">That gave me a <strong>real accuracy baseline</strong> instead of an impression that it seemed to work</div>
+      </div>
+      <div class="detail-block tint-warn" data-reveal>
+        <div class="detail-block-title terracotta">What Failed</div>
+        <div class="detail-item">Errors weren&rsquo;t spread evenly. They clustered around <strong>short, vague requests</strong>: two-line tickets that could reasonably belong to two different teams</div>
+        <div class="detail-item">The model routed them <strong>confidently and wrong</strong></div>
+        <div class="detail-item">That&rsquo;s the dangerous kind of failure, because <strong>a wrong route looks like a right one</strong> until someone notices the delay</div>
+      </div>
+      <div class="detail-block" data-reveal>
+        <div class="detail-block-title gold">The Fix</div>
+        <div class="detail-item">Added a <strong>confidence threshold</strong>: below it, the request goes to a person for review instead of being routed</div>
+        <div class="detail-item">The system <strong>stops guessing on exactly the cases it handles worst</strong></div>
+        <div class="detail-item">The overall accuracy number alone would have said to ship it. Looking at where errors clustered showed <strong>where a person still needed to be involved</strong></div>
+      </div>
+      <div class="detail-block" data-reveal>
+        <div class="detail-block-title teal">Getting It Adopted</div>
+        <div class="detail-item">The team was cautious, and reasonably so: handing routing decisions to a model felt risky</div>
+        <div class="detail-item">I ran the system <strong>in parallel with the manual process</strong> so staff could compare its decisions to their own before it handled anything live</div>
+        <div class="detail-item">Trust came from <strong>watching it agree with them</strong>, not from me arguing for it</div>
+      </div>
+      <div class="detail-block detail-full tint-ok" data-reveal>
+        <div class="detail-block-title teal">Results &amp; What I&rsquo;d Change</div>
+        <div class="detail-item"><strong>40 to 50% reduction in triage time</strong> across a 200-person division</div>
+        <div class="detail-item"><strong>The division&rsquo;s first AI workflow</strong>, with human review built in from the start</div>
+        <div class="detail-item"><strong>What I&rsquo;d change:</strong> log every human override from day one. Those overrides are the best signal for improving the prompt and tuning the threshold, and I didn&rsquo;t capture them consistently early on</div>
+      </div>
+    </div>
+</section>
+  <section class="room-section" id="model">
+    <div class="section-label"><span class="badge">Sample 02</span> Behind the Model</div>
+    <div class="section-title">Tuning It, and AI in My Everyday Work</div>
+    <div class="detail-grid">
+      <div class="detail-block" data-reveal>
+        <div class="detail-block-title">Keeping the Router Sharp</div>
+        <div class="detail-item">The router ran on a <strong>custom LLM</strong></div>
+        <div class="detail-item">I <strong>maintained the examples and categories</strong> it classified against, so new request types had somewhere to go</div>
+        <div class="detail-item">I wrote and refined the prompts, and <strong>A/B tested</strong> prompt changes before they reached live work</div>
+      </div>
+      <div class="detail-block" data-reveal>
+        <div class="detail-block-title gold">AI in My Day-to-Day</div>
+        <div class="detail-item">Used <strong>ChatGPT and Claude</strong> across my APL work to draft user stories, summarize feedback, write test cases, and clean up the backlog</div>
+        <div class="detail-item">Built <strong>prompt libraries, templates, and guides</strong> so teammates could get good results from tools like Microsoft Copilot</div>
+        <div class="detail-item">Run <strong>AI agents</strong>, build with <strong>Claude Code</strong>, and automate workflows with <strong>n8n and Zapier</strong></div>
+      </div>
+    </div>
+  </section>
+  </div>
+  
+
+  <footer class="p-next">
+    <div class="wrap">
+      <div class="p-next-head">
+        <h2>Keep exploring the house</h2>
+        <button class="p-btn" type="button" data-contact><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>Talk to me about this project</button>
+      </div>
+      <div class="p-next-grid">
+        <a class="p-door is-prev" href="../procurehub/" data-curtain="#0F1B33" style="--door-bg:#0F1B33;--door-ink:#EAF0FF"><i aria-hidden="true"></i><small>Previous room</small><strong>ProcureHub</strong><span>Source-to-Pay for an entire lab</span></a>
+        <a class="p-door is-next" href="../case-iq/" data-curtain="#F1E9D8" style="--door-bg:#F1E9D8;--door-ink:#2A1C12"><i aria-hidden="true"></i><small>Next room</small><strong>Case IQ</strong><span>Legal intake, rebuilt to be defensible</span></a>
+      </div>
+      <div class="p-foot">
+        <span>Tolulope Oluyadi &middot; Project Manager &amp; Business Analyst &middot; Washington, DC area</span>
+        <span class="links"><a href="../" data-curtain="#FFD3E6">The Dream House</a><a href="../about/" data-curtain="#FFF7FA">About me</a><a href="https://www.linkedin.com/in/tolulope-oluyadi" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/tolulopeoluyadi" target="_blank" rel="noopener">GitHub</a></span>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script src="../assets/site.js"></script>
+<script>
+(() => {
+  /* section nav: highlight the section in view, show reading progress */
+  const links = [...document.querySelectorAll('.p-toc a')];
+  const bar = document.querySelector('.p-progress');
+  const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const y = scrollY + innerHeight * .3;
+    let cur = -1;
+    secs.forEach((s, k) => { if (s.offsetTop <= y) cur = k; });
+    links.forEach((a, k) => a.classList.toggle('is-current', k === cur));
+    if (cur >= 0) { const a = links[cur]; const nav = a.parentElement; const l = a.offsetLeft - nav.clientWidth / 2 + a.clientWidth / 2; if (Math.abs(nav.scrollLeft - l) > 40) nav.scrollTo({ left: l, behavior: 'smooth' }); }
+    const h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.setProperty('--p', h > 0 ? (scrollY / h).toFixed(4) : 0);
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+})();
+(() => {
+  const R = [
+    ['Laptop for a new hire starting Monday, standard setup please.', 'Hardware', 97, 1],
+    ['Reset my password, locked out after travel.', 'Accounts', 95, 1],
+    ['Need access to the project share for the review folder.', 'Accounts', 94, 1],
+    ['Office is too cold on the third floor.', 'Facilities', 93, 1],
+    ['Please install the licensed stats package on my workstation.', 'Software', 91, 1],
+    ['License key expired, need a new one.', 'Software', 90, 1],
+    ['Desk monitor flickers on and off.', 'Hardware', 88, 1],
+    ['Conference room screen won’t connect to my laptop.', 'Hardware', 86, 1],
+    ['Broken.', 'Hardware', 83, 0, 'Software'],
+    ['Can’t get in.', 'Accounts', 79, 0, 'Facilities'],
+    ['Help please, urgent', 'Software', 72, 0, 'Accounts'],
+    ['Question about my order.', 'Hardware', 61, 0, 'Facilities'],
+  ];
+  const list = document.getElementById('labList'); if (!list) return;
+  const thr = document.getElementById('thr'), out = document.getElementById('thrOut');
+  list.innerHTML = R.map((r, i) => `<li data-i="${i}"><q>${r[0]}</q><span class="conf"><i style="--c:${r[2]}%"></i>${r[2]}%</span><span class="dest"></span></li>`).join('');
+  const items = [...list.children];
+  const set = () => {
+    const t = +thr.value; out.textContent = t + '%';
+    let a = 0, h = 0, w = 0;
+    R.forEach((r, i) => {
+      const li = items[i], d = li.querySelector('.dest');
+      li.classList.remove('is-auto', 'is-human', 'is-wrong');
+      if (r[2] >= t) { a++; li.classList.add('is-auto'); if (!r[3]) { w++; li.classList.add('is-wrong'); d.innerHTML = `Routed to <b>${r[1]}</b> <em>should be ${r[4]}</em>`; } else d.innerHTML = `Routed to <b>${r[1]}</b>`; }
+      else { h++; li.classList.add('is-human'); d.innerHTML = 'A person decides'; }
+    });
+    document.getElementById('mAuto').textContent = a;
+    document.getElementById('mHuman').textContent = h;
+    document.getElementById('mWrong').textContent = w;
+    document.getElementById('labMsg').textContent = w ? `${w} vague request${w > 1 ? 's' : ''} slipped through looking confident. A wrong route looks like a right one until someone notices the delay.` : (h > 6 ? 'No mistakes get through, but people are now triaging most of the queue again.' : 'The short, vague requests now go to a person, and everything clear still routes on its own.');
+    thr.style.setProperty('--v', ((t - 50) / 48 * 100).toFixed(1) + '%');
+  };
+  thr.addEventListener('input', set); set();
+})();
+</script>
+</body>
+</html>

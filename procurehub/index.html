@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en" data-page="procurehub">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProcureHub: Source-to-Pay | Tolulope Oluyadi</title>
+<meta name="description" content="How Tolulope Oluyadi helped lead Johns Hopkins APL&#x27;s ServiceNow Source-to-Pay implementation: requirements across every cost type, QA and UAT across 8 purchasing categories, routing matrix review, roadmapping and adoption.">
+<meta name="theme-color" content="#0F1B33">
+<meta property="og:title" content="ProcureHub: Source-to-Pay delivery by Tolulope Oluyadi">
+<meta property="og:description" content="How Tolulope Oluyadi helped lead Johns Hopkins APL&#x27;s ServiceNow Source-to-Pay implementation: requirements across every cost type, QA and UAT across 8 purchasing categories, routing matrix review, roadmapping and adoption.">
+<meta property="og:image" content="https://tolulopeoluyadi.github.io/assets/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230F1B33'/%3E%3Cpath d='M5 12h14' stroke='%236E98FF' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='6' cy='12' r='2.6' fill='%23FFB547'/%3E%3Ccircle cx='18' cy='12' r='2.6' fill='%233DDC97'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');try{var c=sessionStorage.getItem('dh-curtain');if(c){sessionStorage.removeItem('dh-curtain');document.documentElement.style.setProperty('--dh-curtain',c);document.documentElement.classList.add('dh-entering')}}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/project.css">
+<style>
+:root {
+  --bg: #0F1B33; --surface: #15233F; --surface-2: #1B2C4E; --ink: #EAF0FF; --muted: #A5B4D4; --faint: #7385AA;
+  --line: rgba(150,180,255,.42); --line-soft: rgba(150,180,255,.17); --accent: #6E98FF; --accent-2: #FFB547; --accent-soft: rgba(110,152,255,.45); --accent-ink: #0B1428;
+  --tint: rgba(110,152,255,.1); --warn: #FF8A7A; --ok: #3DDC97; --strong: #FFFFFF;
+  --radius: 12px; --border: 1px solid var(--line-soft); --shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 20px 40px -30px rgba(0,0,0,.8);
+  --display: 'IBM Plex Sans', system-ui, sans-serif; --body: 'IBM Plex Sans', system-ui, sans-serif; --label-font: 'IBM Plex Mono', ui-monospace, monospace; --mono: 'IBM Plex Mono', monospace;
+  --h-weight: 700; --h-track: -1px;
+  --bar-bg: rgba(15,27,51,.86); --bar-ink: #EAF0FF; --bar-line: rgba(150,180,255,.16);
+  --dlg-bg: #15233F; --dlg-ink: #EAF0FF; --dlg-muted: #A5B4D4; --dlg-accent: #6E98FF; --dlg-on-accent: #0B1428; --dlg-field: #0F1B33; --dlg-line: rgba(150,180,255,.3); --dlg-soft: rgba(150,180,255,.2); --dlg-radius: 14px; --dlg-font: 'IBM Plex Sans', system-ui, sans-serif; --dlg-display: 'IBM Plex Sans', system-ui, sans-serif; --dlg-shadow: 0 30px 80px rgba(0,0,0,.6);
+}
+.p-bar { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.p-mark { font-family: var(--mono); font-weight: 600; font-size: 15px; }
+.p-mark em { font-style: normal; color: var(--muted); font-weight: 500; }
+.p-hero { background: radial-gradient(60% 70% at 78% 40%, rgba(110,152,255,.22), transparent 70%), linear-gradient(rgba(150,180,255,.07) 1px, transparent 1px) 0 0 / 32px 32px, linear-gradient(90deg, rgba(150,180,255,.07) 1px, transparent 1px) 0 0 / 32px 32px, var(--bg); border-bottom: 1px solid var(--line-soft); }
+.p-kick::before { content: '> '; color: var(--accent-2); }
+.p-title { background: linear-gradient(92deg, #FFFFFF 30%, #9DB8FF); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.p-title .dot { color: var(--accent-2); -webkit-text-fill-color: var(--accent-2); }
+.p-role { background: rgba(110,152,255,.12); border: 1px solid var(--line-soft); }
+.p-tags span { font-family: var(--mono); font-size: 12px; }
+.p-stat { background: rgba(21,35,63,.85); }
+.p-stat b { font-family: var(--mono); font-weight: 600; }
+
+/* console */
+.console { filter: drop-shadow(0 30px 50px rgba(0,0,0,.45)); }
+.console .mono-s { font: 500 11.5px 'IBM Plex Mono', monospace; fill: #8FA2C8; }
+.console .mono-h { font: 600 11px 'IBM Plex Mono', monospace; letter-spacing: 1.6px; fill: #FFB547; }
+.console .rail { stroke: rgba(150,180,255,.35); stroke-width: 2; stroke-dasharray: 4 6; fill: none; animation: dash 1.2s linear infinite; }
+@keyframes dash { to { stroke-dashoffset: -20; } }
+.console .node { fill: #1B2C4E; stroke: #6E98FF; stroke-width: 2; animation: nodePulse 4.8s ease-in-out infinite; animation-delay: calc(var(--n) * 1.2s); }
+@keyframes nodePulse { 0%, 30%, 100% { fill: #1B2C4E; } 10%, 20% { fill: #2B4A8A; } }
+.console .ico { fill: none; stroke: #EAF0FF; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.console .node-t { font: 600 12.5px 'IBM Plex Sans', sans-serif; fill: #EAF0FF; }
+.console .pk { fill: #FFB547; } .console .pk2 { fill: #3DDC97; }
+.console .cat-box { fill: rgba(27,44,78,.9); stroke: rgba(150,180,255,.22); }
+.console .cat-name { font: 600 12.5px 'IBM Plex Sans', sans-serif; fill: #EAF0FF; }
+.console .chip-test rect { fill: rgba(255,181,71,.16); } .console .chip-test text { font: 600 9.5px 'IBM Plex Mono', monospace; fill: #FFB547; letter-spacing: .8px; }
+.console .chip-ok rect { fill: rgba(61,220,151,.16); } .console .chip-ok text { font: 600 9.5px 'IBM Plex Mono', monospace; fill: #3DDC97; letter-spacing: .8px; }
+.console .chip-ok { opacity: 0; animation: okOn 9s infinite; animation-delay: calc(var(--i) * .55s); }
+.console .chip-test { animation: testOff 9s infinite; animation-delay: calc(var(--i) * .55s); }
+.console .cat-box { animation: boxOn 9s infinite; animation-delay: calc(var(--i) * .55s); }
+@keyframes okOn { 0%, 8% { opacity: 0; } 12%, 88% { opacity: 1; } 94%, 100% { opacity: 0; } }
+@keyframes testOff { 0%, 8% { opacity: 1; } 12%, 88% { opacity: 0; } 94%, 100% { opacity: 1; } }
+@keyframes boxOn { 0%, 8% { stroke: rgba(150,180,255,.22); } 11% { stroke: #3DDC97; } 20%, 88% { stroke: rgba(61,220,151,.4); } 94%, 100% { stroke: rgba(150,180,255,.22); } }
+.console .prog { fill: #3DDC97; transform-box: fill-box; transform-origin: 0 50%; animation: prog 9s infinite; }
+@keyframes prog { 0% { transform: scaleX(0); } 52% { transform: scaleX(1); } 88% { transform: scaleX(1); opacity: 1; } 94%, 100% { transform: scaleX(1); opacity: 0; } }
+.console .live circle { animation: blink 1.4s steps(2) infinite; }
+@keyframes blink { 50% { opacity: .2; } }
+
+/* sections */
+.section-label { font-family: var(--mono); text-transform: uppercase; letter-spacing: 1px; font-size: 12.5px; color: var(--accent-2); }
+.badge { background: transparent; color: var(--accent); border: 1px solid var(--accent); font-family: var(--mono); }
+.section-title { color: #fff; }
+.pain-grid-item { position: relative; border-left: 3px solid var(--warn); border-radius: 4px var(--radius) var(--radius) 4px; }
+.pain-grid-item::before { content: 'ISSUE'; display: block; font: 600 10.5px var(--mono); letter-spacing: 1.4px; color: var(--faint); margin-bottom: 8px; }
+.detail-item { position: relative; padding-left: 20px; }
+.detail-item::before { content: '›'; position: absolute; left: 2px; top: 8px; font: 700 16px var(--mono); color: var(--accent); }
+.detail-block-title { color: var(--accent); }
+.finding-card { position: relative; overflow: hidden; }
+.finding-label { color: var(--accent-2); }
+.finding-card::after { content: ''; position: absolute; right: -40px; top: -40px; width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(rgba(110,152,255,.25), transparent 70%); }
+.room-section:nth-of-type(odd) .section-title::after { content: '_'; color: var(--accent-2); animation: blink 1.2s steps(2) infinite; }
+@media (max-width: 1000px) { .p-visual { max-width: 600px; } }
+</style>
+</head>
+<body>
+
+<header class="p-bar">
+  <a class="p-mark" href="#top" aria-label="ProcureHub case study, back to top"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#1B2C4E" stroke="#6E98FF"/><path d="M6 13h14" stroke="#6E98FF" stroke-width="2" stroke-linecap="round"/><circle cx="7" cy="13" r="2.6" fill="#FFB547"/><circle cx="19" cy="13" r="2.6" fill="#3DDC97"/></svg><span>procurehub <em>/ tolulope</em></span></a>
+  <nav class="p-toc" aria-label="Sections of this project"><a href="#overview">Overview</a><a href="#ownership">My ownership</a><a href="#findings">Findings</a><a href="#program">Running the program</a></nav>
+  <button class="p-cta" type="button" data-contact><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg><span>Contact me</span></button>
+  <span class="p-progress" aria-hidden="true"></span>
+</header>
+
+<main id="top">
+  <section class="p-hero" aria-labelledby="pTitle">
+    
+    <div class="wrap p-hero-in">
+      <div class="p-intro">
+        <div class="p-kick">Sample 01 &middot; Enterprise platform delivery</div>
+        <h1 class="p-title" id="pTitle">ProcureHub<span class="dot">.</span></h1>
+        <p class="p-sub">One ServiceNow Source-to-Pay platform for how an entire lab buys</p>
+        <p class="p-lede">I was <strong>assistant lead</strong> on Johns Hopkins APL&rsquo;s ServiceNow Source-to-Pay implementation, working alongside the system integrator to consolidate fragmented purchasing procedures and standalone legacy systems into a single platform, from requisition through approval, sourcing, and purchase.</p>
+        <div class="p-role"><img src="../assets/tolulope-face.jpg" alt="" width="30" height="30">Assistant lead &middot; requirements, QA/UAT, roadmap, adoption</div>
+        <div class="p-tags"><span>ServiceNow Source-to-Pay</span><span>QA / UAT</span><span>Federal acquisition</span><span>Roadmapping</span></div>
+      </div>
+      <div class="p-visual"><svg class="console" viewBox="0 0 560 440" role="img" aria-labelledby="conT conD">
+  <title id="conT">ProcureHub console</title>
+  <desc id="conD">An illustration of one request moving from requisition to approval, sourcing and purchase, and the eight purchasing categories I tested being marked ready for user acceptance testing.</desc>
+  <defs>
+    <linearGradient id="conBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18284A"/><stop offset="1" stop-color="#111D36"/></linearGradient>
+    <path id="flow" d="M70 132H490"/>
+  </defs>
+  <rect x="1" y="1" width="558" height="438" rx="16" fill="url(#conBg)" stroke="rgba(150,180,255,.28)"/>
+  <path d="M1 44H559" stroke="rgba(150,180,255,.18)"/>
+  <circle cx="26" cy="23" r="5" fill="#FF7A6B"/><circle cx="44" cy="23" r="5" fill="#FFB547"/><circle cx="62" cy="23" r="5" fill="#3DDC97"/>
+  <text x="84" y="27.5" class="mono-s">procurehub / source-to-pay / request path</text>
+  <g class="live"><circle cx="502" cy="23" r="4" fill="#3DDC97"/><text x="512" y="27.5" class="mono-s" fill="#3DDC97">LIVE</text></g>
+
+  <text x="28" y="80" class="mono-h">ONE REQUEST, ONE PLATFORM</text>
+  <use href="#flow" class="rail"/>
+  <g class="nodes">
+    <g style="--n:0"><circle cx="70" cy="132" r="22" class="node"/><path d="M62 124h16M62 132h16M62 140h10" class="ico"/><text x="70" y="178" text-anchor="middle" class="node-t">Requisition</text></g>
+    <g style="--n:1"><circle cx="210" cy="132" r="22" class="node"/><path d="M61 132l6 6 12-13" transform="translate(140 0)" class="ico"/><text x="210" y="178" text-anchor="middle" class="node-t">Approval</text></g>
+    <g style="--n:2"><circle cx="350" cy="132" r="22" class="node"/><circle cx="347" cy="129" r="7" class="ico"/><path d="M352 134l7 7" class="ico"/><text x="350" y="178" text-anchor="middle" class="node-t">Sourcing</text></g>
+    <g style="--n:3"><circle cx="490" cy="132" r="22" class="node"/><path d="M480 126h20l-3 13h-14zM484 126l3-6h6l3 6" class="ico"/><text x="490" y="178" text-anchor="middle" class="node-t">Purchase</text></g>
+  </g>
+  <g class="packets">
+    <rect x="-7" y="-7" width="14" height="14" rx="3" class="pk"><animateMotion dur="4.8s" repeatCount="indefinite" keyPoints="0;0;.333;.333;.667;.667;1;1" keyTimes="0;.1;.3;.4;.6;.7;.9;1" calcMode="linear"><mpath href="#flow"/></animateMotion></rect>
+    <rect x="-7" y="-7" width="14" height="14" rx="3" class="pk pk2"><animateMotion dur="4.8s" begin="-2.4s" repeatCount="indefinite" keyPoints="0;0;.333;.333;.667;.667;1;1" keyTimes="0;.1;.3;.4;.6;.7;.9;1" calcMode="linear"><mpath href="#flow"/></animateMotion></rect>
+  </g>
+
+  <text x="28" y="212" class="mono-h">PURCHASING CATEGORIES I TESTED</text>
+  <g class="cat" style="--i:0">
+      <rect x="28" y="226" width="118" height="64" rx="8" class="cat-box"/>
+      <text x="40" y="250" class="cat-name">General / Other</text>
+      <g class="chip-test"><rect x="40" y="262" width="64" height="17" rx="8.5"/><text x="72" y="274.5" text-anchor="middle">TESTING</text></g>
+      <g class="chip-ok"><rect x="40" y="262" width="78" height="17" rx="8.5"/><text x="79" y="274.5" text-anchor="middle">UAT READY</text></g>
+    </g>
+    <g class="cat" style="--i:1">
+      <rect x="158" y="226" width="118" height="64" rx="8" class="cat-box"/>
+      <text x="170" y="250" class="cat-name">Furniture</text>
+      <g class="chip-test"><rect x="170" y="262" width="64" height="17" rx="8.5"/><text x="202" y="274.5" text-anchor="middle">TESTING</text></g>
+      <g class="chip-ok"><rect x="170" y="262" width="78" height="17" rx="8.5"/><text x="209" y="274.5" text-anchor="middle">UAT READY</text></g>
+    </g>
+    <g class="cat" style="--i:2">
+      <rect x="288" y="226" width="118" height="64" rx="8" class="cat-box"/>
+      <text x="300" y="250" class="cat-name">EHS</text>
+      <g class="chip-test"><rect x="300" y="262" width="64" height="17" rx="8.5"/><text x="332" y="274.5" text-anchor="middle">TESTING</text></g>
+      <g class="chip-ok"><rect x="300" y="262" width="78" height="17" rx="8.5"/><text x="339" y="274.5" text-anchor="middle">UAT READY</text></g>
+    </g>
+    <g class="cat" style="--i:3">
+      <rect x="418" y="226" width="118" height="64" rx="8" class="cat-box"/>
+      <text x="430" y="250" class="cat-name">IT</text>
+      <g class="chip-test"><rect x="430" y="262" width="64" height="17" rx="8.5"/><text x="462" y="274.5" text-anchor="middle">TESTING</text></g>
+      <g class="chip-ok"><rect x="430" y="262" width="78" height="17" rx="8.5"/><text x="469" y="274.5" text-anchor="middle">UAT READY</text></g>
+    </g>
+    <g class="cat" style="--i:4">
+      <rect x="28" y="304" width="118" height="64" rx="8" class="cat-box"/>
+      <text x="40" y="328" class="cat-name">Software</text>
+      <g class="chip-test"><rect x="40" y="340" width="64" height="17" rx="8.5"/><text x="72" y="352.5" text-anchor="middle">TESTING</text></g>
+      <g class="chip-ok"><rect x="40" y="340" width="78" height="17" rx="8.5"/><text x="79" y="352.5" text-anchor="middle">UAT READY</text></g>
+    </g>
+    <g class="cat" style="--i:5">
+      <rect x="158" y="304" width="118" height="64" rx="8" class="cat-box"/>
+      <text x="170" y="328" class="cat-name">Services</text>
+      <g class="chip-test"><rect x="170" y="340" width="64" height="17" rx="8.5"/><text x="202" y="352.5" text-anchor="middle">TESTING</text></g>
+      <g class="chip-ok"><rect x="170" y="340" width="78" height="17" rx="8.5"/><text x="209" y="352.5" text-anchor="middle">UAT READY</text></g>
+    </g>
+    <g class="cat" style="--i:6">
+      <rect x="288" y="304" width="118" height="64" rx="8" class="cat-box"/>
+      <text x="300" y="328" class="cat-name">POD</text>
+      <g class="chip-test"><rect x="300" y="340" width="64" height="17" rx="8.5"/><text x="332" y="352.5" text-anchor="middle">TESTING</text></g>
+      <g class="chip-ok"><rect x="300" y="340" width="78" height="17" rx="8.5"/><text x="339" y="352.5" text-anchor="middle">UAT READY</text></g>
+    </g>
+    <g class="cat" style="--i:7">
+      <rect x="418" y="304" width="118" height="64" rx="8" class="cat-box"/>
+      <text x="430" y="328" class="cat-name">Wireless</text>
+      <g class="chip-test"><rect x="430" y="340" width="64" height="17" rx="8.5"/><text x="462" y="352.5" text-anchor="middle">TESTING</text></g>
+      <g class="chip-ok"><rect x="430" y="340" width="78" height="17" rx="8.5"/><text x="469" y="352.5" text-anchor="middle">UAT READY</text></g>
+    </g>
+  <rect x="28" y="394" width="504" height="8" rx="4" fill="rgba(150,180,255,.14)"/>
+  <rect x="28" y="394" width="504" height="8" rx="4" class="prog"/>
+  <text x="28" y="424" class="mono-s">8 / 8 categories &#183; UAT readiness on schedule</text>
+</svg></div>
+    </div>
+    <div class="wrap p-stats"><div class="p-stat" data-reveal style="--d:0.00s"><b><span data-count="8">8</span></b><span>purchasing categories tested and taken to UAT on schedule</span></div><div class="p-stat" data-reveal style="--d:0.07s"><b><span data-count="4">4</span></b><span>approval paths reviewed in the routing matrix</span></div><div class="p-stat" data-reveal style="--d:0.14s"><b><span data-count="8">8</span></b><span>standard operating procedures written</span></div><div class="p-stat" data-reveal style="--d:0.21s"><b><span data-count="15">15</span>%</b><span>faster ramp time for new team members</span></div></div>
+  </section>
+
+  <div class="wrap p-main">
+<section class="room-section" id="overview">
+<div class="section-label"><span class="badge badge-terra">Sample 01</span> ProcureHub: ServiceNow Source-to-Pay</div>
+    <div class="section-title">Consolidating How an Entire Lab Buys</div>
+    <p class="section-subtitle">I served as <strong>assistant lead on ProcureHub</strong>, APL&rsquo;s ServiceNow Source-to-Pay implementation, working alongside the system integrator. The project consolidated fragmented purchasing procedures and multiple standalone legacy systems into a single ServiceNow platform, covering the full path from a requisition request through approval, sourcing, and purchase.</p>
+    <div class="pain-grid">
+      <div class="pain-grid-item" data-reveal>
+        <div class="pain-title">Fragmented Procedures</div>
+        <div class="pain-desc">Purchasing ran on multiple standalone legacy systems with procedures that varied by category: no single platform, no single way to buy.</div>
+      </div>
+      <div class="pain-grid-item" data-reveal>
+        <div class="pain-title">Every Cost Type</div>
+        <div class="pain-desc">Requirements spanned every cost type the lab purchases (from furniture and EHS equipment to IT, software, and services), each with its own workflow logic.</div>
+      </div>
+      <div class="pain-grid-item" data-reveal>
+        <div class="pain-title">Security &amp; Federal Policy</div>
+        <div class="pain-desc">Sensitive and controlled purchases carry security restraints and government/federal acquisition policy constraints that the system had to enforce, not just document.</div>
+      </div>
+      <div class="pain-grid-item" data-reveal>
+        <div class="pain-title">Approval Complexity</div>
+        <div class="pain-desc">Routing depended on purchasing thresholds from $0 to over $10,000 and approval paths (ABP, micro-purchase, p-card, requisitioner), and a wrong route meant delays or compliance exposure.</div>
+      </div>
+      <div class="pain-grid-item" data-reveal>
+        <div class="pain-title">Adoption Risk</div>
+        <div class="pain-desc">Every requisitioner at the lab had to learn a new way to buy. If the intake experience was confusing, people would fall back to old habits, and the consolidation would fail.</div>
+      </div>
+      <div class="pain-grid-item" data-reveal>
+        <div class="pain-title">Upstream Data Dependencies</div>
+        <div class="pain-desc">The platform relied on charge codes, budget codes, and role data from upstream financial and identity systems. If those feeds were wrong, approvals routed to the wrong people.</div>
+      </div>
+    </div>
+</section>
+<section class="room-section" id="ownership">
+<div class="section-label"><span class="badge badge-terra">Sample 01</span> My Ownership &amp; Quality Work</div>
+    <div class="section-title">From Requirements to a System People Trust</div>
+    <div class="detail-grid">
+      <div class="detail-block" data-reveal>
+        <div class="detail-block-title teal">What I Owned</div>
+        <div class="detail-item"><strong>Requirements across all cost types</strong> the lab purchases, plus security restraints and federal acquisition policy constraints on sensitive and controlled purchases</div>
+        <div class="detail-item"><strong>Usability of the intake experience</strong>: the front door every requisitioner walks through</div>
+        <div class="detail-item"><strong>Staff training</strong> on the new Source-to-Pay workflows</div>
+        <div class="detail-item"><strong>User-support documentation</strong> so help didn&rsquo;t depend on who you knew</div>
+        <div class="detail-item"><strong>Stakeholder sessions with the system integrator</strong>: capturing gaps between what was configured and what teams actually needed</div>
+      </div>
+      <div class="detail-block" data-reveal>
+        <div class="detail-block-title gold">QA &amp; Testing I Drove</div>
+        <div class="detail-item">Tested <strong>record producers across 8 purchasing categories</strong>: General/Other, Furniture, EHS, IT, Software, Services, POD, Wireless</div>
+        <div class="detail-item">Validated <strong>routing, conditional questions, approvals, charge codes, required fields, email notifications, and workspace displays</strong></div>
+        <div class="detail-item">Validated <strong>clone/draft functionality and conditional form logic</strong> across intake forms</div>
+        <div class="detail-item">Documented <strong>defects with reproduction steps, expected vs. actual results, and supporting evidence</strong>, then retested fixes and reported results to developers and project leads</div>
+        <div class="detail-item">Supported <strong>SIT/UAT preparation</strong> and tested purchasing threshold scenarios</div>
+        <div class="detail-item">Reviewed <strong>routing matrix approval logic</strong>: ABP, micro-purchase, p-card, and requisitioner paths</div>
+      </div>
+    </div>
+</section>
+<section class="room-section" id="findings">
+<div class="section-label"><span class="badge badge-terra">Sample 01</span> What I Found &amp; What It Produced</div>
+    <div class="section-title">Finding the Patterns Behind the Problems</div>
+    <p class="section-subtitle">The most useful thing I did on ProcureHub was look past individual tickets. Several of the biggest problems turned out to be one problem wearing different names.</p>
+    <div class="finding-cards">
+      <div class="finding-card" data-reveal>
+        <div class="finding-label">Finding 01</div>
+        <div class="finding-title">The Backlog Wasn&rsquo;t Mostly Defects</div>
+        <div class="finding-body">When the defect backlog stopped clearing before testing, I found most items were <strong>requirements nobody had written down</strong>, not build failures. Separating the two put the right people on the right fixes and got the schedule back on track.</div>
+      </div>
+      <div class="finding-card" data-reveal>
+        <div class="finding-label">Finding 02</div>
+        <div class="finding-title">Clone &amp; Draft Failures Shared a Cause</div>
+        <div class="finding-body">Conditional questions, charge-code selections, category-specific fields, and delivery details were <strong>not always restored or copied correctly</strong> when saved requests were reopened. I organized the findings by record producer so the team could fix a pattern instead of chasing isolated tickets.</div>
+      </div>
+      <div class="finding-card" data-reveal>
+        <div class="finding-label">Finding 03</div>
+        <div class="finding-title">Access Problems Came From Upstream</div>
+        <div class="finding-body">I compared <strong>responsibility data from the upstream financial system against ServiceNow group membership exports</strong> to find p-card holders and requisitioners who were missing or incorrectly assigned, documented discrepancies across sector and department groups, and brought them to the technical team.</div>
+      </div>
+    </div>
+    <div class="detail-grid" style="margin-top:24px;">
+      <div class="detail-block" data-reveal>
+        <div class="detail-block-title teal">Data &amp; Reporting Work</div>
+        <div class="detail-item"><strong>Generated purchasing document:</strong> compared the legacy IT questionnaire with the new ProcureHub-generated document and specified which fields to display, where each came from in ServiceNow, and how Software and Services sections should appear conditionally, including purchase lines, comments, approver information, timestamps, and audit evidence</div>
+        <div class="detail-item"><strong>Enterprise reporting:</strong> led the early effort to make ProcureHub data available through Denodo, identifying the ServiceNow tables for sourcing headers, purchase lines, cost allocations, and request metrics, and documenting the joins and identifier translation reporting users would need</div>
+      </div>
+      <div class="detail-block" data-reveal>
+        <div class="detail-block-title gold">What It Produced</div>
+        <div class="detail-item"><strong>UAT readiness on schedule</strong> across all 8 purchasing categories</div>
+        <div class="detail-item"><strong>8 standard operating procedures</strong> for intake, escalation, and onboarding</div>
+        <div class="detail-item"><strong>15% faster ramp time</strong> for new team members</div>
+        <div class="detail-item"><strong>Reusable team assets:</strong> refined requirement templates, testing trackers, user guides, process visuals, and stakeholder communications that new team members and nontechnical stakeholders could pick up and use</div>
+      </div>
+    </div>
+</section>
+  <section class="room-section" id="program">
+    <div class="section-label"><span class="badge">Sample 01</span> Planning, Compliance &amp; Adoption</div>
+    <div class="section-title">Running the Program, Not Just the Tests</div>
+    <div class="detail-grid">
+      <div class="detail-block" data-reveal>
+        <div class="detail-block-title">Planning &amp; Delivery</div>
+        <div class="detail-item">Built the <strong>strategic roadmap</strong> for ProcureHub, covering phases, release timing, and the order the request workflows would roll out, and presented it to leadership and the vendor</div>
+        <div class="detail-item">Kept the project <strong>decision log</strong> and wrote <strong>release notes</strong>, and supported release management</div>
+        <div class="detail-item">Built <strong>Excel defect trackers</strong> and <strong>Slack automations</strong> that posted status updates and alerts to the team</div>
+        <div class="detail-item">Reviewed <strong>invoices</strong> moving through ProcureHub</div>
+      </div>
+      <div class="detail-block" data-reveal>
+        <div class="detail-block-title gold">Discovery, Compliance &amp; Adoption</div>
+        <div class="detail-item">Led <strong>requirements discovery</strong> by interviewing requestors and the adjacent teams that touch each purchasing process</div>
+        <div class="detail-item">Captured <strong>compliance requirements</strong> for approvals, segregation of duties, access control, and records retention, and supported audit and compliance reviews</div>
+        <div class="detail-item">Gave <strong>product demos</strong>, presented the platform to <strong>non-technical stakeholders</strong>, and recorded <strong>walkthrough videos</strong> for requisitioners</div>
+      </div>
+    </div>
+  </section>
+  </div>
+  
+
+  <footer class="p-next">
+    <div class="wrap">
+      <div class="p-next-head">
+        <h2>Next stop in the house</h2>
+        <button class="p-btn" type="button" data-contact><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>Talk to me about this project</button>
+      </div>
+      <div class="p-next-grid">
+        <a class="p-door is-prev" href="../about/" data-curtain="#FFF7FA" style="--door-bg:#FFF7FA;--door-ink:#3A1022"><i aria-hidden="true"></i><small>Previous room</small><strong>The Living Room</strong><span>Meet Tolulope: story, path & toolkit</span></a>
+        <a class="p-door is-next" href="../ai-routing/" data-curtain="#07070D" style="--door-bg:#07070D;--door-ink:#EDE9FF"><i aria-hidden="true"></i><small>Next room</small><strong>Gen-AI Intake Routing</strong><span>AI triage with a person in the loop</span></a>
+      </div>
+      <div class="p-foot">
+        <span>Tolulope Oluyadi &middot; Project Manager &amp; Business Analyst &middot; Washington, DC area</span>
+        <span class="links"><a href="../" data-curtain="#FFD3E6">The Dream House</a><a href="../about/" data-curtain="#FFF7FA">About me</a><a href="https://www.linkedin.com/in/tolulope-oluyadi" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/tolulopeoluyadi" target="_blank" rel="noopener">GitHub</a></span>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script src="../assets/site.js"></script>
+<script>
+(() => {
+  /* section nav: highlight the section in view, show reading progress */
+  const links = [...document.querySelectorAll('.p-toc a')];
+  const bar = document.querySelector('.p-progress');
+  const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const y = scrollY + innerHeight * .3;
+    let cur = -1;
+    secs.forEach((s, k) => { if (s.offsetTop <= y) cur = k; });
+    links.forEach((a, k) => a.classList.toggle('is-current', k === cur));
+    if (cur >= 0) { const a = links[cur]; const nav = a.parentElement; const l = a.offsetLeft - nav.clientWidth / 2 + a.clientWidth / 2; if (Math.abs(nav.scrollLeft - l) > 40) nav.scrollTo({ left: l, behavior: 'smooth' }); }
+    const h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.setProperty('--p', h > 0 ? (scrollY / h).toFixed(4) : 0);
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+})();
+
+</script>
+</body>
+</html>

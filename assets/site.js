@@ -44,6 +44,12 @@
     document.body.appendChild(a);
   }
 
+  /* Links that open another room can tint the arrival curtain with that room's color */
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[data-curtain]');
+    if (a) { try { sessionStorage.setItem('dh-curtain', a.dataset.curtain); } catch (err) { /* ignore */ } }
+  });
+
   /* ── Reveal on scroll + count-ups ── */
   const countUp = el => {
     const end = parseFloat(el.dataset.count);
