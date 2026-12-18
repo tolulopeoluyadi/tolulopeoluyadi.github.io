@@ -942,6 +942,8 @@ html { scrollbar-color: var(--pink) var(--blush); }
 .palette, .contact, .toast { border: 1px solid var(--edge-strong); box-shadow: var(--shadow-lg); }
 .contact-doll { border: 1px solid var(--edge-strong); background-image: none; background-color: #FFF2F8; }
 [data-theme="night"] .mirror, [data-theme="night"] .contact-doll { background-color: #2E1126; }
+.quote-grid.quote-grid-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 860px) { .quote-grid.quote-grid-two { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -2118,16 +2120,16 @@ html { scrollbar-color: var(--pink) var(--blush); }
       <span class="room-kicker">Floor 2 &middot; Passport Suite</span>
       <h2 class="room-persona" id="h-passport-suite" tabindex="-1">Researcher Tolulope</h2>
       <div class="room-project">Voyager Healthcare Research</div>
-      <p class="room-lede">Obama-Chesky Voyager Scholar research across Japan and Nigeria on healthcare technology adoption, trust, and access equity.</p>
+      <p class="room-lede">An independent field study I designed and ran as an Obama-Chesky Voyager Scholar in summer 2024: how healthcare technology actually gets adopted, and trusted, in Japan and Nigeria.</p>
       <div class="room-tags"><span class="room-tag">Health Tech</span><span class="room-tag">Japan &amp; Nigeria</span><span class="room-tag">Trust Design</span><span class="room-tag">Field Research</span></div>
     </div>
     <div class="room-stage" style="--suit:#FF6B4A;--suit-d:#C9412A"><div class="room-frame wp-peach"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#sc-passport"/></svg></div><svg class="room-doll" viewBox="0 0 220 420" aria-hidden="true"><use href="#doll"/></svg></div>
   </header>
   <div class="tags">
-    <div class="tag"><div class="tag-num"><span data-count="2">2</span></div><div class="tag-label">countries studied: Japan and Nigeria</div></div>
-    <div class="tag"><div class="tag-num"><span data-count="4">4</span></div><div class="tag-label">research methods, from field observation to design translation</div></div>
-    <div class="tag"><div class="tag-num"><span data-count="6">6</span></div><div class="tag-label">core findings on adoption and trust</div></div>
-    <div class="tag"><div class="tag-num"><span data-count="2">2</span></div><div class="tag-label">testable product opportunities</div></div>
+    <div class="tag"><div class="tag-num"><span data-count="2">2</span></div><div class="tag-label">countries: Japan (Tokyo and Osaka) and Nigeria (Lagos and rural clinics)</div></div>
+    <div class="tag"><div class="tag-num"><span data-count="10">10</span>+</div><div class="tag-label">interviews with healthcare providers, technology implementers, and patients</div></div>
+    <div class="tag"><div class="tag-num"><span data-count="4">4</span></div><div class="tag-label">site observations across hospitals, clinics, and robotics labs</div></div>
+    <div class="tag"><div class="tag-num"><span data-count="5">5</span> + <span data-count="3">3</span></div><div class="tag-label">best practices and strategic recommendations in my policy brief</div></div>
   </div>
   <section class="room-section" id="passport-suite--1">
 <div class="section-label"><span class="badge badge-gold">Sample 05</span> Voyager Healthcare Research</div>
@@ -2137,48 +2139,64 @@ html { scrollbar-color: var(--pink) var(--blush); }
       <div class="detail-block-title gold">Why This Research: The Personal Origin</div>
       <div class="detail-item" style="border:none;padding:0;">During a serious health period in my family, digital tools meant to support care coordination added friction instead. The portal was confusing, information was hard to interpret, and the next step was never clear. When someone is managing fear, fatigue, and time pressure, <strong>unclear digital experiences don&rsquo;t feel like minor inconvenience; they shape what people follow through on</strong>. That experience made me care about technology as a lived experience, not just a feature set. As an Obama-Chesky Voyager Scholar, I turned that question into research: <strong>why do some healthcare technologies get adopted and trusted while others (even free, well-funded ones) sit unused?</strong></div>
     </div>
+
+    <div class="detail-block detail-full" style="margin-top:20px;">
+      <div class="detail-block-title gold">How the Question Changed</div>
+      <div class="detail-item">I applied wanting to study <strong>cost-saving paths to care</strong>, like medical tourism and a medical &ldquo;green book&rdquo; for patients traveling for treatment.</div>
+      <div class="detail-item">I arrived assuming <strong>better apps meant better outcomes</strong>. Then I started listening.</div>
+      <div class="detail-item" style="border:none;">By the end I had stopped asking &ldquo;Does this work?&rdquo; and started asking <strong>&ldquo;Does it work for this person, in their actual life?&rdquo;</strong></div>
+    </div>
  
     <div class="research-context" style="margin-top:20px;">
       <div class="context-card">
         <div class="context-flag">&#127471;&#127477;</div>
         <div class="context-country">Japan</div>
-        <div class="context-focus">Aging Population &middot; Assistive Robotics &middot; Telemedicine</div>
+        <div class="context-focus">Tokyo &amp; Osaka &middot; Healthcare Robotics &middot; Patient Portals &middot; Telemedicine</div>
         <div class="context-details">
           <p>Japan faces the world&rsquo;s most advanced aging crisis: over 29% of the population is 65+, the caregiver workforce is shrinking, and the government has invested billions in assistive robotics, remote monitoring, and telemedicine.</p>
-          <p>I studied how elderly patients and caregivers <strong>actually experience</strong> these tools, visiting care facilities, observing robotic-assist interactions, and interviewing patients managing chronic disease via telemedicine.</p>
+          <p>In Tokyo and Osaka I documented how integrated patient portals, telemedicine platforms, and healthcare robotics fit into real care, from <strong>automated medication dispensing systems</strong> to <strong>robotic assistance in elder care</strong>, with site visits to hospitals and a robotics research lab.</p>
+          <p>Outside the clinic, bullet trains and automated kiosks showed me what simple, accessible design feels like at national scale. That set the bar I measured the health tools against.</p>
           <p><strong>Key tension:</strong> Japan has the infrastructure and the government support, but adoption among elderly patients remains uneven. The barriers are <em>human</em>: digital literacy, cognitive decline, distrust of non-face-to-face care, and the cultural expectation that healthcare is relational.</p>
         </div>
       </div>
       <div class="context-card">
         <div class="context-flag">&#127475;&#127468;</div>
         <div class="context-country">Nigeria</div>
-        <div class="context-focus">Rural Access &middot; Telemedicine &middot; Infrastructure Constraints</div>
+        <div class="context-focus">Lagos &amp; Rural Clinics &middot; Mobile Health &middot; Community Health Workers</div>
         <div class="context-details">
           <p>Nigeria has approximately 1 doctor per 2,500+ people, with most specialists concentrated in Lagos and Abuja. For rural patients, getting a diagnosis can mean a full day of travel and a cost many families cannot absorb.</p>
-          <p>I researched how telemedicine platforms and mobile health tools extend care to underserved populations, interviewing clinicians, patients, health workers, and the teams building these products.</p>
+          <p>In and around Lagos and in rural clinics, I analyzed mobile health apps that connect remote communities to care despite infrastructure limits, interviewing providers, patients, community health workers, and the teams implementing these tools.</p>
+          <p>The biggest lesson: <strong>small interventions</strong>, like medication-reminder apps and digital recordkeeping, make an outsized difference where resources are thin.</p>
           <p><strong>Key tension:</strong> The need is urgent and the potential enormous, but adoption depends on factors no one markets: <em>data costs</em> (patients avoid video calls to save bandwidth), <em>device sharing</em> (privacy on a family phone), and <em>trust in a provider you&rsquo;ve never met</em>.</p>
         </div>
       </div>
     </div>
  
+    <div style="font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-top:28px;margin-bottom:16px;">Two Moments From the Field</div>
+    <div class="quote-grid quote-grid-two">
+      <figure class="quote-card"><blockquote>The platform hadn&rsquo;t crashed. Follow-up instructions arrived in medical English her patients couldn&rsquo;t read, so they stopped coming back, convinced the problem was them.</blockquote><figcaption>A community health worker outside Lagos, on why she stopped recommending a telemedicine platform</figcaption></figure>
+      <figure class="quote-card"><blockquote>&ldquo;It reminds me that no one is coming.&rdquo;</blockquote><figcaption>An older man in Tokyo, asked whether his robotic pill dispenser helped. The machine worked perfectly.</figcaption></figure>
+    </div>
+    <p class="insight" style="margin-top:22px;">Neither failure would show up on a dashboard. Dignity is a design requirement.</p>
+
     <div class="detail-block detail-full" style="margin-top:20px;">
       <div class="detail-block-title gold">Research Methodology</div>
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:16px;">
         <div>
           <div style="font-weight:600;font-size:14px;margin-bottom:6px;color:var(--gold);">Field Observation</div>
-          <div style="font-size:13px;line-height:1.65;color:var(--muted);">Embedded in clinics, hospitals, care facilities, and community health centers. Observed real technology use in situ, not demos, not staged settings.</div>
+          <div style="font-size:13px;line-height:1.65;color:var(--muted);">Four site observations across hospitals, clinics, and robotics labs. Watched real technology use in place: not demos, not staged settings.</div>
         </div>
         <div>
           <div style="font-weight:600;font-size:14px;margin-bottom:6px;color:var(--gold);">Stakeholder Interviews</div>
-          <div style="font-size:13px;line-height:1.65;color:var(--muted);">Semi-structured interviews with clinicians, patients, caregivers, administrators, community health workers, and technology vendors.</div>
+          <div style="font-size:13px;line-height:1.65;color:var(--muted);">More than 10 semi-structured interviews with healthcare providers, patients, community health workers, and technology implementers.</div>
         </div>
         <div>
           <div style="font-weight:600;font-size:14px;margin-bottom:6px;color:var(--gold);">Comparative Synthesis</div>
-          <div style="font-size:13px;line-height:1.65;color:var(--muted);">Cross-context analysis separating universal adoption factors (trust, workflow-fit) from context-dependent ones (infrastructure, cost, regulation).</div>
+          <div style="font-size:13px;line-height:1.65;color:var(--muted);">Compared how cultural, economic, and infrastructure differences shape adoption, and how usable each tool was across patient literacy levels.</div>
         </div>
         <div>
           <div style="font-weight:600;font-size:14px;margin-bottom:6px;color:var(--gold);">Design Translation</div>
-          <div style="font-size:13px;line-height:1.65;color:var(--muted);">Findings synthesized into testable product opportunities and implementation frameworks, moving from academic insight to actionable design.</div>
+          <div style="font-size:13px;line-height:1.65;color:var(--muted);">Turned the findings into a policy brief, a comparative accessibility framework, and testable product opportunities.</div>
         </div>
       </div>
     </div>
@@ -2216,6 +2234,13 @@ html { scrollbar-color: var(--pink) var(--blush); }
         <div class="finding-body">A tool that works on stable Wi-Fi fails where power is intermittent or devices are shared. In Japan, even with strong infrastructure, <strong>reliability expectations among elderly users were extremely high</strong>; a single crash eroded willingness to try again. The minimum viable experience is set by the user&rsquo;s worst-case environment.</div>
       </div>
     </div>
+
+    <div class="detail-block detail-full tint-gold" style="margin-top:20px;">
+      <div class="detail-block-title gold">What I Delivered</div>
+      <div class="detail-item">A <strong>policy brief</strong> on making health technology more inclusive, with <strong>5 best practices</strong> and <strong>3 strategic recommendations</strong></div>
+      <div class="detail-item">A <strong>comparative framework</strong> for evaluating healthcare technology accessibility, covering usability and interface design across patient literacy levels</div>
+      <div class="detail-item" style="border:none;">Presented to <strong>Voyager program leadership, university faculty, and healthcare organizations</strong></div>
+    </div>
 </section>
 <section class="room-section" id="passport-suite--2">
 <div class="section-label"><span class="badge badge-gold">Sample 05</span> From Insights to Direction</div>
@@ -2232,6 +2257,10 @@ html { scrollbar-color: var(--pink) var(--blush); }
         <div class="opp-title">Implementation Playbook</div>
         <div class="opp-desc">A structured onboarding kit for clinics adopting health tech: workflow mapping, staff training scripts, patient FAQ templates, and a first-week metrics dashboard. The insight: <strong>technology fails at the last mile without &ldquo;someone to ask.&rdquo;</strong> The playbook systematizes that human support loop. Measure: adoption rate with vs. without the playbook.</div>
       </div>
+    </div>
+    <div class="detail-block detail-full" style="margin-top:20px;">
+      <div class="detail-block-title gold">Where It Led: Pulse Passport</div>
+      <div class="detail-item" style="border:none;padding:0;">This research is the seed of <strong>Pulse Passport</strong>, the care follow-through tool I&rsquo;m building during my master&rsquo;s at USC. It treats a care journey the way a travel app treats a trip: a clinic enters the care plan once, and the patient gets it as small action cards by text or WhatsApp, <strong>in their own language and at their reading level</strong>. The gap I saw outside Lagos exists in American zip codes too.</div>
     </div>
 </section>
 </article>
@@ -2782,7 +2811,7 @@ html { scrollbar-color: var(--pink) var(--blush); }
     { id: 'ai-lab', name: 'AI Lab', portal: 'AI Lab', floor: 'F3', wp: 'wp-lilac', persona: 'AI Builder Tolulope', project: 'Gen-AI Intake Routing', say: 'I built an AI router that sends requests to the right team, and to a person when it isn&rsquo;t sure.', icon: 'sc-lab', keys: 'ai gen-ai genai generative artificial intelligence llm routing triage model evaluation human in the loop confidence threshold prompt engineering ab testing automation agents claude chatgpt copilot n8n zapier responsible ai ethics' },
     { id: 'library', name: 'The Library', portal: 'Library', floor: 'F3', wp: 'wp-damask', persona: 'Process Designer Tolulope', project: 'Case IQ Implementation', say: 'Case IQ. I replaced email-driven legal intake with a case system that holds up under scrutiny.', icon: 'sc-library', keys: 'case iq legal compliance eeo ethics audits workflow change management stakeholder tradeoffs confidentiality rollout vendor management' },
     { id: 'observatory', name: 'Observatory', portal: 'Observatory', floor: 'Attic', wp: 'wp-blush', persona: 'Evaluator Tolulope', project: 'Janney Grants Evaluation', say: 'Janney Grants. I built the data foundation to measure 40 years of innovation funding.', icon: 'sc-observatory', keys: 'janney grants evaluation measurement metrics mixed methods bibliometrics survey interviews logic model data dataset idea to award benchmarking' },
-    { id: 'passport-suite', name: 'Passport Suite', portal: 'Passport Suite', floor: 'F2', wp: 'wp-peach', persona: 'Researcher Tolulope', project: 'Voyager Healthcare Research', say: 'My Voyager research in Japan and Nigeria on why people trust some health tech and not others.', icon: 'sc-passport', keys: 'voyager obama chesky scholar healthcare health tech research japan nigeria telemedicine trust design ux user research international' },
+    { id: 'passport-suite', name: 'Passport Suite', portal: 'Passport Suite', floor: 'F2', wp: 'wp-peach', persona: 'Researcher Tolulope', project: 'Voyager Healthcare Research', say: 'My Voyager field research in Tokyo, Osaka, and Lagos on why people trust some health tech and not others.', icon: 'sc-passport', keys: 'voyager obama chesky scholar healthcare health tech research japan nigeria tokyo osaka lagos telemedicine robotics policy brief pulse passport trust design ux user research international' },
     { id: 'studio', name: 'The Studio', portal: 'Studio', floor: 'Attic', wp: 'wp-mint', persona: 'Product Manager Tolulope', project: 'The Take Phone · my USC semester project', say: 'My USC semester project, the Take Phone: everything a phone does, minus social media.', icon: 'sc-studio', keys: 'semester project bof birds of a feather take phone flip phone second phone social media detox swot competitive analysis competitors positioning map light flip light phone punkt mudita unpluq tam sam som market sizing go to market launch requirements roadmap masters master’s master\'s degree grad graduate school usc iovine young academy msidbt integrated design business technology product management prd take phone design thinking creative problem solving wellness travel habit projects outfit generator whats what\'s next financial literacy fashion studio courses' },
     { id: 'poolside-bar', name: 'Poolside Bar', portal: 'Poolside Bar', floor: 'Yard', wp: 'wp-sky', persona: 'Business Builder Tolulope', project: 'Sipfinity · Mixology Events', say: 'Sipfinity! I built the business side of my sister&rsquo;s mixology company.', icon: 'sc-bar', keys: 'sipfinity mixology bartending events small business entrepreneur side project pricing business model invoices booking sister' },
     { id: 'garden-room', name: 'Garden Room', portal: 'Garden Room', floor: 'Yard', wp: 'wp-sky', persona: 'Community Leader Tolulope', project: 'Community, teaching & policy', say: 'Where I give back: Black Girls Code, NSBE, and cyber policy work.', icon: 'sc-garden', keys: 'community black girls code bgc nsbe torch cyber policy cpli fellow fellowship mentorship mentoring teaching volunteering leadership' },
